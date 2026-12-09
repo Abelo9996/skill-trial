@@ -1,0 +1,36 @@
+name: PDF column extraction pilot
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'studies/pdf-columns/**'
+      - '.github/workflows/pdf-columns.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Poppler and the PDF fixture
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pdftotext -v
+          sha256sum studies/pdf-columns/fixture/ledger.pdf
+      - run: node studies/pdf-columns/calibrate.js
+      - run: bash studies/2026-12-popular/hosted.sh "$RUNNER_TEMP/pilot" studies/pdf-columns
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pdf-columns
+          path: |
+            ${{ runner.temp }}/pilot/publish/
+            ${{ runner.temp }}/pilot/pdf-columns/responses.jsonl
+            ${{ runner.temp }}/pilot/pdf-columns/result/trial.json

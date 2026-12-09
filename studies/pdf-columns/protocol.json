@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-12-09T10:49:25+00:00",
+  "source": "https://github.com/trending?since=monthly",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runtimeTag": "b13097",
+  "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+  "repeats": 2,
+  "maxOutputTokens": 192,
+  "temperature": 0.2,
+  "studies": [
+    {
+      "slug": "pdf-columns",
+      "title": "Can the PDF skill extract one aligned table?",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/pdf/SKILL.md",
+      "sha256": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee",
+      "repoStars": 206140,
+      "monthlyGain": 17301,
+      "weeklyGain": null,
+      "starScope": "Collection-wide attention across all Anthropic skills",
+      "tasks": [
+        {
+          "id": "station-table",
+          "title": "Extract page two with its aligned columns",
+          "prompt": "Extract only the second page of ledger.pdf as plain text. Keep its heading and the entire station table, with the second column aligned as in the PDF.",
+          "fixture": "fixture"
+        }
+      ]
+    }
+  ]
+}
