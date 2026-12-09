@@ -236,16 +236,25 @@ async function main() {
       width: 320, height: 710, deviceScaleFactor: 1, mobile: true,
     });
     await cmd("Page.navigate", { url: pathToFileURL(path.join(root, "docs/studies/index.html")).href });
-    await until("document.querySelectorAll('article h2 a').length === 4");
+    await until("document.querySelectorAll('article h2 a').length === 5");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
     const comparisons = await evaluate(`Array.from(document.querySelectorAll("article table"), table => ({
       conditions: Array.from(table.querySelectorAll("thead th"), cell => cell.textContent),
       grades: Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent)),
       rules: Array.from(table.querySelectorAll('th[scope="row"]'), cell => cell.textContent)
     }))`);
-    assert.equal(comparisons.length, 4);
+    assert.equal(comparisons.length, 5);
     const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
     for (const [index, comparison] of comparisons.entries()) {
+      if (slugs[index] === "ffmpeg-metadata") {
+        const {runs, tasks} = JSON.parse(fs.readFileSync(path.join(root, "docs/studies/ffmpeg-metadata/trial.json")));
+        assert.deepEqual(comparison.conditions, ["Catalog field", "Real skill", "No skill", "Neutral text"]);
+        assert.deepEqual(comparison.grades, tasks.map(({id}) => ["skill", "none", "neutral"].map(arm => {
+          const attempts = runs.filter(r => r.task === id && r.arm === arm);
+          return attempts.filter(r => r.status === "pass").length + " / " + attempts.length;
+        })));
+        continue;
+      }
       if (slugs[index] === "defuddle") {
         assert.deepEqual(comparison.conditions, ["Grading rule", "Real skill", "No skill", "Neutral text"]);
         assert.deepEqual(comparison.rules, ["Original grade", "Title replicationFresh model run"]);

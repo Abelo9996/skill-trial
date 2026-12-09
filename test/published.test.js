@@ -19,3 +19,13 @@ for (const [slug, count] of [["defuddle", 12], ["defuddle-title", 6]]) {
       verdicts(trial.runs));
   });
 }
+
+test("FFmpeg metadata tool outputs reproduce each published observation", () => {
+  const assert = require("node:assert/strict");
+  const {grade} = require("../studies/2026-12-ffmpeg/grade");
+  const {runs} = require("../docs/studies/ffmpeg-metadata/trial.json");
+  const answers = require("../docs/studies/ffmpeg-metadata/answers.json");
+  const key = r => [r.task, r.arm, r.repeat, r.status].join("/");
+  assert.equal(answers.length, 12);
+  assert.deepEqual(answers.map(r => key({...r, status: grade(r.task, r.answer) ? "pass" : "fail"})).sort(), runs.map(key).sort());
+});
