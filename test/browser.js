@@ -236,16 +236,26 @@ async function main() {
       width: 320, height: 710, deviceScaleFactor: 1, mobile: true,
     });
     await cmd("Page.navigate", { url: pathToFileURL(path.join(root, "docs/studies/index.html")).href });
-    await until("document.querySelectorAll('article h2 a').length === 5");
+    await until("document.querySelectorAll('article h2 a').length === 6");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
     const comparisons = await evaluate(`Array.from(document.querySelectorAll("article > div > table"), table => ({
       conditions: Array.from(table.querySelectorAll("thead th"), cell => cell.textContent),
       grades: Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent)),
       rules: Array.from(table.querySelectorAll('th[scope="row"]'), cell => cell.textContent)
     }))`);
-    assert.equal(comparisons.length, 5);
+    assert.equal(comparisons.length, 6);
     const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
     for (const [index, comparison] of comparisons.entries()) {
+      if (slugs[index] === "pdf-columns") {
+        const {runs} = require("../docs/studies/pdf-columns/trial.json");
+        const scores = ["skill", "none", "neutral"].map(arm => {
+          const completed = runs.filter(row => row.arm === arm && ["pass","fail"].includes(row.status));
+          return completed.filter(row => row.status === "pass").length + " / " + completed.length;
+        });
+        assert.deepEqual(comparison.conditions, ["Task", "Real skill", "No skill", "Neutral text"]);
+        assert.deepEqual(comparison.grades, [scores]);
+        continue;
+      }
       if (slugs[index] === "ffmpeg-metadata") {
         assert.deepEqual(comparison.conditions, ["Probe interface", "Real skill", "No skill", "Neutral text"]);
         assert.deepEqual(comparison.rules, ["Strict", "Fence-aware"]);

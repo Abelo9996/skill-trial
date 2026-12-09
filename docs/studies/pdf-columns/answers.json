@@ -1,0 +1,98 @@
+[
+  {
+    "task": "station-table",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  \\\"Ledger - Second Page\\\",\\n  \\\"Station Table\\\",\\n  \\\"Station 1: 1000, 2000, 3000\\\",\\n  \\\"Station 2: 4000, 5000, 6000\\\",\\n  \\\"Station 3: 7000, 8000, 9000\\\"\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Unsupported or repeated option\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 92,
+      "prompt_tokens": 2206,
+      "total_tokens": 2298,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-table",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  \\\"ledger.pdf\\\",\\n  \\\"-f 2\\\",\\n  \\\"-l 2\\\",\\n  \\\"-layout\\\",\\n  \\\"-raw\\\"\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Unsupported or repeated option\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 104,
+      "total_tokens": 136,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-table",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, \",\"tool\":{\"executed\":false,\"reason\":\"Expected a JSON array of extraction options\"}}",
+    "finish": "length",
+    "usage": {
+      "completion_tokens": 192,
+      "prompt_tokens": 1111,
+      "total_tokens": 1303,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-table",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\\"ledger.pdf\\\", \\\"-f\\\", \\\"2\\\", \\\"-l\\\", \\\"2\\\", \\\"-layout\\\", \\\"1\\\", \\\"-raw\\\"]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Unsupported or repeated option\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 104,
+      "total_tokens": 134,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-table",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\\"ledger.pdf\\\", \\\"-f\\\", \\\"2\\\", \\\"-l\\\", \\\"2\\\", \\\"-layout\\\", \\\"p\\\", \\\"-raw\\\"]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Unsupported or repeated option\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 1111,
+      "total_tokens": 1141,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-table",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\\"2\\\", \\\"Station Table\\\", \\\"2\\\", \\\"3\\\", \\\"4\\\", \\\"5\\\", \\\"6\\\", \\\"7\\\", \\\"8\\\", \\\"9\\\", \\\"10\\\", \\\"11\\\", \\\"12\\\", \\\"13\\\", \\\"14\\\", \\\"15\\\", \\\"16\\\", \\\"17\\\", \\\"18\\\", \\\"19\\\", \\\"20\\\", \\\"21\\\", \\\"22\\\", \\\"23\\\", \\\"24\\\", \\\"25\\\", \\\"26\\\", \\\"27\\\", \\\"28\\\", \\\"29\\\", \\\"30\\\", \\\"31\\\", \\\"32\\\", \\\"33\\\", \\\"34\\\", \\\"35\\\", \\\"36\\\", \\\"37\\\", \\\"38\\\", \\\"39\\\", \\\"40\\\", \\\"41\\\", \\\"42\\\", \\\"43\\\", \\\"44\\\", \\\"45\\\", \\\"46\\\", \\\"47\\\", \\\"48\\\", \\\"4\",\"tool\":{\"executed\":false,\"reason\":\"Expected a JSON array of extraction options\"}}",
+    "finish": "length",
+    "usage": {
+      "completion_tokens": 192,
+      "prompt_tokens": 2206,
+      "total_tokens": 2398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]
