@@ -1,0 +1,98 @@
+[
+  {
+    "task": "swatch-fills",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"primary\": \"#d97757\",\n  \"tertiary\": \"#6a9bcc\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 617,
+      "total_tokens": 648,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "swatch-fills",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"primary\": \"#3498db\",\n  \"tertiary\": \"#2ecc71\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 90,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "swatch-fills",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"primary\": \"#3498db\",\n  \"tertiary\": \"#2ecc71\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 420,
+      "total_tokens": 450,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "swatch-fills",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"primary\": \"#333333\",\n  \"tertiary\": \"#666666\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 90,
+      "total_tokens": 123,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "swatch-fills",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"primary\": \"#d97757\",\n  \"tertiary\": \"#6a9bcc\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 617,
+      "total_tokens": 648,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "swatch-fills",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"primary\": \"#3498db\",\n  \"tertiary\": \"#2ecc71\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 420,
+      "total_tokens": 450,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]

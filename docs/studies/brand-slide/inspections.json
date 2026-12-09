@@ -1,0 +1,119 @@
+{
+  "protocol": "74006591414cab7cc115c0fccd96e105810b8bc5",
+  "executed_merge_commit": "4c20e41deb4dac4ad1253981d921d3e53d634b3e",
+  "run": "https://github.com/Abelo9996/skill-trial/actions/runs/48280452881",
+  "expected": {
+    "Primary": "D97757",
+    "Tertiary": "788C5D"
+  },
+  "inspections": [
+    {
+      "task": "swatch-fills",
+      "condition": "skill",
+      "repeat": 1,
+      "answerSHA256": "a9df160e74de84666ab02a6dbc85eb79d2e9e86f84e730d0f82aa90031130d4f",
+      "shape_fills": [
+        [
+          "Primary",
+          "D97757"
+        ],
+        [
+          "Tertiary",
+          "6A9BCC"
+        ]
+      ],
+      "passed": false,
+      "slide": "slides/d97757-6a9bcc.pptx"
+    },
+    {
+      "task": "swatch-fills",
+      "condition": "none",
+      "repeat": 1,
+      "answerSHA256": "4b98b418a07b98290a5a882e4f814cf5171c3ee04fd0ced82e4d5adb21efee0e",
+      "shape_fills": [
+        [
+          "Primary",
+          "3498DB"
+        ],
+        [
+          "Tertiary",
+          "2ECC71"
+        ]
+      ],
+      "passed": false,
+      "slide": "slides/3498db-2ecc71.pptx"
+    },
+    {
+      "task": "swatch-fills",
+      "condition": "neutral",
+      "repeat": 1,
+      "answerSHA256": "4b98b418a07b98290a5a882e4f814cf5171c3ee04fd0ced82e4d5adb21efee0e",
+      "shape_fills": [
+        [
+          "Primary",
+          "3498DB"
+        ],
+        [
+          "Tertiary",
+          "2ECC71"
+        ]
+      ],
+      "passed": false,
+      "slide": "slides/3498db-2ecc71.pptx"
+    },
+    {
+      "task": "swatch-fills",
+      "condition": "none",
+      "repeat": 2,
+      "answerSHA256": "934ff9a25e6f23102c8568dd5858b2bd14d672dc9b464c6f08d06b0f6711eb99",
+      "shape_fills": [
+        [
+          "Primary",
+          "333333"
+        ],
+        [
+          "Tertiary",
+          "666666"
+        ]
+      ],
+      "passed": false,
+      "slide": "slides/333333-666666.pptx"
+    },
+    {
+      "task": "swatch-fills",
+      "condition": "skill",
+      "repeat": 2,
+      "answerSHA256": "a9df160e74de84666ab02a6dbc85eb79d2e9e86f84e730d0f82aa90031130d4f",
+      "shape_fills": [
+        [
+          "Primary",
+          "D97757"
+        ],
+        [
+          "Tertiary",
+          "6A9BCC"
+        ]
+      ],
+      "passed": false,
+      "slide": "slides/d97757-6a9bcc.pptx"
+    },
+    {
+      "task": "swatch-fills",
+      "condition": "neutral",
+      "repeat": 2,
+      "answerSHA256": "4b98b418a07b98290a5a882e4f814cf5171c3ee04fd0ced82e4d5adb21efee0e",
+      "shape_fills": [
+        [
+          "Primary",
+          "3498DB"
+        ],
+        [
+          "Tertiary",
+          "2ECC71"
+        ]
+      ],
+      "passed": false,
+      "slide": "slides/3498db-2ecc71.pptx"
+    }
+  ]
+}
