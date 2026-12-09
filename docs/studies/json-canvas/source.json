@@ -11,5 +11,10 @@
     "skill": 0,
     "none": 0,
     "neutral": 0
+  },
+  "same_seed_rerun": {
+    "workflow": "https://github.com/Abelo9996/skill-trial/actions/runs/48251553796",
+    "answers_identical": 12,
+    "attempts": 12
   }
 }
