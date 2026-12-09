@@ -6,7 +6,7 @@ import sys
 import json
 from statistics import median
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 LABELS = ("Draft", "Review", "Publish")
 
@@ -45,6 +45,22 @@ def arrow_direction(image, source, target):
     return "down" if taper > 0 else "up"
 
 
+def unexplained_ink(image, boxes):
+    """A pass is supported only on the plain vertical three-label fixture."""
+    remaining = image.copy()
+    mask = ImageDraw.Draw(remaining)
+    for label in LABELS:
+        x, y, w, h = boxes[label][0]
+        mask.rectangle((x - 2, y - 2, x + w + 2, y + h + 2), fill=255)
+    for start, end in zip(LABELS, LABELS[1:]):
+        x, y, w, h = boxes[start][0]
+        x2, y2, w2, _ = boxes[end][0]
+        center = round((x + w / 2 + x2 + w2 / 2) / 2)
+        if y + h < y2:
+            mask.rectangle((center - 23, y + h, center + 23, y2), fill=255)
+    return sum(remaining.histogram()[:100])
+
+
 def grade(path):
     boxes = read_labels(path)
     missing = [label for label in LABELS if len(boxes.get(label, [])) != 1]
@@ -54,7 +70,9 @@ def grade(path):
     for start, end in zip(LABELS, LABELS[1:]):
         if start not in missing and end not in missing:
             edges[f"{start} to {end}"] = arrow_direction(image, boxes[start][0], boxes[end][0])
-    return {"passed": not missing and all(value == "down" for value in edges.values()),
+    outside = None if missing else unexplained_ink(image, boxes)
+    return {"passed": not missing and outside == 0 and all(value == "down" for value in edges.values()),
+            "unexplained_dark_pixels": outside,
             "missing_or_duplicate_labels": missing, "arrows": edges}
 
 

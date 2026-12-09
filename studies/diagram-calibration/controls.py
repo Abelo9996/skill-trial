@@ -49,8 +49,14 @@ def calibrate(out):
                 verdict = grade(png)
                 results.append(dict(case=case, width=width, image=png.name, grade=verdict))
         browser.close()
+    for tag in ("reference", "extra-connector"):
+        source = Path(__file__).parent / "controls" / (tag + ".png")
+        image = out / f"{len(results) + 1:02}.png"
+        shutil.copyfile(source, image)
+        verdict = grade(image)
+        results.append(dict(case="independent-" + tag, width=320, image=image.name, grade=verdict))
     (out / "grades.json").write_text(json.dumps(results, indent=2) + "\n")
-    for row in results:
+    for row in results[:6]:
         case, width, grade_row = row["case"], row["width"], row["grade"]
         clipped = case == "clipped" and width == 320
         assert grade_row["missing_or_duplicate_labels"] == (["Publish"] if clipped else []), row
@@ -58,6 +64,11 @@ def calibrate(out):
         if not clipped:
             assert grade_row["arrows"]["Review to Publish"] == ("up" if case == "reversed" else "down"), row
         assert grade_row["passed"] == (case != "reversed" and not clipped), row
+
+    reference, bypass = results[-2:]
+    assert reference["grade"]["passed"], reference
+    assert bypass["grade"]["arrows"] == reference["grade"]["arrows"], bypass
+    assert not bypass["grade"]["passed"] and bypass["grade"]["unexplained_dark_pixels"] > 0, bypass
 
 
 if __name__ == "__main__":

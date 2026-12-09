@@ -10,8 +10,14 @@ The workflow renders three authored HTML/SVG controls in offline Chromium at 320
 | Reversed | Review to Publish points up | Review to Publish points up |
 | Clipped | Publish is unreadable | Both arrows point down |
 
-Run the [calibration workflow](../../.github/workflows/diagram-controls.yml) on a fork. Download the six screenshots and grades.json from its artifact. With Chrome, Tesseract, Pillow and Playwright installed, run the fixture locally with the following command.
+Run the [calibration workflow](../../.github/workflows/diagram-controls.yml) on a fork. Download the eight screenshots and grades.json from its artifact. With Chrome, Tesseract, Pillow and Playwright installed, run the fixture locally with the following command.
 
     python studies/diagram-calibration/controls.py /tmp/diagram-grades
 
 This calibration covers a high-contrast vertical layout with solid triangular arrowheads. The results describe the grader on these controls. A contributor can challenge it with an independently drawn chart, different arrowheads or an extra edge. Broader layout support, a shared render-and-revise interface and enough context for the pinned skill and its required references are still needed for a model study.
+
+## An extra path between the same three labels
+
+The [independent reference](controls/reference.png) shows Draft → Review → Publish. The [second drawing](controls/extra-connector.png) adds a direct path from Draft to Publish. Both still have the same three words and two downward arrows in the center. The original grader accepted both drawings at 320 and 960 pixels.
+
+The calibration now includes the two 320-pixel raster fixtures. The grader counts dark pixels outside the recognized words and the two central connector regions. The extra path leaves a visible trace there. A drawing with unexplained ink cannot earn a pass under this restricted rule. Borders and decorations can also leave ink there. Keep general diagram outputs unscored until a verifier can distinguish those cases and check arbitrary topology.
