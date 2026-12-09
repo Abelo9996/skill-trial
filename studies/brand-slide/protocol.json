@@ -1,0 +1,33 @@
+{
+  "observedAt": "2026-12-09T10:19:12+00:00",
+  "source": "https://github.com/trending?since=monthly",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runtimeTag": "b13097",
+  "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+  "repeats": 2,
+  "maxOutputTokens": 192,
+  "temperature": 0.2,
+  "studies": [
+    {
+      "slug": "brand-slide",
+      "title": "Can the skill apply two brand colors to a slide?",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/brand-guidelines/SKILL.md",
+      "sha256": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe",
+      "repoStars": 206135,
+      "monthlyGain": 17301,
+      "tasks": [
+        {
+          "id": "swatch-fills",
+          "title": "Apply primary and tertiary accents",
+          "prompt": "Color the two labeled swatches on a synthetic slide with the official primary and tertiary Anthropic accent colors, in that order. Use the slide tool to apply them."
+        }
+      ],
+      "starScope": "Collection-wide"
+    }
+  ]
+}
