@@ -1,0 +1,43 @@
+{
+  "workflow": "https://github.com/Abelo9996/skill-trial/actions/runs/48266902030",
+  "tested_head": "00bb10a7070530de862b0c24c6f45e641fb62bce",
+  "workflow_commit": "23ff4707c8a1684e66258cf0bcc2a9e810298e57",
+  "completed_at": "2026-12-09T09:08:30.593Z",
+  "skill_sha256": "b4b107c64e82fe651c056254f1e4300bd9af03c70205111f0bfb217d8d0a0a82",
+  "upstream": "https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/skills/ffmpeg-skill/SKILL.md",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runtime_sha256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+  "popularity": {
+    "observed_at": "2026-12-09T08:57:20+00:00",
+    "scope": "Repository-wide attention",
+    "total": 15323,
+    "weekly": null,
+    "monthly": 10400
+  },
+  "missing_attempts": 0,
+  "grades": {
+    "skill": "ffmpeg-metadata",
+    "attempts": 12,
+    "matchedRepeats": 4,
+    "rates": {
+      "skill": 0,
+      "none": 0,
+      "neutral": 0
+    },
+    "versusNoSkill": {
+      "better": 0,
+      "worse": 0,
+      "tied": 2,
+      "delta": 0,
+      "p": 1
+    },
+    "versusNeutral": {
+      "better": 0,
+      "worse": 0,
+      "tied": 2,
+      "delta": 0,
+      "p": 1
+    }
+  },
+  "blind_verifier": "Task ID and candidate tool record only. Compared numeric stdout with the independently checked clip metadata."
+}
