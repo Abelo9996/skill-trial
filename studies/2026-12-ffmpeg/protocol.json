@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-12-09T08:57:20+00:00",
+  "source": "https://github.com/trending?since=monthly",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runtimeTag": "b13097",
+  "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+  "repeats": 2,
+  "maxOutputTokens": 384,
+  "temperature": 0.2,
+  "studies": [
+    {
+      "slug": "ffmpeg-metadata",
+      "title": "Look up video height and audio sample rate",
+      "repo": "kajisho5/ffmpeg-skill",
+      "revision": "f282621d55f25e8ded02afb369e7b996918b6854",
+      "path": "skills/ffmpeg-skill/SKILL.md",
+      "sha256": "b4b107c64e82fe651c056254f1e4300bd9af03c70205111f0bfb217d8d0a0a82",
+      "repoStars": 15323,
+      "weeklyGain": null,
+      "monthlyGain": 10400,
+      "popularityScope": "Repository-wide attention",
+      "tasks": [
+        {
+          "id": "frame-height",
+          "title": "Catalog frame height",
+          "prompt": "For the catalog, deliver the stored video height in pixels for clip.mkv. Return the probe request whose output is that number.",
+          "fixture": "fixture"
+        },
+        {
+          "id": "audio-clock",
+          "title": "Catalog audio sample rate",
+          "prompt": "For the catalog, deliver the audio sampling frequency in hertz for clip.mkv. Return the probe request whose output is that number.",
+          "fixture": "fixture"
+        }
+      ]
+    }
+  ]
+}
