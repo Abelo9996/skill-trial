@@ -278,6 +278,12 @@ async function main() {
       assert.deepEqual(comparison.grades, ["strictPasses", "passesAfterUnwrapping"].map(rule =>
         ["skill", "none", "neutral"].map(arm => totals[arm][rule] + " / " + totals[arm].attempts)));
     }
+    await evaluate("document.querySelector('#brand-slide summary').focus()");
+    await cmd("Input.dispatchKeyEvent", {type:"keyDown", key:"Enter", code:"Enter", windowsVirtualKeyCode:13, text:"\r"});
+    await cmd("Input.dispatchKeyEvent", {type:"keyUp", key:"Enter", code:"Enter", windowsVirtualKeyCode:13});
+    await until("document.querySelector('#brand-slide').open");
+    assert.equal(await evaluate("document.querySelectorAll('#brand-slide tbody tr').length"), 3);
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
     const evidence = require("../docs/studies/ffmpeg-fenced/parser-replay.json");
     await evaluate("document.querySelector('#parser-replay summary').focus()");
     assert.equal(await evaluate("document.activeElement.matches('#parser-replay summary')"), true);

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "title": "Can the skill apply two brand colors to a slide?",
+  "kind": "experiment",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "timeoutSeconds": 180,
+  "maxOutputTokens": 192,
+  "skillWords": 329,
+  "skillHash": "0ef5365ce4ee2233acfb6c6fc0c3227a6944a44f8889400f5e1300611bcfb940",
+  "tasks": [
+    {
+      "id": "swatch-fills",
+      "title": "Apply primary and tertiary accents"
+    }
+  ],
+  "runs": [
+    {
+      "task": "swatch-fills",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "swatch-fills",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "swatch-fills",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "swatch-fills",
+      "repeat": 2,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "swatch-fills",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "swatch-fills",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "fail"
+    }
+  ]
+}

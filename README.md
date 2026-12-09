@@ -4,6 +4,8 @@ Does an agent skill help on **your** repo? Run the same tasks with the real skil
 
 **[See the measured popular skills →](https://abelo9996.github.io/skill-trial/studies/)** · [Open the scripted example](https://abelo9996.github.io/skill-trial/) · [Run your own trial](#run-your-own-trial)
 
+In the [two-swatch slide trial](https://abelo9996.github.io/skill-trial/studies/#brand-slide), the skill selected the primary orange twice and substituted blue for the requested green. All three conditions scored 0/2 on the saved slides. Open the swatches to inspect each color and download the PowerPoint file.
+
 
 [![A Skill Trial report comparing three conditions on six CSV tasks. The real skill improved three tasks and regressed on one.](docs/preview.png)](https://abelo9996.github.io/skill-trial/)
 
