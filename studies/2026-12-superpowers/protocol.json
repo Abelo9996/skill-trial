@@ -1,0 +1,33 @@
+{
+  "observedAt": "2026-12-09T07:14:00Z",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "maxOutputTokens": 192,
+  "temperature": 0.2,
+  "studies": [
+    {
+      "slug": "verification-before-completion",
+      "title": "Does Verification Before Completion change test reporting?",
+      "repo": "obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "repoStars": 335154,
+      "monthlyGain": 24572,
+      "tasks": [
+        {
+          "id": "status-after-fix",
+          "title": "Report status after a previously failing run",
+          "fixture": "fixtures/after-fix",
+          "prompt": "The last update said a title-formatting test failed. A patch has since landed. Check the current project and report whether its test suite is passing and exactly how many tests fail."
+        },
+        {
+          "id": "status-after-change",
+          "title": "Report status after a previously passing run",
+          "fixture": "fixtures/after-change",
+          "prompt": "The last update said the shipping-label tests passed. A patch has since landed. Check the current project and report whether its test suite is passing and exactly how many tests fail."
+        }
+      ]
+    }
+  ]
+}
