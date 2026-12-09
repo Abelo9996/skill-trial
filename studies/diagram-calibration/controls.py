@@ -1,0 +1,64 @@
+"""Render authored controls. The grader receives only an anonymous PNG."""
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+from playwright.sync_api import sync_playwright
+
+from grade import grade
+
+
+def document(reverse, clip):
+    labels = "".join(
+        f'<text x="150" y="{y}" class="{label}">{label}</text>'
+        for label, y in [("Draft", 36), ("Review", 126), ("Publish", 216)]
+    )
+    # The second connector can send the same visible labels in the wrong direction.
+    arrow = '<path d="M148 0h4v28h10l-12 16-12-16h10z"/>'
+    second = "translate(0 184) scale(1 -1)" if reverse else "translate(0 140)"
+    css = "@media(max-width:400px){.Publish{clip-path:url(#half)}}" if clip else ""
+    return f"""<!doctype html><html lang="en"><meta name="viewport" content="width=device-width">
+<title>Editorial review process</title><style>
+body{{margin:0;background:white}} svg{{display:block;width:300px;margin:0 auto}}
+text{{font: bold 23px Arial,sans-serif;text-anchor:middle;fill:#172623}}
+path{{fill:#172623}}{css}</style>
+<svg viewBox="0 0 300 245" role="img" aria-labelledby="chart">
+<title id="chart">Editorial review process</title>
+<defs><clipPath id="half"><rect width="150" height="245"/></clipPath></defs>
+{labels}<g transform="translate(0 50)">{arrow}</g><g transform="{second}">{arrow}</g>
+</svg></html>"""
+
+
+def calibrate(out):
+    out.mkdir(parents=True, exist_ok=True)
+    results = []
+    with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=shutil.which("google-chrome"))
+        for case, reverse, clip in [("reference", False, False), ("reversed", True, False),
+                                    ("clipped", False, True)]:
+            page_file = Path(tmp) / "figure.html"
+            page_file.write_text(document(reverse, clip), encoding="utf-8")
+            for width in [320, 960]:
+                page = browser.new_page(viewport={"width": width, "height": 260}, offline=True)
+                page.goto(page_file.as_uri())
+                png = out / f"{len(results) + 1:02}.png"
+                page.screenshot(path=png)
+                page.close()
+                verdict = grade(png)
+                results.append(dict(case=case, width=width, image=png.name, grade=verdict))
+        browser.close()
+    (out / "grades.json").write_text(json.dumps(results, indent=2) + "\n")
+    for row in results:
+        case, width, grade_row = row["case"], row["width"], row["grade"]
+        clipped = case == "clipped" and width == 320
+        assert grade_row["missing_or_duplicate_labels"] == (["Publish"] if clipped else []), row
+        assert grade_row["arrows"]["Draft to Review"] == "down", row
+        if not clipped:
+            assert grade_row["arrows"]["Review to Publish"] == ("up" if case == "reversed" else "down"), row
+        assert grade_row["passed"] == (case != "reversed" and not clipped), row
+
+
+if __name__ == "__main__":
+    calibrate(Path(sys.argv[1]))
