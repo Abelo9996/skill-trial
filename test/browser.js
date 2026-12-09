@@ -247,13 +247,17 @@ async function main() {
     const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
     for (const [index, comparison] of comparisons.entries()) {
       if (slugs[index] === "pdf-columns") {
-        const {runs} = require("../docs/studies/pdf-columns/trial.json");
-        const scores = ["skill", "none", "neutral"].map(arm => {
-          const completed = runs.filter(row => row.arm === arm && ["pass","fail"].includes(row.status));
-          return completed.filter(row => row.status === "pass").length + " / " + completed.length;
+        const expected = ["pdf-columns", "pdf-page-fields"].map(slug => {
+          const {runs} = JSON.parse(fs.readFileSync(path.join(root, "docs/studies", slug, "trial.json")));
+          return ["skill", "none", "neutral"].map(arm => {
+            const attempts = runs.filter(row => row.arm === arm);
+            assert.equal(attempts.length, 2);
+            return attempts.filter(row => row.status === "pass").length + " / " + attempts.length;
+          });
         });
-        assert.deepEqual(comparison.conditions, ["Task", "Real skill", "No skill", "Neutral text"]);
-        assert.deepEqual(comparison.grades, [scores]);
+        assert.deepEqual(comparison.conditions, ["Tool interface", "Real skill", "No skill", "Neutral text"]);
+        assert.deepEqual(comparison.rules, ["Option array", "Named fields"]);
+        assert.deepEqual(comparison.grades, expected);
         continue;
       }
       if (slugs[index] === "ffmpeg-metadata") {

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "title": "Extract a PDF table with named page and layout fields",
+  "kind": "experiment",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "timeoutSeconds": 180,
+  "maxOutputTokens": 192,
+  "skillWords": 1006,
+  "skillHash": "a0b7693ae36afef88b92fad7ef42ddce880e76418090e8be12a4922522423589",
+  "tasks": [
+    {
+      "id": "station-table",
+      "title": "Extract page two with its aligned columns"
+    }
+  ],
+  "runs": [
+    {
+      "task": "station-table",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "station-table",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "pass"
+    },
+    {
+      "task": "station-table",
+      "repeat": 1,
+      "arm": "none",
+      "status": "pass"
+    },
+    {
+      "task": "station-table",
+      "repeat": 2,
+      "arm": "none",
+      "status": "pass"
+    },
+    {
+      "task": "station-table",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "pass"
+    },
+    {
+      "task": "station-table",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    }
+  ]
+}
