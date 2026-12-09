@@ -236,16 +236,24 @@ async function main() {
       width: 320, height: 710, deviceScaleFactor: 1, mobile: true,
     });
     await cmd("Page.navigate", { url: pathToFileURL(path.join(root, "docs/studies/index.html")).href });
-    await until("document.querySelectorAll('article h2 a').length === 6");
+    await until("document.querySelectorAll('article h2 a').length === 7");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
     const comparisons = await evaluate(`Array.from(document.querySelectorAll("article > div > table"), table => ({
       conditions: Array.from(table.querySelectorAll("thead th"), cell => cell.textContent),
       grades: Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent)),
       rules: Array.from(table.querySelectorAll('th[scope="row"]'), cell => cell.textContent)
     }))`);
-    assert.equal(comparisons.length, 6);
+    assert.equal(comparisons.length, 7);
     const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
     for (const [index, comparison] of comparisons.entries()) {
+      if (slugs[index] === "xlsx-rich-text") {
+        const rows = require("../docs/studies/xlsx-rich-text/inspections.json");
+        const expected = ["original", "alias"].map(mode =>
+          ["skill","none","neutral"].map(arm => rows.filter(row => row.arm === arm && row[mode].passes).length + " / 2"));
+        assert.deepEqual(comparison.rules, ["Original", "Field aliasPost-hoc replay"]);
+        assert.deepEqual(comparison.grades, expected);
+        continue;
+      }
       if (slugs[index] === "pdf-columns") {
         const expected = ["pdf-columns", "pdf-page-fields"].map(slug => {
           const {runs} = JSON.parse(fs.readFileSync(path.join(root, "docs/studies", slug, "trial.json")));
@@ -319,6 +327,13 @@ async function main() {
     await evaluate("document.querySelector('article h2 a').click()");
     await until("document.querySelector('#title')?.textContent.includes('Brand Guidelines')");
     assert.equal(await evaluate("document.querySelectorAll('.task').length"), 2);
+    await cmd("Page.navigate", {url:pathToFileURL(path.join(root,"docs/studies/index.html")).href});
+    await until("document.querySelector('#xlsx-rich-text h2 a')");
+    await evaluate("document.querySelector('#xlsx-rich-text h2 a').focus()");
+    await cmd("Input.dispatchKeyEvent", {type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,text:"\r"});
+    await cmd("Input.dispatchKeyEvent", {type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+    await until("document.querySelector('#title')?.textContent.includes('XLSX')");
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
     assert.deepEqual(exceptions, []);
     console.log(
       "Verified desktop and mobile layouts, comparison, filtering, drill-down, file import and keyboard focus.",

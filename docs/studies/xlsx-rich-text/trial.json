@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "title": "Can the XLSX skill preserve inline bold during a cell edit?",
+  "kind": "experiment",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "timeoutSeconds": 180,
+  "maxOutputTokens": 192,
+  "skillWords": 1497,
+  "skillHash": "58abb7a99900bfc433f803ecd9a9f53dd3db6699cf5dc47c8b09bd07a963c357",
+  "tasks": [
+    {
+      "id": "packing-edit",
+      "title": "Keep the handling note intact"
+    }
+  ],
+  "runs": [
+    {
+      "task": "packing-edit",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "packing-edit",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "packing-edit",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "packing-edit",
+      "repeat": 2,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "packing-edit",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "packing-edit",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    }
+  ]
+}
