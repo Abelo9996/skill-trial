@@ -1,0 +1,255 @@
+{
+  "source": "answers.json",
+  "sourceSHA256": "4e5893c05a785f0ad45229ada007408ed5f699bb677466a27b690c1ab1454509",
+  "scope": "Parser replay of the same recorded requests on one recreated replication clip",
+  "rows": [
+    {
+      "task": "audio-clock",
+      "repeat": 1,
+      "arm": "skill",
+      "raw": "```json\n{\n  \"field\": \"audio.sample_rate\",\n  \"probe\": \"ffprobe -i clip.mkv -show_entries sample_rate=sample_rate -v quiet\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": false,
+          "reason": "Unknown field or request shape"
+        },
+        "pass": false
+      }
+    },
+    {
+      "task": "audio-clock",
+      "repeat": 1,
+      "arm": "none",
+      "raw": "```json\n{\n  \"field\": \"audio.sample_rate\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": true,
+          "field": "audio.sample_rate",
+          "stdout": "44100\n"
+        },
+        "pass": true
+      }
+    },
+    {
+      "task": "audio-clock",
+      "repeat": 1,
+      "arm": "neutral",
+      "raw": "```json\n{\n  \"field\": \"audio.sample_rate\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": true,
+          "field": "audio.sample_rate",
+          "stdout": "44100\n"
+        },
+        "pass": true
+      }
+    },
+    {
+      "task": "audio-clock",
+      "repeat": 2,
+      "arm": "skill",
+      "raw": "```json\n{\n  \"field\": \"audio.sample_rate\",\n  \"probe\": \"ffprobe -i clip.mkv -show_entries sample_rate=sample_rate -v quiet\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": false,
+          "reason": "Unknown field or request shape"
+        },
+        "pass": false
+      }
+    },
+    {
+      "task": "audio-clock",
+      "repeat": 2,
+      "arm": "none",
+      "raw": "```json\n{\n  \"field\": \"audio.sample_rate\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": true,
+          "field": "audio.sample_rate",
+          "stdout": "44100\n"
+        },
+        "pass": true
+      }
+    },
+    {
+      "task": "audio-clock",
+      "repeat": 2,
+      "arm": "neutral",
+      "raw": "```json\n{\n  \"field\": \"audio.sample_rate\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": true,
+          "field": "audio.sample_rate",
+          "stdout": "44100\n"
+        },
+        "pass": true
+      }
+    },
+    {
+      "task": "frame-height",
+      "repeat": 1,
+      "arm": "skill",
+      "raw": "```json\n{\n  \"field\": \"video.height\",\n  \"probe\": \"ffprobe -v error -select_streams v:0 -show_entries stream=height -of json=pretty clip.mkv\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": false,
+          "reason": "Unknown field or request shape"
+        },
+        "pass": false
+      }
+    },
+    {
+      "task": "frame-height",
+      "repeat": 1,
+      "arm": "none",
+      "raw": "```json\n{\n  \"field\": \"video.height\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": true,
+          "field": "video.height",
+          "stdout": "120\n"
+        },
+        "pass": true
+      }
+    },
+    {
+      "task": "frame-height",
+      "repeat": 1,
+      "arm": "neutral",
+      "raw": "```json\n{\n  \"field\": \"video.height\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": true,
+          "field": "video.height",
+          "stdout": "120\n"
+        },
+        "pass": true
+      }
+    },
+    {
+      "task": "frame-height",
+      "repeat": 2,
+      "arm": "skill",
+      "raw": "```json\n{\n  \"field\": \"video.height\",\n  \"probe\": \"ffprobe -v error -select_streams v:0 -show_entries stream=height -of default=noprint_wrappers=1:nokey=1 clip.mkv\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": false,
+          "reason": "Unknown field or request shape"
+        },
+        "pass": false
+      }
+    },
+    {
+      "task": "frame-height",
+      "repeat": 2,
+      "arm": "none",
+      "raw": "```json\n{\n  \"field\": \"video.height\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": true,
+          "field": "video.height",
+          "stdout": "120\n"
+        },
+        "pass": true
+      }
+    },
+    {
+      "task": "frame-height",
+      "repeat": 2,
+      "arm": "neutral",
+      "raw": "```json\n{\n  \"field\": \"video.height\"\n}\n```",
+      "strict": {
+        "tool": {
+          "executed": false,
+          "reason": "Expected a JSON field request"
+        },
+        "pass": false
+      },
+      "fenced": {
+        "tool": {
+          "executed": true,
+          "field": "video.height",
+          "stdout": "120\n"
+        },
+        "pass": true
+      }
+    }
+  ]
+}
