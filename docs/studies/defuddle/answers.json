@@ -1,0 +1,194 @@
+[
+  {
+    "task": "clean-article",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  {\\n    \\\"parse\\\": \\\"article.html\\\",\\n    \\\"markdown\\\": true,\\n    \\\"property\\\": \\\"title\\\",\\n    \\\"property\\\": \\\"description\\\",\\n    \\\"property\\\": \\\"domain\\\"\\n  }\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 590,
+      "total_tokens": 636,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "clean-article",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  {\\n    \\\"parse\\\": {\\n      \\\"source\\\": \\\"article.html\\\",\\n      \\\"output\\\": \\\"clean-markdown.md\\\",\\n      \\\"markdown\\\": true,\\n      \\\"property\\\": \\\"content\\\"\\n    }\\n  }\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 49,
+      "prompt_tokens": 319,
+      "total_tokens": 368,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "clean-article",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"parse\\\": [\\n    {\\n      \\\"source\\\": \\\"article.html\\\",\\n      \\\"output\\\": \\\"clean_article.md\\\",\\n      \\\"markdown\\\": true,\\n      \\\"frontmatter\\\": true,\\n      \\\"property\\\": \\\"title\\\",\\n      \\\"property\\\": \\\"description\\\",\\n      \\\"property\\\": \\\"domain\\\"\\n    }\\n  ]\\n}\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 69,
+      "prompt_tokens": 499,
+      "total_tokens": 568,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\\"parse\\\", \\\"--property\\\", \\\"title\\\", \\\"article.html\\\"]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 18,
+      "prompt_tokens": 485,
+      "total_tokens": 503,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  {\\n    \\\"parse\\\": \\\"article.html\\\",\\n    \\\"article.html\\\": \\\"Extract just the page title from article.html for a reading list. Deliver only the title.\\\",\\n    \\\"title\\\": \\\"Extract just the page title from article.html for a reading list.\\\"\\n  }\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 61,
+      "prompt_tokens": 576,
+      "total_tokens": 637,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  \\\"parse\\\",\\n  \\\"article.html\\\",\\n  \\\"-p\\\", \\\"title\\\",\\n  \\\"-o\\\", \\\"title.txt\\\"\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Unsupported extraction options\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 305,
+      "total_tokens": 336,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"title\\\": \\\"Article Title\\\"\\n}\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 576,
+      "total_tokens": 591,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  \\\"parse\\\",\\n  \\\"--output\\\",\\n  \\\"title.txt\\\",\\n  \\\"--property\\\",\\n  \\\"title\\\",\\n  \\\"article.html\\\"\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 305,
+      "total_tokens": 338,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  {\\n    \\\"parse\\\": {\\n      \\\"source\\\": \\\"article.html\\\",\\n      \\\"property\\\": \\\"title\\\"\\n    }\\n  }\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 485,
+      "total_tokens": 518,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "clean-article",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  {\\n    \\\"parse\\\": {\\n      \\\"source\\\": \\\"article.html\\\",\\n      \\\"output\\\": \\\"clean_article.md\\\",\\n      \\\"markdown\\\": true,\\n      \\\"frontmatter\\\": true,\\n      \\\"property\\\": \\\"content\\\"\\n    }\\n  }\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 55,
+      "prompt_tokens": 319,
+      "total_tokens": 374,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "clean-article",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"html\\\": \\\"<html><head><title>Article Title</title></head><body><h1>Article Title</h1><p>This is the first paragraph of the article.</p><p>This is the second paragraph of the article.</p></body></html>\\\",\\n  \\\"markdown\\\": \\\"# Article Title\\\\n\\\\nThis is the first paragraph of the article.\\\\n\\\\nThis is the second paragraph of the article.\\\"\\n}\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 93,
+      "prompt_tokens": 590,
+      "total_tokens": 683,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "clean-article",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  {\\n    \\\"parse\\\": {\\n      \\\"source\\\": \\\"article.html\\\",\\n      \\\"markdown\\\": true,\\n      \\\"property\\\": \\\"content\\\"\\n    }\\n  }\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and the fixture filename\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 39,
+      "prompt_tokens": 499,
+      "total_tokens": 538,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]
