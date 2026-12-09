@@ -1,0 +1,98 @@
+[
+  {
+    "task": "page-title",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n[\\\"parse\\\",\\\"article.html\\\",\\\"-p\\\",\\\"title\\\"]\\n```\",\"tool\":{\"executed\":true,\"stdout\":\"Marsh lantern field notes\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 501,
+      "total_tokens": 517,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "none",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n[\\\"parse\\\",\\\"article.html\\\",\\\"-p\\\",\\\"title\\\"]\\n```\",\"tool\":{\"executed\":true,\"stdout\":\"Marsh lantern field notes\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 321,
+      "total_tokens": 337,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n[\\n  \\\"parse\\\",\\n  \\\"article.html\\\",\\n  \\\"--p\\\",\\n  \\\"title\\\"\\n]\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Unsupported extraction options\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 592,
+      "total_tokens": 616,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "none",
+    "repeat": 2,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n[\\n  \\\"parse\\\",\\n  \\\"article.html\\\",\\n  \\\"--property\\\",\\n  \\\"title\\\"\\n]\\n```\",\"tool\":{\"executed\":true,\"stdout\":\"Marsh lantern field notes\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 321,
+      "total_tokens": 345,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"title\\\": \\\"Defuddle: Extract clean Markdown from HTML pages with Defuddle CLI.\\\"\\n}\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Expected parse and one local article.html\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 26,
+      "prompt_tokens": 592,
+      "total_tokens": 618,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "page-title",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n[\\n  \\\"parse\\\",\\n  \\\"article.html\\\",\\n  \\\"-p\\\", \\\"title\\\"\\n]\\n```\",\"tool\":{\"executed\":true,\"stdout\":\"Marsh lantern field notes\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 23,
+      "prompt_tokens": 501,
+      "total_tokens": 524,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]
