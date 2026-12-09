@@ -41,7 +41,9 @@
             : delta < 0
               ? "worse"
               : "tied";
-      if (filter !== "all" && filter !== type) continue;
+      const incomplete = task.complete < task.repeats;
+      if (filter === "incomplete" ? !incomplete : filter !== "all" && filter !== type)
+        continue;
       if (host.children.length === limit) {
         const more = node("button", "Show more tasks");
         more.type = "button";
@@ -69,6 +71,10 @@
           "difference",
         ),
       );
+      if (incomplete) {
+        const coverage = node("small", task.complete + " / " + task.repeats + " matched", "row-coverage");
+        head.querySelector(".taskname").append(coverage);
+      }
       row.append(head);
       row.ontoggle = () => {
         if (!row.open || row.querySelector("table")) return;

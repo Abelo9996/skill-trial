@@ -470,6 +470,13 @@ footer {
   }
 }
 
+.row-coverage {
+  display: block;
+  font-size: .8rem;
+  font-weight: normal;
+  color: var(--muted);
+}
+
 .study-links {
   display: flex;
   flex-wrap: wrap;
@@ -493,7 +500,7 @@ footer {
 <div class="lead"><span class="overline">Change in pass rate</span><div class="metric" id="delta"></div><p id="verdict"></p></div>
 <div class="chart"><h2>Pass rate by condition</h2><div id="bars"></div><p class="caption">Each task has equal weight. Only complete three-way repeats count.</p></div></section>
 <section class="evidence"><div><h2 id="evidence-head"></h2><p id="evidence-note"></p></div><span id="coverage"></span></section>
-<section class="tasks"><div class="section-head"><div><h2>Task outcomes</h2><p>Regressions appear first. Open a task to inspect each repeat.</p></div><label>Show tasks <select id="filter"><option value="all">All outcomes</option><option value="better">Improved</option><option value="worse">Regressed</option><option value="tied">Unchanged</option><option value="unscored">Unscored</option></select></label></div><div id="rows"></div></section>
+<section class="tasks"><div class="section-head"><div><h2>Task outcomes</h2><p>Regressions appear first. Open a task to inspect each repeat.</p></div><label>Show tasks <select id="filter"><option value="all">All outcomes</option><option value="better">Improved</option><option value="worse">Regressed</option><option value="tied">Unchanged</option><option value="unscored">Unscored</option><option value="incomplete">Incomplete evidence</option></select></label></div><div id="rows"></div></section>
 <details class="method"><summary>How to read this experiment</summary><p id="source-note"></p><p>The no-skill condition measures the change from adding the full instructions. Neutral text checks how much the instruction content adds beyond a similar amount of text. A percentage point is an absolute difference between pass rates.</p><p>Each row compares the same task across conditions. An error or missing outcome removes that entire repeat from all three rates. Each task with a complete repeat gets one equal vote in the average. The two-sided exact sign test counts improved and regressed tasks and drops ties. It assumes independent task directions. Related tasks weaken that assumption.</p><p id="test"></p></details>
 </main><footer class="shell"><button type="button" id="download">Download this trial ↓</button><a href="https://github.com/Abelo9996/skill-trial#run-your-own-trial">Run your own trial ↗</a></footer>
 <script id="trial-data" type="application/json">{"version":1,"title":"Defuddle title extraction with flexible option order","kind":"experiment","model":"Qwen2.5-Coder-1.5B-Instruct Q4_K_M","repeats":2,"timeoutSeconds":180,"maxOutputTokens":384,"skillWords":178,"skillHash":"4246fcc052255279f51b459f872c75f3052dd57d62a5e1a16c338f340ec8222d","tasks":[{"id":"page-title","title":"Page title only"}],"runs":[{"task":"page-title","repeat":1,"arm":"neutral","status":"pass"},{"task":"page-title","repeat":1,"arm":"none","status":"pass"},{"task":"page-title","repeat":1,"arm":"skill","status":"fail"},{"task":"page-title","repeat":2,"arm":"none","status":"pass"},{"task":"page-title","repeat":2,"arm":"skill","status":"fail"},{"task":"page-title","repeat":2,"arm":"neutral","status":"pass"}]}</script><script>"use strict";
@@ -696,7 +703,9 @@ if (typeof module !== "undefined" && module.exports)
             : delta < 0
               ? "worse"
               : "tied";
-      if (filter !== "all" && filter !== type) continue;
+      const incomplete = task.complete < task.repeats;
+      if (filter === "incomplete" ? !incomplete : filter !== "all" && filter !== type)
+        continue;
       if (host.children.length === limit) {
         const more = node("button", "Show more tasks");
         more.type = "button";
@@ -724,6 +733,10 @@ if (typeof module !== "undefined" && module.exports)
           "difference",
         ),
       );
+      if (incomplete) {
+        const coverage = node("small", task.complete + " / " + task.repeats + " matched", "row-coverage");
+        head.querySelector(".taskname").append(coverage);
+      }
       row.append(head);
       row.ontoggle = () => {
         if (!row.open || row.querySelector("table")) return;

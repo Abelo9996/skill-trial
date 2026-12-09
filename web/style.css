@@ -467,6 +467,13 @@ footer {
   }
 }
 
+.row-coverage {
+  display: block;
+  font-size: .8rem;
+  font-weight: normal;
+  color: var(--muted);
+}
+
 .study-links {
   display: flex;
   flex-wrap: wrap;
