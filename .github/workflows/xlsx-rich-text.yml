@@ -1,0 +1,35 @@
+name: XLSX rich text pilot
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'studies/xlsx-rich-text/**'
+      - '.github/workflows/xlsx-rich-text.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: node studies/xlsx-rich-text/calibrate.js
+      - run: bash studies/2026-12-popular/hosted.sh "$RUNNER_TEMP/pilot" studies/xlsx-rich-text
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xlsx-rich-text
+          path: |
+            ${{ runner.temp }}/pilot/publish/
+            ${{ runner.temp }}/pilot/xlsx-rich-text/workbooks/
+            ${{ runner.temp }}/pilot/xlsx-rich-text/responses.jsonl
+            ${{ runner.temp }}/pilot/xlsx-rich-text/result/trial.json
