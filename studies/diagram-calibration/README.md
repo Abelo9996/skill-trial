@@ -2,7 +2,7 @@
 
 Can a reviewer distinguish a reversed arrow from the intended process, and spot a label clipped on a phone? The requested process reads Draft → Review → Publish. The [Diagram Design pilot](https://github.com/Abelo9996/skill-trial/issues/8) needs this check before comparing model outputs.
 
-The workflow renders three authored HTML/SVG controls in offline Chromium at 320 and 960 pixels. All three files contain the same label text. One reverses the second arrow. Another clips the final word only on narrow screens. The grader receives one PNG at a time, reads words with Tesseract, and measures the taper of the dark arrowhead between each pair of visible labels.
+The workflow renders authored HTML/SVG controls in offline Chromium at 320 and 960 pixels. The first three files contain the same label text. One reverses the second arrow. Another clips the final word only on narrow screens. The grader receives one PNG at a time, reads words with Tesseract, and measures the taper of the dark arrowhead between each pair of visible labels.
 
 | Control | 320 px | 960 px |
 | --- | --- | --- |
@@ -10,11 +10,11 @@ The workflow renders three authored HTML/SVG controls in offline Chromium at 320
 | Reversed | Review to Publish points up | Review to Publish points up |
 | Clipped | Publish is unreadable | Both arrows point down |
 
-Run the [calibration workflow](../../.github/workflows/diagram-controls.yml) on a fork. Download the sixteen screenshots and grades.json from its artifact. With Chrome, Tesseract, Pillow and Playwright installed, run the fixture locally with the following command.
+Run the [calibration workflow](../../.github/workflows/diagram-controls.yml) on a fork. Download the 22 screenshots and grades.json from its artifact. With Chrome, Tesseract, Pillow and Playwright installed, run the fixture locally with the following command.
 
     python studies/diagram-calibration/controls.py /tmp/diagram-grades
 
-This calibration covers a high-contrast vertical layout with solid triangular arrowheads. The results describe the grader on these controls. A contributor can challenge it with an independently drawn chart, different arrowheads or an extra edge. Broader layout support, a shared render-and-revise interface and enough context for the pinned skill and its required references are still needed for a model study.
+This calibration covers high-contrast top-to-bottom layouts with solid triangular arrowheads. The results describe the grader on these controls. A contributor can challenge it with an independently drawn chart, different arrowheads or an extra edge. Broader layout support, a shared render-and-revise interface and enough context for the pinned skill and its required references are still needed for a model study.
 
 ## An extra path between the same three labels
 
@@ -34,3 +34,12 @@ A detached frame used to fail the plain drawing check. The grader now recognizes
 | [Open outline](controls/open-frame.png) | Fail under the restricted rule |
 
 The wide raster checks center the same authored drawing on a wider canvas. They test placement. The HTML controls above exercise responsive rendering. A detached frame is one supported decoration. Broader layouts and equal render-and-revise tools still need calibration before grading model output.
+
+
+## When the labels are staggered
+
+![Draft to Review to Publish with two straight angled connectors](controls/angled.svg)
+
+The first arrow slopes right and the second slopes left. The grader follows the line between the centers of each pair of words and reads the arrowhead along that line. It checks whether both ends of each angled connector sit on the expected path.
+
+The workflow renders the drawing above, a version with the second arrow reversed, and one with that arrow shifted sideways. At both viewport widths, the reference should pass, the reversed arrow should point back toward Review, and the shifted arrow should be flagged as off-axis. These controls cover straight connectors between labels arranged from top to bottom. Curved paths, arbitrary node placement, and free-form model diagrams still need separate calibration.

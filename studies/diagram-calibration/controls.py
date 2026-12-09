@@ -37,10 +37,16 @@ def calibrate(out):
     results = []
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=shutil.which("google-chrome"))
-        for case, reverse, clip in [("reference", False, False), ("reversed", True, False),
-                                    ("clipped", False, True)]:
+        fixtures = [(case, document(reverse, clip)) for case, reverse, clip in
+                    [("reference", False, False), ("reversed", True, False), ("clipped", False, True)]]
+        angled = (Path(__file__).parent / "controls" / "angled.svg").read_text()
+        for name, transform in [("angled", ""), ("angled-reversed", "rotate(180 123.4 161)"),
+                                ("angled-displaced", "translate(17 0)")]:
+            drawing = angled.replace('id="review-publish"', f'id="review-publish" transform="{transform}"') if transform else angled
+            fixtures.append((name, '<!doctype html><style>body{margin:0}svg{display:block;margin:auto}</style>' + drawing))
+        for case, markup in fixtures:
             page_file = Path(tmp) / "figure.html"
-            page_file.write_text(document(reverse, clip), encoding="utf-8")
+            page_file.write_text(markup, encoding="utf-8")
             for width in [320, 960]:
                 page = browser.new_page(viewport={"width": width, "height": 260}, offline=True)
                 page.goto(page_file.as_uri())
@@ -78,7 +84,15 @@ def calibrate(out):
             assert grade_row["arrows"]["Review to Publish"] == ("up" if case == "reversed" else "down"), row
         assert grade_row["passed"] == (case != "reversed" and not clipped), row
 
-    reference, bypass = results[6:8]
+    for row in (r for r in results if r["case"].startswith("angled")):
+        verdict = row["grade"]
+        assert not verdict["missing_or_duplicate_labels"], row
+        assert verdict["arrows"]["Draft to Review"] == "down", row
+        expected = {"angled": "down", "angled-reversed": "up", "angled-displaced": "off-axis connector"}
+        assert verdict["arrows"]["Review to Publish"] == expected[row["case"]], row
+        assert verdict["passed"] == (row["case"] == "angled"), row
+
+    reference, bypass = [r for r in results if r["case"].startswith("independent-")]
     assert reference["grade"]["passed"], reference
     assert bypass["grade"]["arrows"] == reference["grade"]["arrows"], bypass
     assert not bypass["grade"]["passed"] and bypass["grade"]["unexplained_dark_pixels"] > 0, bypass
