@@ -196,6 +196,23 @@ async function main() {
     await evaluate("document.querySelector('.task summary').click()");
     await until("document.querySelector('.task tbody tr')");
     assert.equal(await evaluate("document.querySelectorAll('.task tbody tr').length"), 1);
+    // One scored repeat can coexist with missing evidence on the same task.
+    resumed.runs.pop();
+    fs.writeFileSync(resumedFile, JSON.stringify(resumed));
+    await upload(resumedFile);
+    await until("document.querySelector('#coverage').textContent === '2 / 3 matched repeats'");
+    await cmd("Emulation.setDeviceMetricsOverride", {
+      width: 320, height: 710, deviceScaleFactor: 1, mobile: true,
+    });
+    await evaluate("document.querySelector('#filter').focus()");
+    for (const type of ["keyDown", "keyUp"])
+      await cmd("Input.dispatchKeyEvent", {type, key: "End", windowsVirtualKeyCode: 35});
+    await until("document.querySelector('#filter').value === 'incomplete'");
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.taskname'), el => el.textContent)"),
+      ["Long1 / 2 matched"]);
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
+    await evaluate("document.querySelector('.task summary').click()");
+    await until("document.querySelector('.task tbody tr:last-child td:last-child')?.textContent === 'Missing'");
     await upload(good);
     await until(
       "document.querySelector('#error').hidden && document.querySelectorAll('.task').length===6",
