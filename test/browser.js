@@ -280,9 +280,13 @@ async function main() {
     }
     const evidence = require("../docs/studies/ffmpeg-fenced/parser-replay.json");
     await evaluate("document.querySelector('#parser-replay summary').focus()");
-    for (const type of ["keyDown", "keyUp"]) {
-      await cmd("Input.dispatchKeyEvent", { type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
-    }
+    assert.equal(await evaluate("document.activeElement.matches('#parser-replay summary')"), true);
+    await cmd("Input.dispatchKeyEvent", {
+      type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r",
+    });
+    await cmd("Input.dispatchKeyEvent", {
+      type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13,
+    });
     await until("document.querySelector('#parser-replay').open");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
     const replayCells = await evaluate(`Array.from(document.querySelectorAll("#parser-replay tbody tr"), row =>
