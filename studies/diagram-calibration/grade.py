@@ -54,6 +54,10 @@ def arrow_direction(image, source, target):
         if ink:
             rows.append((row, ink[0], ink[-1]))
     if abs(dx) > 12 and rows:
+        # A detached triangular tip can taper in the right direction by itself.
+        # A connector on this fixture spans at least half the gap between labels.
+        if rows[-1][0] - rows[0][0] + 1 < (bottom - top) / (2 * uy):
+            return "incomplete connector"
         # A vertical or displaced arrow between staggered words can have a readable
         # head and still miss the intended path. Check the shaft and tip alignment.
         if any(abs(median((l + r) / 2 for _, l, r in edge) - 23) > 6

@@ -40,10 +40,18 @@ def calibrate(out):
         fixtures = [(case, document(reverse, clip)) for case, reverse, clip in
                     [("reference", False, False), ("reversed", True, False), ("clipped", False, True)]]
         angled = (Path(__file__).parent / "controls" / "angled.svg").read_text()
-        for name, transform in [("angled", ""), ("angled-reversed", "rotate(180 123.4 161)"),
-                                ("angled-displaced", "translate(17 0)")]:
-            drawing = angled.replace('id="review-publish"', f'id="review-publish" transform="{transform}"') if transform else angled
-            fixtures.append((name, '<!doctype html><style>body{margin:0}svg{display:block;margin:auto}</style>' + drawing))
+        # Construct the negatives by altering only the second connector.
+        group = '<g id="review-publish"'
+        shaft = 'M-2 0h4v32h9L0 49l-11-17h9z'
+        prefix, connector = angled.split(group)
+        variants = {
+            "angled": angled,
+            "angled-reversed": angled.replace(group, group + ' transform="rotate(180 123.4 161)"'),
+            "angled-displaced": angled.replace(group, group + ' transform="translate(17 0)"'),
+            "angled-tip-only": prefix + group + connector.replace(shaft, 'M-11 32h22L0 49z'),
+        }
+        style = '<!doctype html><style>body{margin:0}svg{display:block;margin:auto}</style>'
+        fixtures.extend((name, style + drawing) for name, drawing in variants.items())
         for case, markup in fixtures:
             page_file = Path(tmp) / "figure.html"
             page_file.write_text(markup, encoding="utf-8")
@@ -88,7 +96,8 @@ def calibrate(out):
         verdict = row["grade"]
         assert not verdict["missing_or_duplicate_labels"], row
         assert verdict["arrows"]["Draft to Review"] == "down", row
-        expected = {"angled": "down", "angled-reversed": "up", "angled-displaced": "off-axis connector"}
+        expected = {"angled": "down", "angled-reversed": "up",
+                    "angled-displaced": "off-axis connector", "angled-tip-only": "incomplete connector"}
         assert verdict["arrows"]["Review to Publish"] == expected[row["case"]], row
         assert verdict["passed"] == (row["case"] == "angled"), row
 

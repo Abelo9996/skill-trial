@@ -10,7 +10,7 @@ The workflow renders authored HTML/SVG controls in offline Chromium at 320 and 9
 | Reversed | Review to Publish points up | Review to Publish points up |
 | Clipped | Publish is unreadable | Both arrows point down |
 
-Run the [calibration workflow](../../.github/workflows/diagram-controls.yml) on a fork. Download the 22 screenshots and grades.json from its artifact. With Chrome, Tesseract, Pillow and Playwright installed, run the fixture locally with the following command.
+Run the [calibration workflow](../../.github/workflows/diagram-controls.yml) on a fork. Download the 24 screenshots and grades.json from its artifact. With Chrome, Tesseract, Pillow and Playwright installed, run the fixture locally with the following command.
 
     python studies/diagram-calibration/controls.py /tmp/diagram-grades
 
@@ -42,4 +42,4 @@ The wide raster checks center the same authored drawing on a wider canvas. They 
 
 The first arrow slopes right and the second slopes left. The grader follows the line between the centers of each pair of words and reads the arrowhead along that line. It checks whether both ends of each angled connector sit on the expected path.
 
-The workflow renders the drawing above, a version with the second arrow reversed, and one with that arrow shifted sideways. At both viewport widths, the reference should pass, the reversed arrow should point back toward Review, and the shifted arrow should be flagged as off-axis. These controls cover straight connectors between labels arranged from top to bottom. Curved paths, arbitrary node placement, and free-form model diagrams still need separate calibration.
+The workflow renders the drawing above, a version with the second arrow reversed, one with the arrow shifted sideways, and one with just its tip. At both viewport widths, the reference should pass, the reversed arrow should point back toward Review, the shifted arrow should be flagged as off-axis, and the lone arrowhead should be marked incomplete. These controls cover straight connectors between labels arranged from top to bottom. Curved paths, arbitrary node placement, and free-form model diagrams still need separate calibration.
