@@ -1,0 +1,28 @@
+name: Diagram grader controls
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'studies/diagram-calibration/**'
+      - '.github/workflows/diagram-controls.yml'
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr
+          python -m pip install Pillow==11.3.0 playwright==1.56.0
+      - run: python studies/diagram-calibration/controls.py "$RUNNER_TEMP/diagram-grades"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagram-grader-controls
+          path: ${{ runner.temp }}/diagram-grades/
