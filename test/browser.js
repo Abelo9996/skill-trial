@@ -221,6 +221,20 @@ async function main() {
     await cmd("Page.navigate", { url: pathToFileURL(path.join(root, "docs/studies/index.html")).href });
     await until("document.querySelectorAll('article h2 a').length === 3");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
+    const comparisons = await evaluate(`Array.from(document.querySelectorAll("article table"), table => ({
+      conditions: Array.from(table.querySelectorAll("thead th"), cell => cell.textContent),
+      grades: Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent)),
+      rules: Array.from(table.querySelectorAll('th[scope="row"]'), cell => cell.textContent)
+    }))`);
+    assert.equal(comparisons.length, 3);
+    const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
+    for (const [index, comparison] of comparisons.entries()) {
+      const {totals} = JSON.parse(fs.readFileSync(path.join(root, "docs/studies", slugs[index], "fence-diagnostic.json")));
+      assert.deepEqual(comparison.conditions, ["Grading rule", "Real skill", "No skill", "Neutral text"]);
+      assert.deepEqual(comparison.rules, ["Original grade", "Fence removedPost-hoc replay"]);
+      assert.deepEqual(comparison.grades, ["strictPasses", "passesAfterUnwrapping"].map(rule =>
+        ["skill", "none", "neutral"].map(arm => totals[arm][rule] + " / " + totals[arm].attempts)));
+    }
     await evaluate("document.querySelector('article h2 a').click()");
     await until("document.querySelector('#title')?.textContent.includes('Brand Guidelines')");
     assert.equal(await evaluate("document.querySelectorAll('.task').length"), 2);
