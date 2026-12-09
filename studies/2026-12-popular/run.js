@@ -3,8 +3,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const {execFileSync} = require("node:child_process");
 const crypto = require("node:crypto");
-const spec = require("./protocol.json");
-const {grade} = require("./grade");
+const studyDir = process.argv[3] ? path.resolve(process.argv[3]) : __dirname;
+const spec = require(path.join(studyDir,"protocol.json"));
+const {grade} = require(path.join(studyDir,"grade.js"));
 const {neutralText,wordCount} = require("../../lib/trial");
 const {analyze,contrast} = require("../../lib/analysis");
 const hash = s => crypto.createHash("sha256").update(s).digest("hex");
@@ -23,9 +24,9 @@ async function main() {
     if (hash(bytes)!==study.sha256) throw new Error("Skill digest mismatch");
     const skill = bytes.toString("utf8").trim();
     fs.writeFileSync(path.join(dir,"SKILL.md"),bytes);
-    const plan={title:study.title,model:spec.model,skill:"SKILL.md",adapter:path.join(__dirname,"adapter.js"),
-      verifier:path.join(__dirname,"grade.js"),repeats:spec.repeats,maxOutputTokens:spec.maxOutputTokens,
-      timeoutSeconds:180,tasks:study.tasks.map(task=>({...task,fixture}))};
+    const plan={title:study.title,model:spec.model,skill:"SKILL.md",adapter:path.join(studyDir,"adapter.js"),
+      verifier:path.join(studyDir,"grade.js"),repeats:spec.repeats,maxOutputTokens:spec.maxOutputTokens,
+      timeoutSeconds:180,tasks:study.tasks.map(task=>({...task,fixture:task.fixture ? path.resolve(studyDir,task.fixture) : fixture}))};
     const planFile=path.join(dir,"plan.json");
     fs.writeFileSync(planFile,JSON.stringify(plan));
     const log=path.join(dir,"responses.jsonl");
