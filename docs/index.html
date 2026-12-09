@@ -535,12 +535,18 @@ function analyze(data) {
   );
   ensure(Array.isArray(data.runs), "Trial must contain a runs array.");
   const tasks = new Map();
+  let planned = 0;
   for (const t of data.tasks) {
     ensure(
       t && isText(t.id) && isText(t.title) && !tasks.has(t.id),
       "Each task needs a unique ID and a title.",
     );
+    const repeats = t.repeats === undefined ? data.repeats : t.repeats;
+    ensure(Number.isSafeInteger(repeats) && repeats >= 1 && repeats <= data.repeats,
+      "Invalid task repeat target.");
+    planned += repeats;
     tasks.set(t.id, {
+      repeats,
       id: t.id,
       title: t.title,
       blocks: new Map(),
@@ -559,7 +565,7 @@ function analyze(data) {
     ensure(
       Number.isSafeInteger(run.repeat) &&
         run.repeat >= 1 &&
-        run.repeat <= data.repeats,
+        run.repeat <= tasks.get(run.task).repeats,
       "Repeat is outside the trial plan.",
     );
     const { blocks } = tasks.get(run.task);
@@ -601,7 +607,7 @@ function analyze(data) {
     tasks: [...tasks.values()],
     rates,
     complete,
-    planned: tasks.size * data.repeats,
+    planned,
     included: included.length,
   };
 }
@@ -727,7 +733,7 @@ if (typeof module !== "undefined" && module.exports)
             "p",
             task.complete +
               " of " +
-              data.repeats +
+              task.repeats +
               " complete repeats. Change is measured against " +
               labels[baseline].toLowerCase() +
               ".",
@@ -740,7 +746,7 @@ if (typeof module !== "undefined" && module.exports)
           header.append(node("th", text));
         const tbody = table.createTBody();
         const display = { pass: "Pass", fail: "Fail", error: "Error" };
-        for (let i = 1; i <= data.repeats; i++) {
+        for (let i = 1; i <= task.repeats; i++) {
           const block = task.blocks.get(i) || {},
             tr = tbody.insertRow();
           tr.append(node("th", String(i)));
@@ -765,8 +771,8 @@ if (typeof module !== "undefined" && module.exports)
     $("context").textContent = [
       data.model,
       summary.tasks.length + " tasks",
-      data.repeats +
-        " repeat" +
+      (summary.tasks.some(task => task.repeats !== data.repeats) ? "Up to " : "") +
+        data.repeats + " repeat" +
         (data.repeats === 1 ? "" : "s") +
         " per condition",
       Number.isSafeInteger(data.skillWords)
