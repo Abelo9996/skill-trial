@@ -4,6 +4,8 @@ Does an agent skill help on **your** repo? Run the same tasks with the real skil
 
 **[See the measured popular skills →](https://abelo9996.github.io/skill-trial/studies/)** · [Open the scripted example](https://abelo9996.github.io/skill-trial/) · [Run your own trial](#run-your-own-trial)
 
+In the [XLSX packing-list trial](https://abelo9996.github.io/skill-trial/studies/#xlsx-rich-text), all six original requests failed before saving a workbook. Accepting one field alias on the same replies let both neutral attempts preserve inline bold. Both no-skill attempts flattened the note. Open the two workbooks to compare the saved formatting.
+
 In the [PDF extraction comparison](https://abelo9996.github.io/skill-trial/studies/#pdf-columns), all three conditions tied at 0/2 with an option array. With named fields on the same task, both controls extracted page two twice. The skill scored 0/2 by including page one both times. Open either row to explore the matched attempts.
 
 In the [two-swatch slide trial](https://abelo9996.github.io/skill-trial/studies/#brand-slide), the skill selected the primary orange twice and substituted blue for the requested green. All three conditions scored 0/2 on the saved slides. Open the swatches to inspect each color and download the PowerPoint file.

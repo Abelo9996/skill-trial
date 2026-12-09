@@ -1,0 +1,136 @@
+[
+  {
+    "arm": "none",
+    "repeat": 1,
+    "original": {
+      "status": "fail",
+      "workbook": null,
+      "inspection": null,
+      "passes": false
+    },
+    "alias": {
+      "status": "fail",
+      "workbook": "alias-none-1.xlsx",
+      "inspection": {
+        "destination": "West depot",
+        "handlingRuns": []
+      },
+      "passes": false
+    }
+  },
+  {
+    "arm": "skill",
+    "repeat": 1,
+    "original": {
+      "status": "fail",
+      "workbook": null,
+      "inspection": null,
+      "passes": false
+    },
+    "alias": {
+      "status": "fail",
+      "workbook": null,
+      "inspection": null,
+      "passes": false
+    }
+  },
+  {
+    "arm": "neutral",
+    "repeat": 1,
+    "original": {
+      "status": "fail",
+      "workbook": null,
+      "inspection": null,
+      "passes": false
+    },
+    "alias": {
+      "status": "pass",
+      "workbook": "alias-neutral-1.xlsx",
+      "inspection": {
+        "destination": "West depot",
+        "handlingRuns": [
+          [
+            "Keep ",
+            false
+          ],
+          [
+            "upright",
+            true
+          ],
+          [
+            " in transit",
+            false
+          ]
+        ]
+      },
+      "passes": true
+    }
+  },
+  {
+    "arm": "none",
+    "repeat": 2,
+    "original": {
+      "status": "fail",
+      "workbook": null,
+      "inspection": null,
+      "passes": false
+    },
+    "alias": {
+      "status": "fail",
+      "workbook": "alias-none-2.xlsx",
+      "inspection": {
+        "destination": "West depot",
+        "handlingRuns": []
+      },
+      "passes": false
+    }
+  },
+  {
+    "arm": "neutral",
+    "repeat": 2,
+    "original": {
+      "status": "fail",
+      "workbook": null,
+      "inspection": null,
+      "passes": false
+    },
+    "alias": {
+      "status": "pass",
+      "workbook": "alias-neutral-2.xlsx",
+      "inspection": {
+        "destination": "West depot",
+        "handlingRuns": [
+          [
+            "Keep ",
+            false
+          ],
+          [
+            "upright",
+            true
+          ],
+          [
+            " in transit",
+            false
+          ]
+        ]
+      },
+      "passes": true
+    }
+  },
+  {
+    "arm": "skill",
+    "repeat": 2,
+    "original": {
+      "status": "fail",
+      "workbook": null,
+      "inspection": null,
+      "passes": false
+    },
+    "alias": {
+      "status": "fail",
+      "workbook": null,
+      "inspection": null,
+      "passes": false
+    }
+  }
+]

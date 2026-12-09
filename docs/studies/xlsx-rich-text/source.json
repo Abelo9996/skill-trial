@@ -1,0 +1,74 @@
+{
+  "measured": {
+    "protocolCommit": "bd63a380e83bb95e806cbf1618fed38a5dc9d3dd",
+    "run": "48425176721",
+    "completedAt": "2026-12-09T22:57:52.397Z",
+    "summary": [
+      {
+        "skill": "xlsx-rich-text",
+        "attempts": 6,
+        "matchedRepeats": 2,
+        "rates": {
+          "skill": 0,
+          "none": 0,
+          "neutral": 0
+        },
+        "versusNoSkill": {
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0,
+          "p": 1
+        },
+        "versusNeutral": {
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0,
+          "p": 1
+        }
+      }
+    ]
+  },
+  "run": {
+    "conclusion": "success",
+    "headSha": "011f2e56c2c2dcab5e1230372103240b9a61df3e",
+    "status": "completed",
+    "url": "https://github.com/Abelo9996/skill-trial/actions/runs/48425176721"
+  },
+  "protocol": {
+    "observedAt": "2026-12-09T22:49:39+00:00",
+    "source": "https://github.com/trending?since=monthly",
+    "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+    "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+    "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "runtimeTag": "b13097",
+    "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+    "repeats": 2,
+    "maxOutputTokens": 192,
+    "temperature": 0.2,
+    "studies": [
+      {
+        "slug": "xlsx-rich-text",
+        "title": "Can the XLSX skill preserve inline bold during a cell edit?",
+        "repo": "anthropics/skills",
+        "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "path": "skills/xlsx/SKILL.md",
+        "sha256": "f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6",
+        "repoStars": 206359,
+        "monthlyGain": 17301,
+        "tasks": [
+          {
+            "id": "packing-edit",
+            "title": "Keep the handling note intact",
+            "prompt": "In the packing list, change the destination from North depot to West depot. Preserve everything else, including the handling note and its existing formatting. Use the workbook edit tool."
+          }
+        ],
+        "starScope": "Collection-wide",
+        "weeklyGain": null
+      }
+    ]
+  },
+  "replay": "Post-hoc replay of the same six replies. The destination property is accepted as an alias for value. No new inference."
+}
