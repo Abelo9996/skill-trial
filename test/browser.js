@@ -165,6 +165,23 @@ async function main() {
     await upload(bad);
     await until("!document.querySelector('#error').hidden");
     const good = path.join(root, "docs/example.json");
+    const partial = JSON.parse(fs.readFileSync(good, "utf8"));
+    const task = partial.tasks[0];
+    partial.tasks = [task];
+    partial.runs = ["skill", "none", "neutral"].map((arm, i) => ({
+      task: task.id, repeat: 1, arm, status: "error",
+      ...(i === 0 ? {} : { errorStage: i === 1 ? "adapter" : "verifier" }),
+    }));
+    const partialFile = path.join(profile, "partial.json");
+    fs.writeFileSync(partialFile, JSON.stringify(partial));
+    await upload(partialFile);
+    await until("document.querySelector('#coverage').textContent === '0 / 1 matched repeats'");
+    await evaluate("document.querySelector('.task summary').click()");
+    await until("document.querySelector('.task tbody td')");
+    assert.deepEqual(
+      await evaluate("Array.from(document.querySelectorAll('.task tbody td'), x => x.textContent)"),
+      ["Error", "Error (adapter)", "Error (verifier)"],
+    );
     await upload(good);
     await until(
       "document.querySelector('#error').hidden && document.querySelectorAll('.task').length===6",
