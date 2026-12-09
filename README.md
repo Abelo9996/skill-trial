@@ -17,7 +17,7 @@ In the Defuddle extraction pilot, all three conditions scored 0/4. Every request
 
 A [fresh title-only replication](https://abelo9996.github.io/skill-trial/studies/defuddle-title/) accepted either option order and gave all three arms the same JSON example. The skill passed 0/2. Both controls passed 2/2. The two skill responses used an unsupported flag and a JSON object in place of an argument array. [Inspect all six requests and tool outputs](docs/studies/defuddle-title/answers.json).
 
-The [FFmpeg metadata pilot](https://abelo9996.github.io/skill-trial/studies/ffmpeg-metadata/) used the installed probe on a synthetic clip. The real skill passed 0/4, no skill passed 0/4 and neutral text passed 0/4. All 12 requests have recorded outcomes. [Inspect the tool requests and outputs](docs/studies/ffmpeg-metadata/answers.json).
+The [FFmpeg metadata pilot](https://abelo9996.github.io/skill-trial/studies/ffmpeg-metadata/) gave all arms access to the installed probe on a synthetic clip. The real skill passed 0/4, no skill passed 0/4 and neutral text passed 0/4. All 12 responses wrapped the field in Markdown, so none invoked the tool. The skill also added an unsupported property on every attempt. [Inspect the tool requests and outputs](docs/studies/ffmpeg-metadata/answers.json).
 
 ## Try it in a minute
 

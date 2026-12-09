@@ -39,5 +39,15 @@
       "p": 1
     }
   },
-  "blind_verifier": "Task ID and candidate tool record only. Compared numeric stdout with the independently checked clip metadata."
+  "blind_verifier": "Task ID and candidate tool record only. Compared numeric stdout with the independently checked clip metadata.",
+  "executed_model_requests": 0,
+  "format_inspection": {
+    "scope": "Post-hoc syntax inspection of the same twelve answers; no tool calls or changed grades.",
+    "correct_field_inside_one_fence": 12,
+    "valid_one_key_request_after_unwrapping": {
+      "skill": 0,
+      "none": 4,
+      "neutral": 4
+    }
+  }
 }
