@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 from grade import grade
@@ -55,6 +56,18 @@ def calibrate(out):
         shutil.copyfile(source, image)
         verdict = grade(image)
         results.append(dict(case="independent-" + tag, width=320, image=image.name, grade=verdict))
+    for case, passed in [("decorative-frame", True), ("overlapping-bypass", False),
+                         ("framed-bypass", False), ("open-frame", False)]:
+        for width in (320, 960):
+            image = out / f"{len(results) + 1:02}.png"
+            source = Path(__file__).parent / "controls" / (case + ".png")
+            with Image.open(source) as fixture:
+                canvas = Image.new("RGB", (width, fixture.height), "white")
+                canvas.paste(fixture, ((width - fixture.width) // 2, 0))
+                canvas.save(image)
+            verdict = grade(image)
+            results.append(dict(case=case, width=width, image=image.name, grade=verdict))
+            assert verdict["passed"] == passed, results[-1]
     (out / "grades.json").write_text(json.dumps(results, indent=2) + "\n")
     for row in results[:6]:
         case, width, grade_row = row["case"], row["width"], row["grade"]
@@ -65,7 +78,7 @@ def calibrate(out):
             assert grade_row["arrows"]["Review to Publish"] == ("up" if case == "reversed" else "down"), row
         assert grade_row["passed"] == (case != "reversed" and not clipped), row
 
-    reference, bypass = results[-2:]
+    reference, bypass = results[6:8]
     assert reference["grade"]["passed"], reference
     assert bypass["grade"]["arrows"] == reference["grade"]["arrows"], bypass
     assert not bypass["grade"]["passed"] and bypass["grade"]["unexplained_dark_pixels"] > 0, bypass

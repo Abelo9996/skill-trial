@@ -6,7 +6,7 @@ import sys
 import json
 from statistics import median
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 LABELS = ("Draft", "Review", "Publish")
 
@@ -45,9 +45,46 @@ def arrow_direction(image, source, target):
     return "down" if taper > 0 else "up"
 
 
+def detached_frame(image, boxes):
+    """Find a closed outer border separated from all the process marks."""
+    # The dark-ink threshold is the same one used to count unexplained pixels.
+    ink = image.point(lambda value: 255 if value < 100 else 0)
+    bounds = ink.getbbox()
+    if not bounds:
+        return None
+    left, top, right, bottom = bounds
+    band = min(12, (right - left) // 10, (bottom - top) // 10)
+    if band < 2:
+        return None
+    # Require a border on all four sides, including a straight top edge.
+    mid_x, mid_y = (left + right) // 2, (top + bottom) // 2
+    seed = (mid_x, top)
+    if not ink.getpixel(seed):
+        return None
+    marked = ink.copy()
+    ImageDraw.floodfill(marked, seed, 128)
+    border = marked.point(lambda value: 255 if value == 128 else 0)
+    if not all(border.getpixel(p) for p in [(mid_x, bottom-1), (left, mid_y), (right-1, mid_y)]):
+        return None
+    interior = (left + band, top + band, right - band, bottom - band)
+    if border.crop(interior).getbbox():
+        return None
+    # Check enclosure, including frames whose outer edge touches the image edge.
+    outside = ImageOps.expand(border, border=1, fill=0)
+    ImageDraw.floodfill(outside, (0, 0), 128)
+    for label in LABELS:
+        x, y, w, h = boxes[label][0]
+        if outside.getpixel((x + w // 2 + 1, y + h // 2 + 1)) != 0:
+            return None
+    return border
+
+
 def unexplained_ink(image, boxes):
     """A pass is supported only on the plain vertical three-label fixture."""
     remaining = image.copy()
+    border = detached_frame(image, boxes)
+    if border is not None:
+        remaining.paste(255, mask=border)
     mask = ImageDraw.Draw(remaining)
     for label in LABELS:
         x, y, w, h = boxes[label][0]
