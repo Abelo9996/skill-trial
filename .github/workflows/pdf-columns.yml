@@ -20,6 +20,8 @@ jobs:
           node-version: '22'
       - name: Verify Poppler and the PDF fixture
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
           pdftotext -v
           sha256sum studies/pdf-columns/fixture/ledger.pdf
       - run: node studies/pdf-columns/calibrate.js
