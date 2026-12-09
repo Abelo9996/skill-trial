@@ -1,0 +1,59 @@
+{
+  "observedAt": "2026-12-09T07:14:00Z",
+  "source": "https://github.com/trending?since=monthly",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runtimeTag": "b13097",
+  "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+  "repeats": 2,
+  "maxOutputTokens": 384,
+  "temperature": 0.2,
+  "studies": [
+    {
+      "slug": "brand-guidelines",
+      "title": "Does Brand Guidelines improve design tokens?",
+      "repo": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/brand-guidelines/SKILL.md",
+      "sha256": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe",
+      "repoStars": 206060,
+      "monthlyGain": 17301,
+      "tasks": [
+        {
+          "id": "accent-tokens",
+          "title": "Primary and secondary accent tokens",
+          "prompt": "Create a strict JSON object of Anthropic brand color tokens. Provide its orange primary accent and blue secondary accent as six-digit hex strings under keys orange and blue. Return only the JSON object."
+        },
+        {
+          "id": "type-families",
+          "title": "Heading and body type stacks",
+          "prompt": "Create the Anthropic brand typography tokens as a strict JSON object. Use keys heading and body, each an ordered array with the preferred font family first and its recommended system fallback second. Return only JSON."
+        }
+      ]
+    },
+    {
+      "slug": "json-canvas",
+      "title": "Does JSON Canvas improve canvas files?",
+      "repo": "obsidianmd/obsidian-skills",
+      "revision": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "path": "plugins/obsidian/skills/json-canvas/SKILL.md",
+      "sha256": "4db4e69eea910b598c249e41bcdda85a70856348adaf11c35371198e258d50a6",
+      "repoStars": 57481,
+      "monthlyGain": 6464,
+      "tasks": [
+        {
+          "id": "linked-notes",
+          "title": "Two notes connected in reading order",
+          "prompt": "Create an Obsidian .canvas file with two non-overlapping text cards. Their exact text is Plan and Ship. Connect Plan to Ship with one directed edge. Return the complete valid JSON Canvas file with positions and sizes. Use short IDs if you wish."
+        },
+        {
+          "id": "reference-card",
+          "title": "A real file node next to a text card",
+          "prompt": "Create an Obsidian .canvas file containing exactly one file node for Notes/launch.md and one text card reading Checklist. The cards must be non-overlapping. Use standard JSON Canvas 1.0 nodes with complete geometry and unique IDs. No connections are needed. Return only the file contents."
+        }
+      ]
+    }
+  ]
+}
