@@ -334,6 +334,19 @@ async function main() {
     await cmd("Input.dispatchKeyEvent", {type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
     await until("document.querySelector('#title')?.textContent.includes('XLSX')");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
+    await cmd("Page.navigate", {url:pathToFileURL(path.join(root,"docs/studies/index.html")).href + "#xlsx-handoff"});
+    await until("document.querySelector('#handoff-title a')");
+    const handoffs = require("../docs/studies/xlsx-handoff/inspections.json");
+    const expectedHandoffs = ["skill","none","neutral"].map(arm => {
+      const rows = handoffs.filter(row => row.arm === arm);
+      return rows.filter(row => row.passes).length + " / " + rows.length;
+    });
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#xlsx-handoff tbody td'), x => x.textContent)"), expectedHandoffs);
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('#handoff-title a').focus()");
+    await cmd("Input.dispatchKeyEvent", {type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,text:"\r"});
+    await cmd("Input.dispatchKeyEvent", {type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+    await until("document.querySelector('#title')?.textContent.includes('handoff')");
     assert.deepEqual(exceptions, []);
     console.log(
       "Verified desktop and mobile layouts, comparison, filtering, drill-down, file import and keyboard focus.",
