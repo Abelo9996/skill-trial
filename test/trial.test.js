@@ -149,3 +149,26 @@ test("init creates a portable editable experiment without running a model", (t) 
   assert.equal(plan.model, "my-model");
   assert.ok(fs.statSync(path.join(starter, plan.verifier)).isFile());
 });
+
+
+test("resumed imports preserve per-task targets and reject mismatched arms", (t) => {
+  const root = temp(t);
+  const dirs = ["skill", "none", "neutral"].map(arm => path.join(root, arm));
+  const meta = {agent: "mock", tasks: ["A", "B"], runs_per_task: 2, planned_task_runs: {A: 2, B: 1}};
+  for (const dir of dirs) {
+    fs.mkdirSync(dir);
+    fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta));
+    const rows = [["A", 0], ["A", 1], ["B", 0]].map(([task_id, run_index]) =>
+      JSON.stringify({task_id, run_index, passed: true}));
+    fs.writeFileSync(path.join(dir, "runs.jsonl"), rows.join("\n"));
+  }
+  const imported = fromRerun("Resumed plans", dirs);
+  const result = analyze(imported);
+  assert.equal(result.complete, 3);
+  assert.equal(result.planned, 3);
+  imported.runs.push({task: "B", repeat: 2, arm: "skill", status: "pass"});
+  assert.throws(() => analyze(imported), /outside/);
+  meta.planned_task_runs = {A: 1, B: 2};
+  fs.writeFileSync(path.join(dirs[1], "meta.json"), JSON.stringify(meta));
+  assert.throws(() => fromRerun("Mismatched plans", dirs), /must share/);
+});

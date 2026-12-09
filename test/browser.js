@@ -183,6 +183,19 @@ async function main() {
       await evaluate("Array.from(document.querySelectorAll('.task tbody td'), x => x.textContent)"),
       ["Error", "Error (adapter)", "Error (verifier)"],
     );
+    const resumed = JSON.parse(fs.readFileSync(good, "utf8"));
+    resumed.repeats = 2;
+    resumed.tasks = [{id: "short", title: "Short", repeats: 1}, {id: "long", title: "Long"}];
+    resumed.runs = resumed.tasks.flatMap(task =>
+      Array.from({length: task.repeats || 2}, (_, i) =>
+        ["skill", "none", "neutral"].map(arm => ({task: task.id, repeat: i + 1, arm, status: "pass"}))).flat());
+    const resumedFile = path.join(profile, "resumed.json");
+    fs.writeFileSync(resumedFile, JSON.stringify(resumed));
+    await upload(resumedFile);
+    await until("document.querySelector('#coverage').textContent === '3 / 3 matched repeats'");
+    await evaluate("document.querySelector('.task summary').click()");
+    await until("document.querySelector('.task tbody tr')");
+    assert.equal(await evaluate("document.querySelectorAll('.task tbody tr').length"), 1);
     await upload(good);
     await until(
       "document.querySelector('#error').hidden && document.querySelectorAll('.task').length===6",

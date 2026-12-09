@@ -78,7 +78,7 @@
             "p",
             task.complete +
               " of " +
-              data.repeats +
+              task.repeats +
               " complete repeats. Change is measured against " +
               labels[baseline].toLowerCase() +
               ".",
@@ -91,7 +91,7 @@
           header.append(node("th", text));
         const tbody = table.createTBody();
         const display = { pass: "Pass", fail: "Fail", error: "Error" };
-        for (let i = 1; i <= data.repeats; i++) {
+        for (let i = 1; i <= task.repeats; i++) {
           const block = task.blocks.get(i) || {},
             tr = tbody.insertRow();
           tr.append(node("th", String(i)));
@@ -116,8 +116,8 @@
     $("context").textContent = [
       data.model,
       summary.tasks.length + " tasks",
-      data.repeats +
-        " repeat" +
+      (summary.tasks.some(task => task.repeats !== data.repeats) ? "Up to " : "") +
+        data.repeats + " repeat" +
         (data.repeats === 1 ? "" : "s") +
         " per condition",
       Number.isSafeInteger(data.skillWords)

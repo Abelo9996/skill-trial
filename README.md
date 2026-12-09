@@ -60,7 +60,7 @@ node bin/skill-trial.js import-rerun "My parser fixes" runs/skill runs/no-skill 
 node bin/skill-trial.js report imported-results/trial.json report.html
 ```
 
-The importer checks matching task IDs, repeat counts, seeds, agent options and versions. It pairs each observation by task ID and run index. The experimenter is responsible for assigning conditions and keeping budgets and tasks comparable. Only task IDs, repeat numbers, pass/fail/error outcomes and basic trial metadata appear in the exported data. Review task names and titles before sharing.
+Resumed runs can plan different repeat counts for different tasks. The report counts only the repeats planned for each task. The importer checks matching task IDs, per-task repeat targets, seeds, agent options and versions. It pairs each observation by task ID and run index. The experimenter is responsible for assigning conditions and keeping budgets and tasks comparable. Only task IDs, repeat numbers, pass/fail/error outcomes and basic trial metadata appear in the exported data. Review task names and titles before sharing.
 
 ## Interpret the result
 
