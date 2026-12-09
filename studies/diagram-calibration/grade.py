@@ -4,6 +4,7 @@ import io
 import subprocess
 import sys
 import json
+from math import hypot
 from statistics import median
 
 from PIL import Image, ImageDraw, ImageOps
@@ -25,18 +26,46 @@ def read_labels(path):
     return boxes
 
 
+def centers(source, target):
+    x, y, w, h = source
+    x2, y2, w2, h2 = target
+    return (x + w / 2, y + h / 2), (x2 + w2 / 2, y2 + h2 / 2)
+
+
 def arrow_direction(image, source, target):
-    x1, y1, w1, h1 = source
-    x2, y2, w2, _ = target
-    if y2 <= y1 + h1 or abs((x1 + w1 / 2) - (x2 + w2 / 2)) > 12:
+    (_, y, _, h), (_, y2, _, _) = source, target
+    (cx, cy), (tx, ty) = centers(source, target)
+    dx, dy = tx - cx, ty - cy
+    if y2 <= y + h + 7 or abs(dx) > dy:
         return "unsupported layout"
-    center = round((x1 + w1 / 2 + x2 + w2 / 2) / 2)
-    left, right = max(0, center - 23), min(image.width, center + 24)
-    widths = []
-    for y in range(y1 + h1 + 4, y2 - 3):
-        ink = [x for x in range(left, right) if image.getpixel((x, y)) < 100]
-        if ink and ink[-1] - ink[0] + 1 >= 7:
-            widths.append(ink[-1] - ink[0] + 1)
+    # Strip the words before sampling across the line between their centers.
+    # The transformed image has a vertical connector with its expected axis at x=23.
+    top, bottom = y + h + 4, y2 - 3
+    gap = image.crop((0, top, image.width, bottom))
+    length = hypot(dx, dy)
+    ux, uy = dx / length, dy / length
+    aligned = gap.transform(
+        (47, round(length)), Image.Transform.AFFINE,
+        (uy, ux, cx - 23 * uy, -ux, uy, cy + 23 * ux - top), fillcolor=255,
+    )
+    rows = []
+    for row in range(aligned.height):
+        ink = [x for x in range(aligned.width) if aligned.getpixel((x, row)) < 100]
+        if ink:
+            rows.append((row, ink[0], ink[-1]))
+    if abs(dx) > 12 and rows:
+        # A detached triangular tip can taper in the right direction by itself.
+        # A connector on this fixture spans at least half the gap between labels.
+        if rows[-1][0] - rows[0][0] + 1 < (bottom - top) / (2 * uy):
+            return "incomplete connector"
+        # A vertical or displaced arrow between staggered words can have a readable
+        # head and still miss the intended path. Check the shaft and tip alignment.
+        if any(abs(median((l + r) / 2 for _, l, r in edge) - 23) > 6
+               for edge in (rows[:4], rows[-4:])):
+            return "off-axis connector"
+        if any(b[0] > a[0] + 1 for a, b in zip(rows, rows[1:])):
+            return "disconnected connector"
+    widths = [right - left + 1 for _, left, right in rows if right - left + 1 >= 7]
     if len(widths) < 5:
         return "no readable arrowhead"
     taper = median(widths[:3]) - median(widths[-3:])
@@ -92,9 +121,13 @@ def unexplained_ink(image, boxes):
     for start, end in zip(LABELS, LABELS[1:]):
         x, y, w, h = boxes[start][0]
         x2, y2, w2, _ = boxes[end][0]
-        center = round((x + w / 2 + x2 + w2 / 2) / 2)
         if y + h < y2:
-            mask.rectangle((center - 23, y + h, center + 23, y2), fill=255)
+            (cx, cy), (tx, ty) = centers(boxes[start][0], boxes[end][0])
+            slope = (tx - cx) / (ty - cy)
+            top_x = cx + slope * (y + h - cy)
+            bottom_x = cx + slope * (y2 - cy)
+            mask.polygon([(top_x - 23, y + h), (top_x + 23, y + h),
+                          (bottom_x + 23, y2), (bottom_x - 23, y2)], fill=255)
     return sum(remaining.histogram()[:100])
 
 

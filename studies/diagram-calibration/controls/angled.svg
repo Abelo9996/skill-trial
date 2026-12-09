@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="245" viewBox="0 0 300 245" role="img" aria-labelledby="title">
+  <title id="title">Draft to Review to Publish on two angled arrows</title>
+  <rect width="300" height="245" fill="white"/>
+  <g fill="#172623" font-family="Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="middle">
+    <text x="96" y="36">Draft</text>
+    <text x="150" y="126">Review</text>
+    <text x="96" y="216">Publish</text>
+  </g>
+  <g fill="#172623">
+    <path transform="translate(110 50) rotate(-31)" d="M-2 0h4v32h9L0 49l-11-17h9z"/>
+    <g id="review-publish">
+      <path transform="translate(136 140) rotate(31)" d="M-2 0h4v32h9L0 49l-11-17h9z"/>
+    </g>
+  </g>
+</svg>
