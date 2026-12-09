@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "title": "Does Defuddle improve clean article extraction?",
+  "kind": "experiment",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "timeoutSeconds": 180,
+  "maxOutputTokens": 384,
+  "skillWords": 178,
+  "skillHash": "4246fcc052255279f51b459f872c75f3052dd57d62a5e1a16c338f340ec8222d",
+  "tasks": [
+    {
+      "id": "clean-article",
+      "title": "Clean article as Markdown"
+    },
+    {
+      "id": "page-title",
+      "title": "Page title only"
+    }
+  ],
+  "runs": [
+    {
+      "task": "clean-article",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "clean-article",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "clean-article",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "page-title",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "page-title",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "page-title",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "page-title",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "page-title",
+      "repeat": 2,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "page-title",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "clean-article",
+      "repeat": 2,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "clean-article",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "clean-article",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "fail"
+    }
+  ]
+}

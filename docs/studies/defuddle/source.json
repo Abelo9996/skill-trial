@@ -1,0 +1,55 @@
+{
+  "workflow": "https://github.com/Abelo9996/skill-trial/actions/runs/48256030077",
+  "tested_protocol_commit": "6b0b128eb0741d36f8765f822d466b8939cce6a4",
+  "tested_tree": "697543a88d831f4a5f96c41592f95fdc5995ddd1",
+  "pr_head": "608df2883b10ca6f6cffec4c3fa8af11092648de",
+  "completed_at": "2026-12-09T07:56:23.898Z",
+  "upstream": "https://raw.githubusercontent.com/obsidianmd/obsidian-skills/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle/SKILL.md",
+  "popularity": {
+    "scope": "Collection-wide stars and Trending gains across all Obsidian skills",
+    "total": 57487,
+    "weekly": null,
+    "monthly": 6464
+  },
+  "popularity_observed_at": "2026-12-09T07:49:28+00:00",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "model_file_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "grades": {
+    "skill": "defuddle",
+    "attempts": 12,
+    "matchedRepeats": 4,
+    "rates": {
+      "skill": 0,
+      "none": 0,
+      "neutral": 0
+    },
+    "versusNoSkill": {
+      "better": 0,
+      "worse": 0,
+      "tied": 2,
+      "delta": 0,
+      "p": 1
+    },
+    "versusNeutral": {
+      "better": 0,
+      "worse": 0,
+      "tied": 2,
+      "delta": 0,
+      "p": 1
+    }
+  },
+  "tool_calls_executed": 0,
+  "post_hoc_cli_check": {
+    "arm": "neutral",
+    "task": "page-title",
+    "repeat": 1,
+    "argv": [
+      "parse",
+      "--property",
+      "title",
+      "article.html"
+    ],
+    "stdout": "Marsh lantern field notes",
+    "note": "A separate invocation confirmed this legal CLI ordering. The predeclared adapter rejected it before execution. Original grades are unchanged."
+  }
+}
