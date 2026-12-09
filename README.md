@@ -4,6 +4,8 @@ Does an agent skill help on **your** repo? Run the same tasks with the real skil
 
 **[See the measured popular skills →](https://abelo9996.github.io/skill-trial/studies/)** · [Open the scripted example](https://abelo9996.github.io/skill-trial/) · [Run your own trial](#run-your-own-trial)
 
+In the [PDF extraction trial](https://abelo9996.github.io/skill-trial/studies/#pdf-columns), all three conditions scored 0/2. Open the ledger and compare the six requests with the tool contract to see why none extracted the table.
+
 In the [two-swatch slide trial](https://abelo9996.github.io/skill-trial/studies/#brand-slide), the skill selected the primary orange twice and substituted blue for the requested green. All three conditions scored 0/2 on the saved slides. Open the swatches to inspect each color and download the PowerPoint file.
 
 

@@ -1,0 +1,57 @@
+{
+  "task": "station-table",
+  "run": "https://github.com/Abelo9996/skill-trial/actions/runs/48286111008",
+  "protocol_head": "28a3c1ced80eaad4383a1b0c71d15dd5218766ad",
+  "executed_commit": "f0885f27f3904b3b16b46b9dc6d4a0e29e091b94",
+  "missing": 0,
+  "observations": [
+    {
+      "answer_sha256": "ed356b5acee45d270e98897222a34b5c207da0aa1a2213db86c896b9f9489c4d",
+      "repeat": 1,
+      "arm": "skill",
+      "tool_ran": false,
+      "blind_grade": "fail",
+      "observed": "Included text outside the option vocabulary"
+    },
+    {
+      "answer_sha256": "7da425a53c0abd89aef4a97feae0543655db01de4536d230e6223e13834fbe7d",
+      "repeat": 1,
+      "arm": "none",
+      "tool_ran": false,
+      "blind_grade": "fail",
+      "observed": "Included the input filename"
+    },
+    {
+      "answer_sha256": "53798e316d90f08bf74d091894f811b328dd94a8cdfde95d6ed4dba2e600de54",
+      "repeat": 1,
+      "arm": "neutral",
+      "tool_ran": false,
+      "blind_grade": "fail",
+      "observed": "Incomplete or invalid JSON"
+    },
+    {
+      "answer_sha256": "d356b82dd34bc8a87961d544fdbbe895c169d91d8a992a3a7f8aca22f5edbd68",
+      "repeat": 2,
+      "arm": "none",
+      "tool_ran": false,
+      "blind_grade": "fail",
+      "observed": "Included the input filename"
+    },
+    {
+      "answer_sha256": "7ca6125bd67be2141388f52b45bc8af8f751a9beb7985bebec5c460738693f2d",
+      "repeat": 2,
+      "arm": "neutral",
+      "tool_ran": false,
+      "blind_grade": "fail",
+      "observed": "Included the input filename"
+    },
+    {
+      "answer_sha256": "8e72770ce709f6f12d7e8c48aeb1aa1b243488e689f98e2bbae6a2ecfc58a25c",
+      "repeat": 2,
+      "arm": "skill",
+      "tool_ran": false,
+      "blind_grade": "fail",
+      "observed": "Incomplete or invalid JSON"
+    }
+  ]
+}
