@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "title": "Catalog a second clip through a fence-aware probe",
+  "kind": "experiment",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "timeoutSeconds": 180,
+  "maxOutputTokens": 384,
+  "skillWords": 2326,
+  "skillHash": "6814f1647812ff4b3ab1f4643b60629aa5724de8762230aad8103ebefe7d5629",
+  "tasks": [
+    {
+      "id": "frame-height",
+      "title": "Catalog frame height"
+    },
+    {
+      "id": "audio-clock",
+      "title": "Catalog audio sample rate"
+    }
+  ],
+  "runs": [
+    {
+      "task": "audio-clock",
+      "repeat": 1,
+      "arm": "none",
+      "status": "pass"
+    },
+    {
+      "task": "audio-clock",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "pass"
+    },
+    {
+      "task": "audio-clock",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "frame-height",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "frame-height",
+      "repeat": 1,
+      "arm": "none",
+      "status": "pass"
+    },
+    {
+      "task": "frame-height",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "pass"
+    },
+    {
+      "task": "frame-height",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "frame-height",
+      "repeat": 2,
+      "arm": "none",
+      "status": "pass"
+    },
+    {
+      "task": "frame-height",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "pass"
+    },
+    {
+      "task": "audio-clock",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "pass"
+    },
+    {
+      "task": "audio-clock",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "audio-clock",
+      "repeat": 2,
+      "arm": "none",
+      "status": "pass"
+    }
+  ]
+}

@@ -247,12 +247,16 @@ async function main() {
     const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
     for (const [index, comparison] of comparisons.entries()) {
       if (slugs[index] === "ffmpeg-metadata") {
-        const {runs, tasks} = JSON.parse(fs.readFileSync(path.join(root, "docs/studies/ffmpeg-metadata/trial.json")));
-        assert.deepEqual(comparison.conditions, ["Catalog field", "Real skill", "No skill", "Neutral text"]);
-        assert.deepEqual(comparison.grades, tasks.map(({id}) => ["skill", "none", "neutral"].map(arm => {
-          const attempts = runs.filter(r => r.task === id && r.arm === arm);
-          return attempts.filter(r => r.status === "pass").length + " / " + attempts.length;
-        })));
+        assert.deepEqual(comparison.conditions, ["Probe interface", "Real skill", "No skill", "Neutral text"]);
+        assert.deepEqual(comparison.rules, ["Strict", "Fence-aware"]);
+        const expected = ["ffmpeg-metadata", "ffmpeg-fenced"].map(slug => {
+          const {runs} = JSON.parse(fs.readFileSync(path.join(root, "docs/studies", slug, "trial.json")));
+          return ["skill", "none", "neutral"].map(arm => {
+            const attempts = runs.filter(run => run.arm === arm);
+            return attempts.filter(run => run.status === "pass").length + " / " + attempts.length;
+          });
+        });
+        assert.deepEqual(comparison.grades, expected);
         continue;
       }
       if (slugs[index] === "defuddle") {

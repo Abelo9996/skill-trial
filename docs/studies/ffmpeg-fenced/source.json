@@ -1,0 +1,53 @@
+{
+  "workflow": "https://github.com/Abelo9996/skill-trial/actions/runs/48270450246",
+  "tested_head": "eca57176028f8a4b6a0710aa465ed6786a55fe0e",
+  "workflow_commit": "61e155b5347cf7c13b09903cde90174a08b5994f",
+  "completed_at": "2026-12-09T09:29:41.394Z",
+  "protocol": "https://github.com/Abelo9996/skill-trial/tree/eca57176028f8a4b6a0710aa465ed6786a55fe0e/studies/2026-12-ffmpeg-fenced",
+  "skill_sha256": "b4b107c64e82fe651c056254f1e4300bd9af03c70205111f0bfb217d8d0a0a82",
+  "upstream": "https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/skills/ffmpeg-skill/SKILL.md",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "model_revision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runtime_sha256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+  "max_output_tokens": 384,
+  "seeds": [
+    1,
+    2
+  ],
+  "temperature": 0.2,
+  "popularity": {
+    "observed_at": "2026-12-09T09:21:49+00:00",
+    "scope": "Repository-wide attention",
+    "total": 15325,
+    "weekly_gain": null,
+    "monthly_gain": 10400,
+    "monthly_source": "https://github.com/trending?since=monthly"
+  },
+  "blind_verifier": "Receives only the task ID on stdin and the candidate answer in the fixture directory. Numeric tool stdout is independently compared with 120 pixels or 44100 Hz.",
+  "missing_attempts": 0,
+  "grades": {
+    "skill": "ffmpeg-fenced",
+    "attempts": 12,
+    "matchedRepeats": 4,
+    "rates": {
+      "skill": 0,
+      "none": 1,
+      "neutral": 1
+    },
+    "versusNoSkill": {
+      "better": 0,
+      "worse": 2,
+      "tied": 0,
+      "delta": -100,
+      "p": 0.5
+    },
+    "versusNeutral": {
+      "better": 0,
+      "worse": 2,
+      "tied": 0,
+      "delta": -100,
+      "p": 0.5
+    }
+  }
+}

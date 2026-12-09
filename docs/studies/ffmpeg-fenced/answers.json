@@ -1,0 +1,194 @@
+[
+  {
+    "task": "audio-clock",
+    "arm": "none",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"audio.sample_rate\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"field\":\"audio.sample_rate\",\"stdout\":\"44100\\n\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 117,
+      "total_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "audio-clock",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"audio.sample_rate\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"field\":\"audio.sample_rate\",\"stdout\":\"44100\\n\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 2444,
+      "total_tokens": 2460,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "audio-clock",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"audio.sample_rate\\\",\\n  \\\"probe\\\": \\\"ffprobe -i clip.mkv -show_entries sample_rate=sample_rate -v quiet\\\"\\n}\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Unknown field or request shape\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 40,
+      "prompt_tokens": 4628,
+      "total_tokens": 4668,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "frame-height",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"video.height\\\",\\n  \\\"probe\\\": \\\"ffprobe -v error -select_streams v:0 -show_entries stream=height -of json=pretty clip.mkv\\\"\\n}\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Unknown field or request shape\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 4627,
+      "total_tokens": 4673,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "frame-height",
+    "arm": "none",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"video.height\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"field\":\"video.height\",\"stdout\":\"120\\n\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 116,
+      "total_tokens": 131,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "frame-height",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"video.height\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"field\":\"video.height\",\"stdout\":\"120\\n\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 2443,
+      "total_tokens": 2458,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "frame-height",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"video.height\\\",\\n  \\\"probe\\\": \\\"ffprobe -v error -select_streams v:0 -show_entries stream=height -of default=noprint_wrappers=1:nokey=1 clip.mkv\\\"\\n}\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Unknown field or request shape\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 55,
+      "prompt_tokens": 4627,
+      "total_tokens": 4682,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "frame-height",
+    "arm": "none",
+    "repeat": 2,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"video.height\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"field\":\"video.height\",\"stdout\":\"120\\n\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 116,
+      "total_tokens": 131,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "frame-height",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"video.height\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"field\":\"video.height\",\"stdout\":\"120\\n\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 2443,
+      "total_tokens": 2458,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "audio-clock",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"audio.sample_rate\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"field\":\"audio.sample_rate\",\"stdout\":\"44100\\n\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 2444,
+      "total_tokens": 2460,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "audio-clock",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"audio.sample_rate\\\",\\n  \\\"probe\\\": \\\"ffprobe -i clip.mkv -show_entries sample_rate=sample_rate -v quiet\\\"\\n}\\n```\",\"tool\":{\"executed\":false,\"reason\":\"Unknown field or request shape\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 40,
+      "prompt_tokens": 4628,
+      "total_tokens": 4668,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "audio-clock",
+    "arm": "none",
+    "repeat": 2,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"field\\\": \\\"audio.sample_rate\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"field\":\"audio.sample_rate\",\"stdout\":\"44100\\n\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 117,
+      "total_tokens": 133,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]
