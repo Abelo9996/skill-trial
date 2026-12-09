@@ -42,6 +42,8 @@ Each condition gets a fresh copy of the same fixture. The runner shuffles task o
 
 The harness runs trusted local adapters and verifiers as ordinary processes. They can access the host. For a blinded trial, keep model sessions independent, avoid globally loaded skills, and keep the verifier and answer key outside the agent’s accessible environment. Word matching controls instruction length approximately. Token counts can still differ. The bundled adapter sets the same output token budget, model and repeat seed for all three conditions.
 
+For a pre-fix source file and an independently checked grader, try the [historical BibTeX export trial](examples/historical-bibtex/). Its setup verifies the source revision before you run a model.
+
 ## Import existing rerun-bench runs
 
 Already ran the three conditions on historical fixes? Supply three result directories in the order below. Each contains `meta.json` and `runs.jsonl`. [rerun-bench](https://github.com/Abelo9996/rerun-bench)
