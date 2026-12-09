@@ -95,8 +95,11 @@
           const block = task.blocks.get(i) || {},
             tr = tbody.insertRow();
           tr.append(node("th", String(i)));
-          for (const arm of arms)
-            tr.append(node("td", display[block[arm]] || "Missing"));
+          for (const arm of arms) {
+            const stage = block.errorStages?.[arm];
+            const outcome = stage ? "Error (" + stage + ")" : display[block[arm]];
+            tr.append(node("td", outcome || "Missing"));
+          }
         }
         body.append(table);
         row.append(body);
