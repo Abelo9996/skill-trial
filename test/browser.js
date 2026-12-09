@@ -28,6 +28,7 @@ async function main() {
     ],
     { stdio: "ignore" },
   );
+  const stopped = new Promise((resolve) => child.once("exit", resolve));
   let socket;
   try {
     const portFile = path.join(profile, "DevToolsActivePort");
@@ -215,13 +216,23 @@ async function main() {
       "Verified desktop and mobile layouts, comparison, filtering, drill-down, file import and keyboard focus.",
     );
   } finally {
-    if (socket) socket.close();
-    const stopped = new Promise((r) => child.once("exit", r));
-    if (child.exitCode === null) {
-      child.kill();
-      await stopped;
+    if (child.exitCode === null && child.signalCode === null) {
+      if (socket?.readyState === WebSocket.OPEN) {
+        // Let Chrome flush its profile and stop its helper processes.
+        const fallback = setTimeout(() => child.kill(), 5000);
+        try {
+          socket.send(JSON.stringify({ id: 0, method: "Browser.close" }));
+          await stopped;
+        } finally {
+          clearTimeout(fallback);
+        }
+      } else {
+        child.kill();
+        await stopped;
+      }
     }
-    fs.rmSync(profile, {
+    if (socket) socket.close();
+    await fs.promises.rm(profile, {
       recursive: true,
       force: true,
       maxRetries: 5,

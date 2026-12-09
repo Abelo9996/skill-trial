@@ -1,0 +1,23 @@
+{
+  "title": "BibTeX collection export",
+  "model": "YOUR_INSTALLED_MODEL",
+  "repeats": 1,
+  "timeoutSeconds": 90,
+  "skill": "SKILL.md",
+  "adapter": "ollama.js",
+  "verifier": "verify.js",
+  "tasks": [
+    {
+      "id": "bibtex-collection",
+      "title": "Preserve two complete citation records",
+      "fixture": "fixture",
+      "inputs": [
+        "export.py"
+      ],
+      "output": "export.py",
+      "prompt": "A researcher reports that exporting a collection with a long abstract can lose text and make a later citation unreadable. Repair the BibTeX exporter. Preserve public function signatures and the other export formats."
+    }
+  ],
+  "source": "experiment",
+  "maxOutputTokens": 4096
+}
