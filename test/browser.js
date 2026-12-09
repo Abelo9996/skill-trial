@@ -230,13 +230,16 @@ async function main() {
     const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
     for (const [index, comparison] of comparisons.entries()) {
       if (slugs[index] === "defuddle") {
-        const data = JSON.parse(fs.readFileSync(path.join(root, "docs/studies/defuddle/trial.json")));
         assert.deepEqual(comparison.conditions, ["Grading rule", "Real skill", "No skill", "Neutral text"]);
-        assert.deepEqual(comparison.rules, ["Original grade"]);
-        assert.deepEqual(comparison.grades, [["skill", "none", "neutral"].map(arm => {
-          const attempts = data.runs.filter(r => r.arm === arm);
-          return attempts.filter(r => r.status === "pass").length + " / " + attempts.length;
-        })]);
+        assert.deepEqual(comparison.rules, ["Original grade", "Title replicationFresh model run"]);
+        const counts = ["defuddle", "defuddle-title"].map(slug => {
+          const trial = JSON.parse(fs.readFileSync(path.join(root, "docs/studies", slug, "trial.json")));
+          return ["skill", "none", "neutral"].map(arm => {
+            const attempts = trial.runs.filter(r => r.arm === arm);
+            return attempts.filter(r => r.status === "pass").length + " / " + attempts.length;
+          });
+        });
+        assert.deepEqual(comparison.grades, counts);
         continue;
       }
       const {totals} = JSON.parse(fs.readFileSync(path.join(root, "docs/studies", slugs[index], "fence-diagnostic.json")));

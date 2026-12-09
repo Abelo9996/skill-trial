@@ -7,13 +7,15 @@ Does an agent skill help on **your** repo? Run the same tasks with the real skil
 
 [![A Skill Trial report comparing three conditions on six CSV tasks. The real skill improved three tasks and regressed on one.](docs/preview.png)](https://abelo9996.github.io/skill-trial/)
 
-## Four popular skills, 48 model attempts
+## Four popular skills, 54 model attempts
 
 On a pinned Qwen2.5-Coder-1.5B-Instruct model, the Brand Guidelines skill supplied the correct colors and font stacks in all four attempts. The original raw-JSON grader rejected all four because the model wrapped the answer in Markdown. Removing one outer fence in a separate replay recovered four correct files with the skill and zero with either control.
 
 The Obsidian JSON Canvas skill produced two usable linked-note files after the same replay. Its other two files had overlapping cards. The Superpowers skill invoked the verification tool on two of four attempts. The no-skill control also invoked it twice. The public reports preserve original grades, tool use, the post-hoc formatting diagnostic and every answer. [Explore the pilots](https://abelo9996.github.io/skill-trial/studies/)
 
 In the Defuddle extraction pilot, all three conditions scored 0/4. Every request stopped at argument validation. One neutral request used a valid CLI option order that the adapter rejected. The raw requests and the separate CLI check are available with the [Defuddle report](https://abelo9996.github.io/skill-trial/studies/defuddle/).
+
+A [fresh title-only replication](https://abelo9996.github.io/skill-trial/studies/defuddle-title/) accepted either option order and gave all three arms the same JSON example. The skill passed 0/2. Both controls passed 2/2. The two skill responses used an unsupported flag and a JSON object in place of an argument array. [Inspect all six requests and tool outputs](docs/studies/defuddle-title/answers.json).
 
 ## Try it in a minute
 
