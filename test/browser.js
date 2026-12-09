@@ -238,7 +238,7 @@ async function main() {
     await cmd("Page.navigate", { url: pathToFileURL(path.join(root, "docs/studies/index.html")).href });
     await until("document.querySelectorAll('article h2 a').length === 5");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
-    const comparisons = await evaluate(`Array.from(document.querySelectorAll("article table"), table => ({
+    const comparisons = await evaluate(`Array.from(document.querySelectorAll("article > div > table"), table => ({
       conditions: Array.from(table.querySelectorAll("thead th"), cell => cell.textContent),
       grades: Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent)),
       rules: Array.from(table.querySelectorAll('th[scope="row"]'), cell => cell.textContent)
@@ -278,6 +278,20 @@ async function main() {
       assert.deepEqual(comparison.grades, ["strictPasses", "passesAfterUnwrapping"].map(rule =>
         ["skill", "none", "neutral"].map(arm => totals[arm][rule] + " / " + totals[arm].attempts)));
     }
+    const evidence = require("../docs/studies/ffmpeg-fenced/parser-replay.json");
+    await evaluate("document.querySelector('#parser-replay summary').focus()");
+    for (const type of ["keyDown", "keyUp"]) {
+      await cmd("Input.dispatchKeyEvent", { type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+    }
+    await until("document.querySelector('#parser-replay').open");
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
+    const replayCells = await evaluate(`Array.from(document.querySelectorAll("#parser-replay tbody tr"), row =>
+      Array.from(row.querySelectorAll("td"), cell => cell.textContent))`);
+    const replayCounts = ["strict", "fenced"].map(parser => ["skill", "none", "neutral"].map(arm => {
+      const rows = evidence.rows.filter(row => row.arm === arm);
+      return rows.filter(row => row[parser].pass).length + " / " + rows.length;
+    }));
+    assert.deepEqual(replayCells, replayCounts);
     await evaluate("document.querySelector('article h2 a').click()");
     await until("document.querySelector('#title')?.textContent.includes('Brand Guidelines')");
     assert.equal(await evaluate("document.querySelectorAll('.task').length"), 2);
