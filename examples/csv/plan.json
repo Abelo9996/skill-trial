@@ -1,0 +1,48 @@
+{
+  "title": "Does the CSV skill help?",
+  "model": "Scripted CSV adapter",
+  "repeats": 1,
+  "timeoutSeconds": 10,
+  "skill": "SKILL.md",
+  "adapter": "adapter.js",
+  "verifier": "verify.js",
+  "tasks": [
+    {
+      "id": "quoted-comma",
+      "title": "Comma inside a quoted field",
+      "prompt": "Read input.txt and write the decoded records as a JSON array of arrays to output.json. Preserve the field contents.",
+      "fixture": "fixtures/quoted-comma"
+    },
+    {
+      "id": "quoted-newline",
+      "title": "Newline inside a quoted field",
+      "prompt": "Read input.txt and write the decoded records as a JSON array of arrays to output.json. Preserve the field contents.",
+      "fixture": "fixtures/quoted-newline"
+    },
+    {
+      "id": "escaped-quote",
+      "title": "Escaped quote in a name",
+      "prompt": "Read input.txt and write the decoded records as a JSON array of arrays to output.json. Preserve the field contents.",
+      "fixture": "fixtures/escaped-quote"
+    },
+    {
+      "id": "tab-separated",
+      "title": "Tab-separated contact list",
+      "prompt": "Read input.txt and write the decoded records as a JSON array of arrays to output.json. Preserve the field contents.",
+      "fixture": "fixtures/tab-separated"
+    },
+    {
+      "id": "plain-csv",
+      "title": "Plain comma-separated rows",
+      "prompt": "Read input.txt and write the decoded records as a JSON array of arrays to output.json. Preserve the field contents.",
+      "fixture": "fixtures/plain-csv"
+    },
+    {
+      "id": "empty-field",
+      "title": "An empty middle field",
+      "prompt": "Read input.txt and write the decoded records as a JSON array of arrays to output.json. Preserve the field contents.",
+      "fixture": "fixtures/empty-field"
+    }
+  ],
+  "source": "scripted"
+}

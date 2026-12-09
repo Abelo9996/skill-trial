@@ -1,0 +1,209 @@
+"use strict";
+const fs = require("node:fs"),
+  os = require("node:os"),
+  path = require("node:path");
+const { pathToFileURL } = require("node:url");
+const { spawn } = require("node:child_process");
+const assert = require("node:assert/strict");
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const root = path.resolve(__dirname, "..");
+async function main() {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "skill-trial-chrome-"));
+  const bin =
+    process.env.CHROME_BIN ||
+    (process.platform === "darwin"
+      ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+      : "google-chrome");
+  const child = spawn(
+    bin,
+    [
+      "--headless",
+      "--disable-gpu",
+      "--disable-extensions",
+      "--disable-background-networking",
+      "--no-first-run",
+      "--remote-debugging-port=0",
+      "--user-data-dir=" + profile,
+      "about:blank",
+    ],
+    { stdio: "ignore" },
+  );
+  let socket;
+  try {
+    const portFile = path.join(profile, "DevToolsActivePort");
+    for (
+      let i = 0;
+      i < 400 && !fs.existsSync(portFile) && child.exitCode === null;
+      i++
+    )
+      await sleep(100);
+    const port = fs.readFileSync(portFile, "utf8").split("\n")[0];
+    const tabs = await (
+      await fetch("http://127.0.0.1:" + port + "/json/list")
+    ).json();
+    socket = new WebSocket(
+      tabs.find((t) => t.type === "page").webSocketDebuggerUrl,
+    );
+    await new Promise((r, j) => {
+      socket.onopen = r;
+      socket.onerror = j;
+    });
+    let sequence = 0;
+    const pending = new Map(),
+      exceptions = [];
+    socket.onmessage = ({ data }) => {
+      const v = JSON.parse(data);
+      if (v.method === "Runtime.exceptionThrown")
+        exceptions.push(v.params.exceptionDetails.text);
+      if (pending.has(v.id)) {
+        const [r, j] = pending.get(v.id);
+        pending.delete(v.id);
+        v.error ? j(new Error(v.error.message)) : r(v.result);
+      }
+    };
+    function cmd(method, params = {}) {
+      return new Promise((r, j) => {
+        const id = ++sequence;
+        pending.set(id, [r, j]);
+        socket.send(JSON.stringify({ id, method, params }));
+      });
+    }
+    async function evaluate(expression) {
+      const r = await cmd("Runtime.evaluate", {
+        expression,
+        returnByValue: true,
+        awaitPromise: true,
+      });
+      if (r.exceptionDetails) throw new Error(r.exceptionDetails.text);
+      return r.result.value;
+    }
+    async function until(expression) {
+      for (let i = 0; i < 150; i++) {
+        if (await evaluate(expression)) return;
+        await sleep(100);
+      }
+      throw new Error("Timed out waiting for " + expression);
+    }
+    async function upload(file) {
+      const { root } = await cmd("DOM.getDocument");
+      const { nodeId } = await cmd("DOM.querySelector", {
+        nodeId: root.nodeId,
+        selector: "#file",
+      });
+      await cmd("DOM.setFileInputFiles", { nodeId, files: [file] });
+    }
+    await cmd("Runtime.enable");
+    await cmd("Page.enable");
+    await cmd("Emulation.setDeviceMetricsOverride", {
+      width: 1200,
+      height: 880,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await cmd("Page.navigate", {
+      url: pathToFileURL(path.join(root, "docs/index.html")).href,
+    });
+    await until(
+      "document.querySelector('#delta')?.textContent.includes('+33.3')",
+    );
+    assert.equal(
+      await evaluate("document.querySelectorAll('.task').length"),
+      6,
+    );
+    if (process.env.PREVIEW_PNG) {
+      const png = await cmd("Page.captureScreenshot", { format: "png" });
+      fs.writeFileSync(
+        process.env.PREVIEW_PNG,
+        Buffer.from(png.data, "base64"),
+      );
+    }
+    await evaluate(
+      "document.querySelector('[data-base=neutral]').click();document.querySelector('#filter').value='worse';document.querySelector('#filter').dispatchEvent(new Event('change'));document.querySelector('.task summary').click()",
+    );
+    assert.equal(
+      await evaluate(
+        "document.querySelector('[data-base=neutral]').getAttribute('aria-pressed')",
+      ),
+      "true",
+    );
+    assert.equal(
+      await evaluate("document.querySelectorAll('details.task[open]').length"),
+      1,
+    );
+    assert.match(
+      await evaluate("document.querySelector('.task').innerText"),
+      /Tab-separated contact list/,
+    );
+    assert.deepEqual(
+      await evaluate(
+        "Array.from(document.querySelectorAll('.task tbody td'),x=>x.textContent)",
+      ),
+      ["Fail", "Pass", "Pass"],
+    );
+    for (const [width, height] of [
+      [320, 710],
+      [390, 844],
+      [768, 1024],
+      [1024, 768],
+    ]) {
+      await cmd("Emulation.setDeviceMetricsOverride", {
+        width,
+        height,
+        deviceScaleFactor: 1,
+        mobile: true,
+      });
+      assert.equal(
+        await evaluate(
+          "document.documentElement.scrollWidth<=window.innerWidth",
+        ),
+        true,
+        "Horizontal overflow at " + width,
+      );
+    }
+    const bad = path.join(profile, "invalid.json");
+    fs.writeFileSync(bad, "{}");
+    await upload(bad);
+    await until("!document.querySelector('#error').hidden");
+    const good = path.join(root, "docs/example.json");
+    await upload(good);
+    await until(
+      "document.querySelector('#error').hidden && document.querySelectorAll('.task').length===6",
+    );
+    await evaluate("document.querySelector('[data-base=none]').focus()");
+    await cmd("Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key: "Tab",
+      windowsVirtualKeyCode: 9,
+    });
+    await cmd("Input.dispatchKeyEvent", {
+      type: "keyUp",
+      key: "Tab",
+      windowsVirtualKeyCode: 9,
+    });
+    assert.equal(
+      await evaluate("document.activeElement.dataset.base"),
+      "neutral",
+    );
+    assert.deepEqual(exceptions, []);
+    console.log(
+      "Verified desktop and mobile layouts, comparison, filtering, drill-down, file import and keyboard focus.",
+    );
+  } finally {
+    if (socket) socket.close();
+    const stopped = new Promise((r) => child.once("exit", r));
+    if (child.exitCode === null) {
+      child.kill();
+      await stopped;
+    }
+    fs.rmSync(profile, {
+      recursive: true,
+      force: true,
+      maxRetries: 5,
+      retryDelay: 100,
+    });
+  }
+}
+main().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});

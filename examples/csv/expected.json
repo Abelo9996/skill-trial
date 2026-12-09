@@ -1,0 +1,43 @@
+{
+  "quoted-comma": [
+    [
+      "Ada",
+      "Berlin, DE"
+    ]
+  ],
+  "quoted-newline": [
+    [
+      "Ada",
+      "line one\nline two"
+    ]
+  ],
+  "escaped-quote": [
+    [
+      "She said \"hi\"",
+      "Paris"
+    ]
+  ],
+  "tab-separated": [
+    [
+      "Ada",
+      "London"
+    ]
+  ],
+  "plain-csv": [
+    [
+      "Ada",
+      "London"
+    ],
+    [
+      "Lin",
+      "Oslo"
+    ]
+  ],
+  "empty-field": [
+    [
+      "Ada",
+      "",
+      "London"
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare a coding agent skill with no skill and neutral instructions. Inspect every paired task and repeat.">
+<title>Skill Trial · Experiment report</title><style>/* STYLE */</style></head>
+<body>
+<a class="skip" href="#experiment">Skip to results</a>
+<header class="shell mast"><a class="brand" href="#experiment"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Skill Trial</a><div class="actions"><a href="https://github.com/Abelo9996/skill-trial">GitHub ↗</a><button id="open" type="button">Open trial JSON</button><input hidden type="file" id="file" accept=".json,application/json"></div></header>
+<main class="shell" id="experiment">
+<p id="error" role="alert" hidden></p>
+<section class="intro"><p id="source" class="eyebrow"></p><h1 id="title"></h1><p class="meta" id="context"></p></section>
+<div class="switchrow"><span id="compare-label">Compare the real skill with</span><div class="toggle" role="group" aria-labelledby="compare-label"><button type="button" data-base="none" aria-pressed="true">No skill</button><button type="button" data-base="neutral" aria-pressed="false">Neutral text</button></div></div>
+<section class="hero" aria-label="Comparison result" aria-live="polite">
+<div class="lead"><span class="overline">Change in pass rate</span><div class="metric" id="delta"></div><p id="verdict"></p></div>
+<div class="chart"><h2>Pass rate by condition</h2><div id="bars"></div><p class="caption">Each task has equal weight. Only complete three-way repeats count.</p></div></section>
+<section class="evidence"><div><h2 id="evidence-head"></h2><p id="evidence-note"></p></div><span id="coverage"></span></section>
+<section class="tasks"><div class="section-head"><div><h2>Task outcomes</h2><p>Regressions appear first. Open a task to inspect each repeat.</p></div><label>Show tasks <select id="filter"><option value="all">All outcomes</option><option value="better">Improved</option><option value="worse">Regressed</option><option value="tied">Unchanged</option><option value="unscored">Unscored</option></select></label></div><div id="rows"></div></section>
+<details class="method"><summary>How to read this experiment</summary><p id="source-note"></p><p>The no-skill condition measures the change from adding the full instructions. Neutral text checks how much the instruction content adds beyond a similar amount of text. A percentage point is an absolute difference between pass rates.</p><p>Each row compares the same task across conditions. An error or missing outcome removes that entire repeat from all three rates. Each task with a complete repeat gets one equal vote in the average. The two-sided exact sign test counts improved and regressed tasks and drops ties. It assumes independent task directions. Related tasks weaken that assumption.</p><p id="test"></p></details>
+</main><footer class="shell"><button type="button" id="download">Download this trial ↓</button><a href="https://github.com/Abelo9996/skill-trial#run-your-own-trial">Run your own trial ↗</a></footer>
+<script id="trial-data" type="application/json">TRIAL_DATA</script><script>/* ANALYSIS */</script><script>/* VIEW */</script>
+</body></html>

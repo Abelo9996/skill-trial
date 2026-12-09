@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "title": "Does the CSV skill help?",
+  "kind": "scripted",
+  "model": "Scripted CSV adapter",
+  "repeats": 1,
+  "timeoutSeconds": 10,
+  "maxOutputTokens": 1024,
+  "skillWords": 25,
+  "skillHash": "038d7f8675a6dce68159b2ec94762c97b9c32d88aa5b79687c4dad27e9418551",
+  "tasks": [
+    {
+      "id": "quoted-comma",
+      "title": "Comma inside a quoted field"
+    },
+    {
+      "id": "quoted-newline",
+      "title": "Newline inside a quoted field"
+    },
+    {
+      "id": "escaped-quote",
+      "title": "Escaped quote in a name"
+    },
+    {
+      "id": "tab-separated",
+      "title": "Tab-separated contact list"
+    },
+    {
+      "id": "plain-csv",
+      "title": "Plain comma-separated rows"
+    },
+    {
+      "id": "empty-field",
+      "title": "An empty middle field"
+    }
+  ],
+  "runs": [
+    {
+      "task": "quoted-comma",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "quoted-comma",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "pass"
+    },
+    {
+      "task": "quoted-comma",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "plain-csv",
+      "repeat": 1,
+      "arm": "none",
+      "status": "pass"
+    },
+    {
+      "task": "plain-csv",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "pass"
+    },
+    {
+      "task": "plain-csv",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "pass"
+    },
+    {
+      "task": "tab-separated",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "tab-separated",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "pass"
+    },
+    {
+      "task": "tab-separated",
+      "repeat": 1,
+      "arm": "none",
+      "status": "pass"
+    },
+    {
+      "task": "quoted-newline",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "pass"
+    },
+    {
+      "task": "quoted-newline",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "quoted-newline",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "escaped-quote",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "escaped-quote",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "escaped-quote",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "pass"
+    },
+    {
+      "task": "empty-field",
+      "repeat": 1,
+      "arm": "none",
+      "status": "pass"
+    },
+    {
+      "task": "empty-field",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "pass"
+    },
+    {
+      "task": "empty-field",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "pass"
+    }
+  ]
+}

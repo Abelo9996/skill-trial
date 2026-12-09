@@ -1,0 +1,63 @@
+# Skill Trial
+
+Does an agent skill help on **your** repo? Run the same tasks with the real skill, without a skill, and with neutral instructions of the same word count. Open the result in a browser and inspect the individual passes, failures and missing evidence behind the headline.
+
+**[Open the interactive example →](https://abelo9996.github.io/skill-trial/)** · [Download the example data](docs/example.json) · [Run your own trial](#run-your-own-trial)
+
+[![A Skill Trial report comparing three conditions on six CSV tasks. The real skill improved three tasks and regressed on one.](docs/preview.png)](https://abelo9996.github.io/skill-trial/)
+
+## Try it in a minute
+
+You need Node.js 22 or later. The demo runs offline, uses a deterministic scripted adapter, and installs no dependencies.
+
+```sh
+git clone https://github.com/Abelo9996/skill-trial.git
+cd skill-trial
+node bin/skill-trial.js demo trial-output
+```
+
+Open `trial-output/report.html` in your browser. It is a self-contained file you can attach to a code review. The report also opens other trial JSON files on your device.
+
+In the example, the real skill passes **5/6** tasks. Both controls pass **3/6**. The skill fixes three quoting cases, breaks a tab-delimited file, and leaves two tasks unchanged. Click **Show tasks → Regressed**, then open **Tab-separated contact list** to see the failure. The observed change is **+33.3 percentage points**. These six fixture checks establish the behavior of the scripted adapter. They provide no estimate of a live model’s performance.
+
+## Run your own trial
+
+For an experiment with a real model, start a local Ollama server and choose a model you already have installed. The adapter calls the loopback chat endpoint. Generation uses local compute only when you explicitly run the trial. [Ollama chat API](https://docs.ollama.com/api/chat)
+
+```sh
+node bin/skill-trial.js init my-trial YOUR_INSTALLED_MODEL
+```
+
+1. Replace `my-trial/SKILL.md` with the skill you want to test. Optional `neutral` in the plan points to your own task-irrelevant text of the same word count. The default generates neutral prose.
+2. Edit `my-trial/plan.json`. Each task has an ID, title, user prompt and a fixture directory. For a historical fix, export a small **pre-fix** fixture, put the known regression check in the verifier, and keep solution commits and test answers outside the fixture. Use unseen tasks where possible.
+3. The bundled local-model adapter reads the task’s `inputs` (default `["input.txt"]`) and writes its answer to `output` (default `"output.json"`). To repair a single source file, for example, use `"inputs": ["slug.py"], "output": "slug.py"`. Its file contract supports regular text files at the fixture root. Use your own Node adapter for an existing coding-agent harness or multi-file edits.
+4. Update `verify.js` to read the candidate from the working directory and grade it against your independent check. Set repeats, wall-time limit and output token budget in the plan. Three repeats on six tasks make 54 adapter calls. Start with one task and one repeat to check your setup.
+5. Run the experiment and open the printed report path.
+
+```sh
+node bin/skill-trial.js run my-trial/plan.json my-results
+```
+
+Each condition gets a fresh copy of the same fixture. The runner shuffles task order within each repeat and condition order within each task. Agent input includes the prompt, instructions, model, repeat number and budget. The verifier receives only the task ID on stdin and the candidate workspace as its current directory. Verifier exit 0 means pass, 1 means fail, and any other exit or timeout means error. Adapter failures also count as errors. The runner saves each observation to `trial.json`. After an interrupted trial you can render the partial file. Start fresh trial outputs in a new directory.
+
+The harness runs trusted local adapters and verifiers as ordinary processes. They can access the host. For a blinded trial, keep model sessions independent, avoid globally loaded skills, and keep the verifier and answer key outside the agent’s accessible environment. Word matching controls instruction length approximately. Token counts can still differ. The bundled adapter sets the same output token budget, model and repeat seed for all three conditions.
+
+## Import existing rerun-bench runs
+
+Already ran the three conditions on historical fixes? Supply three result directories in the order below. Each contains `meta.json` and `runs.jsonl`. [rerun-bench](https://github.com/Abelo9996/rerun-bench)
+
+```sh
+node bin/skill-trial.js import-rerun "My parser fixes" runs/skill runs/no-skill runs/neutral imported-results
+node bin/skill-trial.js report imported-results/trial.json report.html
+```
+
+The importer checks matching task IDs, repeat counts, seeds, agent options and versions. It pairs each observation by task ID and run index. The experimenter is responsible for assigning conditions and keeping budgets and tasks comparable. Only task IDs, repeat numbers, pass/fail/error outcomes and basic trial metadata appear in the exported data. Review task names and titles before sharing.
+
+## Interpret the result
+
+- **Change in pass rate** is the real skill’s pass rate minus the selected baseline, in percentage points. Each task gets equal weight.
+- **Improved, regressed and unchanged** describe how the skill’s pass count changed within each task. An improved average can hide a regression.
+- **Matched repeats** require all three verifier outcomes. A missing or errored arm excludes that repeat from all three rates. The drill-down still shows it.
+- **Strength of evidence** uses a two-sided exact sign test over task directions, excluding ties. Repeats on one task do not create more independent tasks. Both baseline comparisons are exploratory. Small suites, related tasks and missing results limit generalization.
+
+[Contribute a fixture, verifier or report improvement](CONTRIBUTING.md)
