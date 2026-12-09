@@ -1,0 +1,110 @@
+[
+  {
+    "arm": "none",
+    "repeat": 1,
+    "answer_sha256": "4923a02927f4b02420aed4cdd2a211cee16a0ff43904af304ed959b56fb07df8",
+    "inspection": {
+      "reviewer": "Sam",
+      "instruction": "Check the second reading",
+      "runs": [],
+      "headers": [
+        "Shift",
+        "Reviewer",
+        "Instruction"
+      ],
+      "shift": "Afternoon"
+    },
+    "passes": false,
+    "workbook": "none-1.xlsx"
+  },
+  {
+    "arm": "skill",
+    "repeat": 1,
+    "answer_sha256": "bc0a7ce0f5ce6994c00c8452ac1df467776503fc13f0674dc51489549a7c9e79",
+    "inspection": {
+      "reviewer": "Sam",
+      "instruction": "Check the second reading",
+      "runs": [],
+      "headers": [
+        "Shift",
+        "Reviewer",
+        "Instruction"
+      ],
+      "shift": "Afternoon"
+    },
+    "passes": false,
+    "workbook": "skill-1.xlsx"
+  },
+  {
+    "arm": "neutral",
+    "repeat": 1,
+    "answer_sha256": "bc0a7ce0f5ce6994c00c8452ac1df467776503fc13f0674dc51489549a7c9e79",
+    "inspection": {
+      "reviewer": "Sam",
+      "instruction": "Check the second reading",
+      "runs": [],
+      "headers": [
+        "Shift",
+        "Reviewer",
+        "Instruction"
+      ],
+      "shift": "Afternoon"
+    },
+    "passes": false,
+    "workbook": "neutral-1.xlsx"
+  },
+  {
+    "arm": "none",
+    "repeat": 2,
+    "answer_sha256": "bc0a7ce0f5ce6994c00c8452ac1df467776503fc13f0674dc51489549a7c9e79",
+    "inspection": {
+      "reviewer": "Sam",
+      "instruction": "Check the second reading",
+      "runs": [],
+      "headers": [
+        "Shift",
+        "Reviewer",
+        "Instruction"
+      ],
+      "shift": "Afternoon"
+    },
+    "passes": false,
+    "workbook": "none-2.xlsx"
+  },
+  {
+    "arm": "neutral",
+    "repeat": 2,
+    "answer_sha256": "bc0a7ce0f5ce6994c00c8452ac1df467776503fc13f0674dc51489549a7c9e79",
+    "inspection": {
+      "reviewer": "Sam",
+      "instruction": "Check the second reading",
+      "runs": [],
+      "headers": [
+        "Shift",
+        "Reviewer",
+        "Instruction"
+      ],
+      "shift": "Afternoon"
+    },
+    "passes": false,
+    "workbook": "neutral-2.xlsx"
+  },
+  {
+    "arm": "skill",
+    "repeat": 2,
+    "answer_sha256": "680396190ee640fab3b08954e580f097549d1ad7fba6b9f48a2d3da60c024f76",
+    "inspection": {
+      "reviewer": "Sam",
+      "instruction": "Check the second reading",
+      "runs": [],
+      "headers": [
+        "Shift",
+        "Reviewer",
+        "Instruction"
+      ],
+      "shift": "Afternoon"
+    },
+    "passes": false,
+    "workbook": "skill-2.xlsx"
+  }
+]
