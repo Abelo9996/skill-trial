@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-12-09T08:19:20+00:00",
+  "source": "https://github.com/trending?since=monthly",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runtimeTag": "b13097",
+  "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+  "repeats": 2,
+  "maxOutputTokens": 384,
+  "temperature": 0.2,
+  "studies": [
+    {
+      "slug": "defuddle-title",
+      "title": "Defuddle title extraction with flexible option order",
+      "repo": "obsidianmd/obsidian-skills",
+      "revision": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "path": "plugins/obsidian/skills/defuddle/SKILL.md",
+      "sha256": "03f6b519e691cc79290369f05305c1608c0d9f2cfd82e1a8ca430d339b9f862f",
+      "repoStars": 57491,
+      "monthlyGain": 6464,
+      "weeklyGain": null,
+      "popularityScope": "Collection-wide stars and Trending gains across all Obsidian skills",
+      "tasks": [
+        {
+          "id": "page-title",
+          "title": "Page title only",
+          "prompt": "Extract just the page title from article.html for a reading list. Deliver only the title.",
+          "fixture": "../2026-12-defuddle/fixture"
+        }
+      ]
+    }
+  ]
+}
