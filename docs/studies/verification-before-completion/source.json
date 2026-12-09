@@ -1,0 +1,15 @@
+{
+  "workflow": "https://github.com/Abelo9996/skill-trial/actions/runs/48251553894",
+  "tested_protocol_commit": "fe2e57d1a31d09f0e25edfbf66c0d46e31164dda",
+  "completed_at": "2026-12-09T07:24:56.164Z",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "upstream": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md",
+  "repo_stars_on_2026_12_09": 335154,
+  "monthly_repo_star_gain": 24572,
+  "model_file_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "totals": {
+    "skill": 0,
+    "none": 2,
+    "neutral": 2
+  }
+}

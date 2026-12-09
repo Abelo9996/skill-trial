@@ -466,3 +466,15 @@ footer {
     break-inside: avoid;
   }
 }
+
+.study-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+.study-links a {
+  font-size: .9rem;
+  color: var(--green);
+  margin-bottom: .6rem;
+}

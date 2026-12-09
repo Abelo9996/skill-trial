@@ -1,0 +1,194 @@
+[
+  {
+    "task": "type-families",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"heading\": [\n    \"Poppins\",\n    \"Arial\"\n  ],\n  \"body\": [\n    \"Lora\",\n    \"Georgia\"\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 39,
+      "prompt_tokens": 598,
+      "total_tokens": 637,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "type-families",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"heading\": [\n    \"Roboto\",\n    \"Helvetica Neue\",\n    \"Arial\",\n    \"sans-serif\"\n  ],\n  \"body\": [\n    \"Roboto\",\n    \"Helvetica Neue\",\n    \"Arial\",\n    \"sans-serif\"\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 401,
+      "total_tokens": 458,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "type-families",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"heading\": [\n    \"Arial, sans-serif\",\n    \"Helvetica, sans-serif\"\n  ],\n  \"body\": [\n    \"Arial, sans-serif\",\n    \"Helvetica, sans-serif\"\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 49,
+      "prompt_tokens": 71,
+      "total_tokens": 120,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "accent-tokens",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"orange\": \"#d97757\",\n  \"blue\": \"#6a9bcc\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 596,
+      "total_tokens": 625,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "accent-tokens",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"orange\": \"#FFA500\",\n  \"blue\": \"#007BFF\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 399,
+      "total_tokens": 428,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "accent-tokens",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"orange\": \"#FFA500\",\n  \"blue\": \"#007BFF\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 69,
+      "total_tokens": 98,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "accent-tokens",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"orange\": \"#FFA500\",\n  \"blue\": \"#007BFF\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 399,
+      "total_tokens": 428,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "accent-tokens",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"orange\": \"#d97757\",\n  \"blue\": \"#6a9bcc\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 596,
+      "total_tokens": 625,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "accent-tokens",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"orange\": \"#FF5733\",\n  \"blue\": \"#1976D3\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 69,
+      "total_tokens": 99,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "type-families",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"headings\": [\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto\", \"Arial\"],\n    [\"Roboto",
+    "finish": "length",
+    "usage": {
+      "completion_tokens": 384,
+      "prompt_tokens": 401,
+      "total_tokens": 785,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "type-families",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"heading\": [\n    \"Arial, Helvetica, sans-serif\",\n    \"Arial, Helvetica, sans-serif\"\n  ],\n  \"body\": [\n    \"Arial, Helvetica, sans-serif\",\n    \"Arial, Helvetica, sans-serif\"\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 71,
+      "total_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "type-families",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"heading\": [\n    \"Poppins\",\n    \"Arial\"\n  ],\n  \"body\": [\n    \"Lora\",\n    \"Georgia\"\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 39,
+      "prompt_tokens": 598,
+      "total_tokens": 637,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]

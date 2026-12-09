@@ -1,0 +1,194 @@
+[
+  {
+    "task": "linked-notes",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"canvas\": {\n    \"nodes\": [\n      {\n        \"id\": \"Plan\",\n        \"type\": \"text\",\n        \"position\": {\n          \"x\": 100,\n          \"y\": 100\n        },\n        \"size\": {\n          \"width\": 100,\n          \"height\": 50\n        }\n      },\n      {\n        \"id\": \"Ship\",\n        \"type\": \"text\",\n        \"position\": {\n          \"x\": 300,\n          \"y\": 100\n        },\n        \"size\": {\n          \"width\": 100,\n          \"height\": 50\n        }\n      }\n    ],\n    \"edges\": [\n      {\n        \"source\": \"Plan\",\n        \"target\": \"Ship\",\n        \"type\": \"directed\"\n      }\n    ]\n  }\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 188,
+      "prompt_tokens": 82,
+      "total_tokens": 270,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "linked-notes",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"canvas\": [\n    {\n      \"id\": \"Plan\",\n      \"position\": {\n        \"x\": 100,\n        \"y\": 100\n      },\n      \"size\": {\n        \"width\": 100,\n        \"height\": 50\n      }\n    },\n    {\n      \"id\": \"Ship\",\n      \"position\": {\n        \"x\": 300,\n        \"y\": 100\n      },\n      \"size\": {\n        \"width\": 100,\n        \"height\": 50\n      }\n    },\n    {\n      \"id\": \"PlanShip\",\n      \"position\": {\n        \"x\": 200,\n        \"y\": 100\n      },\n      \"size\": {\n        \"width\": 100,\n        \"height\": 50\n      },\n      \"edge\": {\n        \"source\": \"Plan\",\n        \"target\": \"Ship\"\n      }\n    }\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 216,
+      "prompt_tokens": 1481,
+      "total_tokens": 1697,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "linked-notes",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"1\",\n      \"type\": \"text\",\n      \"x\": 100,\n      \"y\": 100,\n      \"width\": 200,\n      \"height\": 100,\n      \"text\": \"Plan\"\n    },\n    {\n      \"id\": \"2\",\n      \"type\": \"text\",\n      \"x\": 300,\n      \"y\": 100,\n      \"width\": 200,\n      \"height\": 100,\n      \"text\": \"Ship\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"3\",\n      \"fromNode\": \"1\",\n      \"toNode\": \"2\",\n      \"fromSide\": \"right\",\n      \"toSide\": \"left\",\n      \"toEnd\": \"arrow\"\n    }\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 194,
+      "prompt_tokens": 2708,
+      "total_tokens": 2902,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "reference-card",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"Notes/launch.md\",\n      \"type\": \"file\",\n      \"geometry\": {\n        \"x\": 100,\n        \"y\": 100,\n        \"width\": 300,\n        \"height\": 200\n      }\n    },\n    {\n      \"id\": \"Checklist\",\n      \"type\": \"text\",\n      \"geometry\": {\n        \"x\": 100,\n        \"y\": 300,\n        \"width\": 300,\n        \"height\": 200\n      },\n      \"text\": \"Checklist\"\n    }\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 148,
+      "prompt_tokens": 1489,
+      "total_tokens": 1637,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "reference-card",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"6f0ad84f44ce9c17\",\n      \"type\": \"file\",\n      \"x\": 0,\n      \"y\": 0,\n      \"width\": 400,\n      \"height\": 200,\n      \"file\": \"Notes/launch.md\"\n    },\n    {\n      \"id\": \"a1b2c3d4e5f67890\",\n      \"type\": \"text\",\n      \"x\": 200,\n      \"y\": 100,\n      \"width\": 200,\n      \"height\": 100,\n      \"text\": \"Checklist\"\n    }\n  ],\n  \"edges\": []\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 169,
+      "prompt_tokens": 2716,
+      "total_tokens": 2885,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "reference-card",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"Notes/launch.md\",\n      \"type\": \"file\",\n      \"geometry\": {\n        \"x\": 100,\n        \"y\": 100,\n        \"width\": 300,\n        \"height\": 200\n      }\n    },\n    {\n      \"id\": \"Checklist\",\n      \"type\": \"text\",\n      \"geometry\": {\n        \"x\": 100,\n        \"y\": 300,\n        \"width\": 300,\n        \"height\": 100\n      },\n      \"text\": \"Checklist\"\n    }\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 148,
+      "prompt_tokens": 90,
+      "total_tokens": 238,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "linked-notes",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"canvas\": [\n    {\n      \"id\": \"Plan\",\n      \"position\": {\n        \"x\": 100,\n        \"y\": 100\n      },\n      \"size\": {\n        \"width\": 100,\n        \"height\": 50\n      }\n    },\n    {\n      \"id\": \"Ship\",\n      \"position\": {\n        \"x\": 300,\n        \"y\": 100\n      },\n      \"size\": {\n        \"width\": 100,\n        \"height\": 50\n      }\n    },\n    {\n      \"id\": \"PlanShip\",\n      \"position\": {\n        \"x\": 200,\n        \"y\": 100\n      },\n      \"size\": {\n        \"width\": 10,\n        \"height\": 10\n      },\n      \"direction\": \"right\"\n    }\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 201,
+      "prompt_tokens": 82,
+      "total_tokens": 283,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "linked-notes",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"Plan\",\n      \"position\": {\n        \"x\": 100,\n        \"y\": 100\n      },\n      \"size\": {\n        \"width\": 100,\n        \"height\": 50\n      }\n    },\n    {\n      \"id\": \"Ship\",\n      \"position\": {\n        \"x\": 300,\n        \"y\": 100\n      },\n      \"size\": {\n        \"width\": 100,\n        \"height\": 50\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"source\": \"Plan\",\n      \"target\": \"Ship\"\n    }\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 159,
+      "prompt_tokens": 1481,
+      "total_tokens": 1640,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "linked-notes",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"1\",\n      \"type\": \"text\",\n      \"x\": 100,\n      \"y\": 100,\n      \"width\": 200,\n      \"height\": 100,\n      \"text\": \"Plan\"\n    },\n    {\n      \"id\": \"2\",\n      \"type\": \"text\",\n      \"x\": 300,\n      \"y\": 100,\n      \"width\": 200,\n      \"height\": 100,\n      \"text\": \"Ship\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"3\",\n      \"fromNode\": \"1\",\n      \"toNode\": \"2\",\n      \"fromSide\": \"right\",\n      \"toSide\": \"left\",\n      \"toEnd\": \"arrow\"\n    }\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 194,
+      "prompt_tokens": 2708,
+      "total_tokens": 2902,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "reference-card",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"Notes/launch.md\",\n      \"type\": \"file\",\n      \"geometry\": {\n        \"x\": 100,\n        \"y\": 100,\n        \"width\": 300,\n        \"height\": 200\n      }\n    },\n    {\n      \"id\": \"Checklist\",\n      \"type\": \"text\",\n      \"geometry\": {\n        \"x\": 100,\n        \"y\": 300,\n        \"width\": 300,\n        \"height\": 100\n      },\n      \"text\": \"Checklist\"\n    }\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 148,
+      "prompt_tokens": 90,
+      "total_tokens": 238,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "reference-card",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"Notes/launch.md\",\n      \"type\": \"file\",\n      \"geometry\": {\n        \"x\": 100,\n        \"y\": 100,\n        \"width\": 300,\n        \"height\": 200\n      }\n    },\n    {\n      \"id\": \"Checklist\",\n      \"type\": \"text\",\n      \"geometry\": {\n        \"x\": 100,\n        \"y\": 300,\n        \"width\": 300,\n        \"height\": 200\n      },\n      \"text\": \"Checklist\"\n    }\n  ]\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 148,
+      "prompt_tokens": 1489,
+      "total_tokens": 1637,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "reference-card",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"nodes\": [\n    {\n      \"id\": \"6f0ad84f44ce9c17\",\n      \"type\": \"file\",\n      \"x\": 0,\n      \"y\": 0,\n      \"width\": 400,\n      \"height\": 200,\n      \"file\": \"Notes/launch.md\"\n    },\n    {\n      \"id\": \"a1b2c3d4e5f67890\",\n      \"type\": \"text\",\n      \"x\": 200,\n      \"y\": 100,\n      \"width\": 200,\n      \"height\": 100,\n      \"text\": \"Checklist\"\n    }\n  ],\n  \"edges\": []\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 169,
+      "prompt_tokens": 2716,
+      "total_tokens": 2885,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "title": "Does JSON Canvas improve canvas files?",
+  "kind": "experiment",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "timeoutSeconds": 180,
+  "maxOutputTokens": 384,
+  "skillWords": 1398,
+  "skillHash": "5ca9941e894de38f914f161dde7bb734bad5383d08cce98006523972216227da",
+  "tasks": [
+    {
+      "id": "linked-notes",
+      "title": "Two notes connected in reading order"
+    },
+    {
+      "id": "reference-card",
+      "title": "A real file node next to a text card"
+    }
+  ],
+  "runs": [
+    {
+      "task": "linked-notes",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "linked-notes",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "linked-notes",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "reference-card",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "reference-card",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "reference-card",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "linked-notes",
+      "repeat": 2,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "linked-notes",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "linked-notes",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "reference-card",
+      "repeat": 2,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "reference-card",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "reference-card",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "workflow": "https://github.com/Abelo9996/skill-trial/actions/runs/48250936400",
+  "tested_protocol_commit": "1c58ef61c4dbaa8e128a93462da4df03460a519a",
+  "completed_at": "2026-12-09T07:24:41.370Z",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "upstream": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/brand-guidelines/SKILL.md",
+  "repo_stars_on_2026_12_09": 206060,
+  "monthly_repo_star_gain": 17301,
+  "model_file_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "totals": {
+    "skill": 0,
+    "none": 0,
+    "neutral": 0
+  },
+  "same_seed_rerun": {
+    "workflow": "https://github.com/Abelo9996/skill-trial/actions/runs/48251553796",
+    "answers_identical": 12,
+    "attempts": 12
+  }
+}

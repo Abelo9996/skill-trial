@@ -1,0 +1,106 @@
+{
+  "analysis": "Post-hoc diagnostic. One outer JSON Markdown fence removed. Original grades preserved.",
+  "totals": {
+    "skill": {
+      "attempts": 4,
+      "strictPasses": 0,
+      "passesAfterUnwrapping": 4
+    },
+    "none": {
+      "attempts": 4,
+      "strictPasses": 0,
+      "passesAfterUnwrapping": 0
+    },
+    "neutral": {
+      "attempts": 4,
+      "strictPasses": 0,
+      "passesAfterUnwrapping": 0
+    }
+  },
+  "diagnostics": [
+    {
+      "task": "type-families",
+      "repeat": 1,
+      "arm": "skill",
+      "strict": false,
+      "replay": true
+    },
+    {
+      "task": "type-families",
+      "repeat": 1,
+      "arm": "neutral",
+      "strict": false,
+      "replay": false
+    },
+    {
+      "task": "type-families",
+      "repeat": 1,
+      "arm": "none",
+      "strict": false,
+      "replay": false
+    },
+    {
+      "task": "accent-tokens",
+      "repeat": 1,
+      "arm": "skill",
+      "strict": false,
+      "replay": true
+    },
+    {
+      "task": "accent-tokens",
+      "repeat": 1,
+      "arm": "neutral",
+      "strict": false,
+      "replay": false
+    },
+    {
+      "task": "accent-tokens",
+      "repeat": 1,
+      "arm": "none",
+      "strict": false,
+      "replay": false
+    },
+    {
+      "task": "accent-tokens",
+      "repeat": 2,
+      "arm": "neutral",
+      "strict": false,
+      "replay": false
+    },
+    {
+      "task": "accent-tokens",
+      "repeat": 2,
+      "arm": "skill",
+      "strict": false,
+      "replay": true
+    },
+    {
+      "task": "accent-tokens",
+      "repeat": 2,
+      "arm": "none",
+      "strict": false,
+      "replay": false
+    },
+    {
+      "task": "type-families",
+      "repeat": 2,
+      "arm": "neutral",
+      "strict": false,
+      "replay": false
+    },
+    {
+      "task": "type-families",
+      "repeat": 2,
+      "arm": "none",
+      "strict": false,
+      "replay": false
+    },
+    {
+      "task": "type-families",
+      "repeat": 2,
+      "arm": "skill",
+      "strict": false,
+      "replay": true
+    }
+  ]
+}

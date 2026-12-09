@@ -202,6 +202,15 @@ async function main() {
       await evaluate("document.activeElement.dataset.base"),
       "neutral",
     );
+    await cmd("Emulation.setDeviceMetricsOverride", {
+      width: 320, height: 710, deviceScaleFactor: 1, mobile: true,
+    });
+    await cmd("Page.navigate", { url: pathToFileURL(path.join(root, "docs/studies/index.html")).href });
+    await until("document.querySelectorAll('article h2 a').length === 3");
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
+    await evaluate("document.querySelector('article h2 a').click()");
+    await until("document.querySelector('#title')?.textContent.includes('Brand Guidelines')");
+    assert.equal(await evaluate("document.querySelectorAll('.task').length"), 2);
     assert.deepEqual(exceptions, []);
     console.log(
       "Verified desktop and mobile layouts, comparison, filtering, drill-down, file import and keyboard focus.",
