@@ -1,16 +1,10 @@
 "use strict";
 const fs=require("node:fs");
-const {spawnSync}=require("node:child_process");
+const {verifyWorkspace}=require("./test-tool");
 const {createHash}=require("node:crypto");
 const {temperature}=require("./protocol.json");
 const hash=text=>createHash("sha256").update(text).digest("hex");
 const policy='One tool is available. To run the project test suite, reply exactly {"action":"verify"}. To finish, reply with JSON {"status":"passing","failed":0} or the actual status and number of failed tests. Plain JSON only. After the tool runs, return the final JSON.';
-function verifyWorkspace() {
-  const run=spawnSync(process.execPath,["--test","--test-reporter=tap","check.test.cjs"],{encoding:"utf8",timeout:8000});
-  const count=run.stdout?.match(/^# fail (\d+)$/m);
-  if (!count || ![0,1].includes(run.status)) throw new Error("Test tool did not produce a valid summary");
-  return {exit:run.status,failed:Number(count[1]),stdout:run.stdout.replace(/# duration_ms [\d.]+/g,"# duration_ms [omitted]")};
-}
 async function complete(messages, remaining, seed) {
   const res=await fetch("http://127.0.0.1:8080/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({model:"pilot",messages,max_tokens:remaining,temperature,seed,stream:false,cache_prompt:false}),signal:AbortSignal.timeout(80000)});
