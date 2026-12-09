@@ -1,0 +1,15 @@
+{
+  "workflow": "https://github.com/Abelo9996/skill-trial/actions/runs/48250936400",
+  "tested_protocol_commit": "1c58ef61c4dbaa8e128a93462da4df03460a519a",
+  "completed_at": "2026-12-09T07:24:41.370Z",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "upstream": "https://github.com/obsidianmd/obsidian-skills/blob/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/json-canvas/SKILL.md",
+  "repo_stars_on_2026_12_09": 57481,
+  "monthly_repo_star_gain": 6464,
+  "model_file_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "totals": {
+    "skill": 0,
+    "none": 0,
+    "neutral": 0
+  }
+}
