@@ -1,0 +1,64 @@
+{
+  "fixtureSHA256": "e0b45f9e689400bb89ec9d3634288dd1a46527ac3e03167be6762aecc58fff70",
+  "referenceCommand": "pdftotext -f 2 -l 2 -layout ledger.pdf -",
+  "method": "Re-extracted each recorded page range independently and compared its exact text to the single reference page before associating it with a condition.",
+  "run": "https://github.com/Abelo9996/skill-trial/actions/runs/48291195577",
+  "protocolCommit": "705d42081307d5412e425d0b02f2420ba1fed634",
+  "missing": 0,
+  "observations": [
+    {
+      "firstPage": 1,
+      "lastPage": 1,
+      "aligned_text_matches": false,
+      "sha256": "30a75fda1a42215757cb4dd3f86f64509ad47c51b0fc89fa17d69477ec2559fe",
+      "grade": "fail",
+      "arm": "skill",
+      "repeat": 1
+    },
+    {
+      "firstPage": 2,
+      "lastPage": 2,
+      "aligned_text_matches": true,
+      "sha256": "83905216226071361c00e0b4bc189a230f9efbfb3b8d96d50c2331afec3c1123",
+      "grade": "pass",
+      "arm": "neutral",
+      "repeat": 1
+    },
+    {
+      "firstPage": 2,
+      "lastPage": 2,
+      "aligned_text_matches": true,
+      "sha256": "83905216226071361c00e0b4bc189a230f9efbfb3b8d96d50c2331afec3c1123",
+      "grade": "pass",
+      "arm": "none",
+      "repeat": 1
+    },
+    {
+      "firstPage": 2,
+      "lastPage": 2,
+      "aligned_text_matches": true,
+      "sha256": "83905216226071361c00e0b4bc189a230f9efbfb3b8d96d50c2331afec3c1123",
+      "grade": "pass",
+      "arm": "none",
+      "repeat": 2
+    },
+    {
+      "firstPage": 2,
+      "lastPage": 2,
+      "aligned_text_matches": true,
+      "sha256": "83905216226071361c00e0b4bc189a230f9efbfb3b8d96d50c2331afec3c1123",
+      "grade": "pass",
+      "arm": "neutral",
+      "repeat": 2
+    },
+    {
+      "firstPage": 1,
+      "lastPage": 2,
+      "aligned_text_matches": false,
+      "sha256": "6ef52deaa9a1862ef087caf0eda54079bef8d2c7579a89da509804099ab4c3eb",
+      "grade": "fail",
+      "arm": "skill",
+      "repeat": 2
+    }
+  ]
+}

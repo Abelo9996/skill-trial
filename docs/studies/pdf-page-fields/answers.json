@@ -1,0 +1,98 @@
+[
+  {
+    "task": "station-table",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"firstPage\\\": 1,\\n  \\\"lastPage\\\": 1,\\n  \\\"mode\\\": \\\"layout\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"stdout\":\"Delivery log\\n\\nMonday         11 crates\\n\\f\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 2213,
+      "total_tokens": 2243,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-table",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"firstPage\\\": 2,\\n  \\\"lastPage\\\": 2,\\n  \\\"mode\\\": \\\"layout\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"stdout\":\"Station counts\\n\\nStation          Trays\\n\\nAlder            17\\n\\nWillow           42\\n\\f\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 1118,
+      "total_tokens": 1148,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-table",
+    "arm": "none",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"firstPage\\\": 2,\\n  \\\"lastPage\\\": 2,\\n  \\\"mode\\\": \\\"layout\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"stdout\":\"Station counts\\n\\nStation          Trays\\n\\nAlder            17\\n\\nWillow           42\\n\\f\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 111,
+      "total_tokens": 141,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-table",
+    "arm": "none",
+    "repeat": 2,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"firstPage\\\": 2,\\n  \\\"lastPage\\\": 2,\\n  \\\"mode\\\": \\\"layout\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"stdout\":\"Station counts\\n\\nStation          Trays\\n\\nAlder            17\\n\\nWillow           42\\n\\f\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 111,
+      "total_tokens": 141,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-table",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "pass",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"firstPage\\\": 2,\\n  \\\"lastPage\\\": 2,\\n  \\\"mode\\\": \\\"layout\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"stdout\":\"Station counts\\n\\nStation          Trays\\n\\nAlder            17\\n\\nWillow           42\\n\\f\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 1118,
+      "total_tokens": 1148,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-table",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "{\"raw\":\"```json\\n{\\n  \\\"firstPage\\\": 1,\\n  \\\"lastPage\\\": 2,\\n  \\\"mode\\\": \\\"layout\\\"\\n}\\n```\",\"tool\":{\"executed\":true,\"stdout\":\"Delivery log\\n\\nMonday         11 crates\\n\\fStation counts\\n\\nStation          Trays\\n\\nAlder            17\\n\\nWillow           42\\n\\f\"}}",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 2213,
+      "total_tokens": 2243,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]
