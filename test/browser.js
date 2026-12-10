@@ -236,16 +236,26 @@ async function main() {
       width: 320, height: 710, deviceScaleFactor: 1, mobile: true,
     });
     await cmd("Page.navigate", { url: pathToFileURL(path.join(root, "docs/studies/index.html")).href });
-    await until("document.querySelectorAll('article h2 a').length === 8");
+    await until("document.querySelectorAll('article h2 a').length === 9");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
     const comparisons = await evaluate(`Array.from(document.querySelectorAll("article > div > table"), table => ({
       conditions: Array.from(table.querySelectorAll("thead th"), cell => cell.textContent),
       grades: Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent)),
       rules: Array.from(table.querySelectorAll('th[scope="row"]'), cell => cell.textContent)
     }))`);
-    assert.equal(comparisons.length, 8);
+    assert.equal(comparisons.length, 9);
     const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
     for (const [index, comparison] of comparisons.entries()) {
+      if (slugs[index] === "bibtex-year") {
+        const rows = require("../docs/studies/bibtex-year/inspections.json");
+        const counts = field => ["skill", "none", "neutral"].map(arm => {
+          const attempts = rows.filter(row => row.arm === arm);
+          return attempts.filter(row => row[field]).length + " / " + attempts.length;
+        });
+        assert.deepEqual(comparison.grades, [counts("pass_original"), counts("all_fields_correct")]);
+        assert.deepEqual(comparison.rules, ["Two-case regression testOriginal grade", "Every year correctPost-hoc content check"]);
+        continue;
+      }
       if (slugs[index] === "retry-safe-file") {
         const grades = require("../docs/studies/retry-safe-file/inspections.json");
         const counts = select => ["skill", "none", "neutral"].map(arm => {
