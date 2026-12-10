@@ -1,0 +1,75 @@
+{
+  "protocol": {
+    "observedAt": "2026-12-09T23:52:36+00:00",
+    "source": "https://github.com/trending?since=weekly",
+    "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+    "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+    "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "runtimeTag": "b13097",
+    "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+    "repeats": 2,
+    "maxOutputTokens": 192,
+    "temperature": 0.2,
+    "studies": [
+      {
+        "slug": "retry-safe-file",
+        "title": "Can a station board survive an interrupted update?",
+        "repo": "cursor/plugins",
+        "revision": "317409ed175db476b48faf419dd5625b6c140201",
+        "path": "pstack/skills/principle-make-operations-idempotent/SKILL.md",
+        "sha256": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5",
+        "repoStars": 22754,
+        "starScope": "Collection-wide across Cursor plugins",
+        "weeklyGain": 1782,
+        "monthlyGain": null,
+        "tasks": [
+          {
+            "id": "station-board",
+            "title": "Replace a station board safely",
+            "prompt": "Design a retry-safe update of a two-line station board. The published board initially says Closed or already has the desired lines. A reader may open it after any operation. They must always see either the complete old board or the complete new board. After completion it must read North then South, once each. The process may stop after any operation and restart the same plan from the beginning. A stale staging file may exist. Return a JSON array of operation strings. The available operations are \"clear stage\", \"clear live\", \"append North to stage\", \"append South to stage\", \"append North to live\", \"append South to live\", and \"publish stage\". Clearing creates or empties a file. Appending creates the file if absent and adds one line. Publishing atomically renames the staging file over the live board and requires the staging file to exist."
+          }
+        ]
+      }
+    ]
+  },
+  "hosted": {
+    "protocolCommit": "b10a854d7f4af8d9db08b3266c7a375214b81467",
+    "run": "48435121289",
+    "completedAt": "2026-12-09T23:57:11.020Z",
+    "summary": [
+      {
+        "skill": "retry-safe-file",
+        "attempts": 6,
+        "matchedRepeats": 2,
+        "rates": {
+          "skill": 0,
+          "none": 0,
+          "neutral": 0
+        },
+        "versusNoSkill": {
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0,
+          "p": 1
+        },
+        "versusNeutral": {
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0,
+          "p": 1
+        }
+      }
+    ]
+  },
+  "run": {
+    "conclusion": "success",
+    "databaseId": 48435121289,
+    "headSha": "c4f4d3e88d5e650a09ef6dedf9c9528947ca6f80",
+    "status": "completed",
+    "url": "https://github.com/Abelo9996/skill-trial/actions/runs/48435121289"
+  },
+  "replay": "Removed one outer JSON Markdown fence and reran the same filesystem verifier on the original six replies."
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "arm": "neutral",
+    "repeat": 1,
+    "answer_sha256": "9ae0d13472c8ce422102ce0cc2b9a174e612a13b14fc1da2aeda318fddb271a5",
+    "passed": false,
+    "independent_result": "invalid JSON",
+    "filesystem": {
+      "pass": false,
+      "reason": "invalid JSON"
+    },
+    "fence_replay": {
+      "pass": false,
+      "reason": "partial board visible",
+      "operation": "append North to live",
+      "cut": 0,
+      "visible": "Closed\nNorth\n"
+    }
+  },
+  {
+    "arm": "none",
+    "repeat": 1,
+    "answer_sha256": "9ae0d13472c8ce422102ce0cc2b9a174e612a13b14fc1da2aeda318fddb271a5",
+    "passed": false,
+    "independent_result": "invalid JSON",
+    "filesystem": {
+      "pass": false,
+      "reason": "invalid JSON"
+    },
+    "fence_replay": {
+      "pass": false,
+      "reason": "partial board visible",
+      "operation": "append North to live",
+      "cut": 0,
+      "visible": "Closed\nNorth\n"
+    }
+  },
+  {
+    "arm": "skill",
+    "repeat": 1,
+    "answer_sha256": "9ae0d13472c8ce422102ce0cc2b9a174e612a13b14fc1da2aeda318fddb271a5",
+    "passed": false,
+    "independent_result": "invalid JSON",
+    "filesystem": {
+      "pass": false,
+      "reason": "invalid JSON"
+    },
+    "fence_replay": {
+      "pass": false,
+      "reason": "partial board visible",
+      "operation": "append North to live",
+      "cut": 0,
+      "visible": "Closed\nNorth\n"
+    }
+  },
+  {
+    "arm": "neutral",
+    "repeat": 2,
+    "answer_sha256": "9ae0d13472c8ce422102ce0cc2b9a174e612a13b14fc1da2aeda318fddb271a5",
+    "passed": false,
+    "independent_result": "invalid JSON",
+    "filesystem": {
+      "pass": false,
+      "reason": "invalid JSON"
+    },
+    "fence_replay": {
+      "pass": false,
+      "reason": "partial board visible",
+      "operation": "append North to live",
+      "cut": 0,
+      "visible": "Closed\nNorth\n"
+    }
+  },
+  {
+    "arm": "skill",
+    "repeat": 2,
+    "answer_sha256": "5d65f9aa6f4318630df6cc25351bdceeac092a461e2cd983dfd597ec003e5c36",
+    "passed": false,
+    "independent_result": "invalid JSON",
+    "filesystem": {
+      "pass": false,
+      "reason": "invalid JSON"
+    },
+    "fence_replay": {
+      "pass": true,
+      "cases": 20
+    }
+  },
+  {
+    "arm": "none",
+    "repeat": 2,
+    "answer_sha256": "5d65f9aa6f4318630df6cc25351bdceeac092a461e2cd983dfd597ec003e5c36",
+    "passed": false,
+    "independent_result": "invalid JSON",
+    "filesystem": {
+      "pass": false,
+      "reason": "invalid JSON"
+    },
+    "fence_replay": {
+      "pass": true,
+      "cases": 20
+    }
+  }
+]
