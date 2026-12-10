@@ -1,0 +1,26 @@
+[
+  [
+    "pass",
+    "fail"
+  ],
+  [
+    "fail",
+    "pass"
+  ],
+  [
+    "pass",
+    "pass"
+  ],
+  [
+    "fail",
+    "fail"
+  ],
+  [
+    "pass",
+    null
+  ],
+  [
+    "pass",
+    null
+  ]
+]

@@ -1,0 +1,31 @@
+name: Paired evaluation audit pilot
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'studies/paired-evidence/**'
+      - '.github/workflows/paired-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test studies/paired-evidence/grade.test.js
+      - run: bash studies/2026-12-popular/hosted.sh "$RUNNER_TEMP/pilot" studies/paired-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-evidence
+          path: |
+            ${{ runner.temp }}/pilot/publish/
+            ${{ runner.temp }}/pilot/paired-evidence/responses.jsonl
+            ${{ runner.temp }}/pilot/paired-evidence/result/trial.json
+          if-no-files-found: error
