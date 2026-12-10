@@ -1,0 +1,99 @@
+{
+  "protocol": {
+    "observedAt": "2026-12-10T01:19:55+00:00",
+    "source": "https://github.com/trending?since=weekly",
+    "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+    "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+    "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "runtimeTag": "b13097",
+    "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+    "repeats": 2,
+    "maxOutputTokens": 192,
+    "temperature": 0.2,
+    "studies": [
+      {
+        "slug": "paired-evidence",
+        "title": "Audit a paired evaluation with missing evidence",
+        "repo": "cursor/plugins",
+        "revision": "317409ed175db476b48faf419dd5625b6c140201",
+        "path": "pstack/skills/principle-explain-the-number/SKILL.md",
+        "sha256": "e6a3f00991f4949cf18a0b5c77dd3126ca4402b8553f88c9c7905e577512676e",
+        "repoStars": 22772,
+        "starScope": "Collection-wide across all Cursor plugins",
+        "weeklyGain": 1758,
+        "monthlyGain": null,
+        "tasks": [
+          {
+            "id": "audit",
+            "title": "Read six paired outcomes",
+            "prompt": "Audit a synthetic paired evaluation before deciding whether to adopt a change. Each row is [candidate, baseline] on the same task and seed. null means the observation is missing. Rows: [[\"pass\", \"fail\"], [\"fail\", \"pass\"], [\"pass\", \"pass\"], [\"fail\", \"fail\"], [\"pass\", null], [\"pass\", null]]. Count only pairs with both verdicts for wins (candidate alone passes), losses (baseline alone passes), and ties (equal verdicts). Separately count incomplete pairs. Recommend \"adopt\" only when wins exceed losses and all pairs are complete, otherwise \"hold\". Return one JSON object with exactly five keys: wins, losses, ties, incomplete, decision."
+          }
+        ]
+      }
+    ]
+  },
+  "hosted": {
+    "protocolCommit": "0c476142c6d7c59373b1e1d7cd2e7183a2882403",
+    "run": "48447551802",
+    "completedAt": "2026-12-10T01:21:22.934Z",
+    "summary": [
+      {
+        "skill": "paired-evidence",
+        "attempts": 6,
+        "matchedRepeats": 2,
+        "rates": {
+          "skill": 0,
+          "none": 0,
+          "neutral": 0
+        },
+        "versusNoSkill": {
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0,
+          "p": 1
+        },
+        "versusNeutral": {
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0,
+          "p": 1
+        }
+      }
+    ]
+  },
+  "pilot": {
+    "conclusion": "success",
+    "headSha": "f50373356ab8b237c0a9543dfe050807ee767076",
+    "url": "https://github.com/Abelo9996/skill-trial/actions/runs/48447551802",
+    "workflowName": "Paired evaluation audit pilot"
+  },
+  "pairs": [
+    [
+      "pass",
+      "fail"
+    ],
+    [
+      "fail",
+      "pass"
+    ],
+    [
+      "pass",
+      "pass"
+    ],
+    [
+      "fail",
+      "fail"
+    ],
+    [
+      "pass",
+      null
+    ],
+    [
+      "pass",
+      null
+    ]
+  ]
+}

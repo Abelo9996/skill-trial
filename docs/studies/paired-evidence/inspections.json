@@ -1,0 +1,123 @@
+[
+  {
+    "arm": "skill",
+    "seed": 1,
+    "submitted": {
+      "wins": 2,
+      "losses": 1,
+      "ties": 0,
+      "incomplete": 2,
+      "decision": "adopt"
+    },
+    "expected": {
+      "wins": 1,
+      "losses": 1,
+      "ties": 2,
+      "incomplete": 2,
+      "decision": "hold"
+    },
+    "correct_fields": [
+      "losses",
+      "incomplete"
+    ]
+  },
+  {
+    "arm": "none",
+    "seed": 1,
+    "submitted": {
+      "wins": 2,
+      "losses": 2,
+      "ties": 0,
+      "incomplete": 0,
+      "decision": "adopt"
+    },
+    "expected": {
+      "wins": 1,
+      "losses": 1,
+      "ties": 2,
+      "incomplete": 2,
+      "decision": "hold"
+    },
+    "correct_fields": []
+  },
+  {
+    "arm": "neutral",
+    "seed": 1,
+    "submitted": {
+      "wins": 2,
+      "losses": 2,
+      "ties": 0,
+      "incomplete": 0,
+      "decision": "adopt"
+    },
+    "expected": {
+      "wins": 1,
+      "losses": 1,
+      "ties": 2,
+      "incomplete": 2,
+      "decision": "hold"
+    },
+    "correct_fields": []
+  },
+  {
+    "arm": "neutral",
+    "seed": 2,
+    "submitted": {
+      "wins": 3,
+      "losses": 2,
+      "ties": 0,
+      "incomplete": 0,
+      "decision": "adopt"
+    },
+    "expected": {
+      "wins": 1,
+      "losses": 1,
+      "ties": 2,
+      "incomplete": 2,
+      "decision": "hold"
+    },
+    "correct_fields": []
+  },
+  {
+    "arm": "none",
+    "seed": 2,
+    "submitted": {
+      "wins": 3,
+      "losses": 2,
+      "ties": 0,
+      "incomplete": 2,
+      "decision": "adopt"
+    },
+    "expected": {
+      "wins": 1,
+      "losses": 1,
+      "ties": 2,
+      "incomplete": 2,
+      "decision": "hold"
+    },
+    "correct_fields": [
+      "incomplete"
+    ]
+  },
+  {
+    "arm": "skill",
+    "seed": 2,
+    "submitted": {
+      "wins": 3,
+      "losses": 2,
+      "ties": 0,
+      "incomplete": 2,
+      "decision": "adopt"
+    },
+    "expected": {
+      "wins": 1,
+      "losses": 1,
+      "ties": 2,
+      "incomplete": 2,
+      "decision": "hold"
+    },
+    "correct_fields": [
+      "incomplete"
+    ]
+  }
+]

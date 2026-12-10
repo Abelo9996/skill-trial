@@ -236,16 +236,22 @@ async function main() {
       width: 320, height: 710, deviceScaleFactor: 1, mobile: true,
     });
     await cmd("Page.navigate", { url: pathToFileURL(path.join(root, "docs/studies/index.html")).href });
-    await until("document.querySelectorAll('article h2 a').length === 9");
+    await until("document.querySelectorAll('article h2 a').length === 10");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
     const comparisons = await evaluate(`Array.from(document.querySelectorAll("article > div > table"), table => ({
       conditions: Array.from(table.querySelectorAll("thead th"), cell => cell.textContent),
       grades: Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent)),
       rules: Array.from(table.querySelectorAll('th[scope="row"]'), cell => cell.textContent)
     }))`);
-    assert.equal(comparisons.length, 9);
+    assert.equal(comparisons.length, 10);
     const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
     for (const [index, comparison] of comparisons.entries()) {
+      if (slugs[index] === "paired-evidence") {
+        assert.deepEqual(comparison.conditions, ["Seed", "Real skill", "No skill", "Neutral text"]);
+        assert.deepEqual(comparison.rules, ["1", "2"]);
+        // The seed cells are checked against the archived raw grades below.
+        continue;
+      }
       if (slugs[index] === "bibtex-year") {
         const rows = require("../docs/studies/bibtex-year/inspections.json");
         const counts = field => ["skill", "none", "neutral"].map(arm => {
@@ -380,6 +386,17 @@ async function main() {
     await cmd("Input.dispatchKeyEvent", {type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,text:"\r"});
     await cmd("Input.dispatchKeyEvent", {type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
     await until("document.querySelector('#title')?.textContent.includes('group author')");
+    await cmd("Page.navigate", {url:pathToFileURL(path.join(root,"docs/studies/index.html")).href + "#paired-evidence"});
+    await until("document.querySelector('#paired-heading a')");
+    const inspections = require("../docs/studies/paired-evidence/inspections.json");
+    const reported = [1, 2].map(seed => ["skill","none","neutral"].map(arm =>
+      String(inspections.find(row => row.seed === seed && row.arm === arm).submitted.incomplete)));
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#paired-evidence tbody tr'), row => Array.from(row.cells).slice(1).map(cell => cell.textContent))"), reported);
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('#paired-heading a').focus()");
+    await cmd("Input.dispatchKeyEvent", {type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,text:"\r"});
+    await cmd("Input.dispatchKeyEvent", {type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+    await until("document.querySelector('#title')?.textContent.includes('paired evaluation')");
     assert.deepEqual(exceptions, []);
     console.log(
       "Verified desktop and mobile layouts, comparison, filtering, drill-down, file import and keyboard focus.",
