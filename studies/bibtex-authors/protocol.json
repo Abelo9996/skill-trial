@@ -1,0 +1,34 @@
+{
+  "observedAt": "2026-12-10T00:48:58+00:00",
+  "source": "https://github.com/trending?since=weekly",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "runtimeTag": "b13097",
+  "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+  "repeats": 2,
+  "maxOutputTokens": 192,
+  "temperature": 0.2,
+  "studies": [
+    {
+      "slug": "bibtex-authors",
+      "title": "Can a regression test preserve a group author?",
+      "repo": "cursor/plugins",
+      "revision": "317409ed175db476b48faf419dd5625b6c140201",
+      "path": "pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+      "repoStars": 22763,
+      "starScope": "Collection-wide across all Cursor plugins",
+      "weeklyGain": 1758,
+      "monthlyGain": null,
+      "tasks": [
+        {
+          "id": "author-count",
+          "title": "Count authors after importing a citation",
+          "prompt": "Write black-box regression assertions for a citation exporter. Its old version joins the input author names with \" and \". A BibTeX reader splits unprotected names on standalone \"and\". A group entered as a single author should remain one author after import. Use these synthetic records: harbor has [\"Harbor and Coast Unit\", \"Jo Lee\"]; pair has [\"Ada Roy\", \"Lin Chen\"]; solo has [\"Brandon Sands\"]. Return a JSON array of assertions. Each object has \"record\" (one of the three keys) and \"count\" (the expected number of authors after import). Cover a case that detects the old bug and at least one unaffected case. You may include any number of distinct records."
+        }
+      ]
+    }
+  ]
+}

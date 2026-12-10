@@ -1,0 +1,22 @@
+{
+  "before": {
+    "revision": "d38cc2acad63bb2dffc9d31c5c6434101a5a24a8",
+    "source": "https://raw.githubusercontent.com/Abelo9996/ArxivScribe/d38cc2acad63bb2dffc9d31c5c6434101a5a24a8/arxivscribe/export.py",
+    "sha256": "6539d1d9e4c322c631f25a84fd787f675c5659eff7dbfb5acbf9920c2d6b81c5",
+    "counts": {
+      "harbor": 3,
+      "pair": 2,
+      "solo": 1
+    }
+  },
+  "fixed": {
+    "revision": "8a9d878bbfea30b995af4d8b98fe3f1f70cf1a29",
+    "source": "https://raw.githubusercontent.com/Abelo9996/ArxivScribe/8a9d878bbfea30b995af4d8b98fe3f1f70cf1a29/arxivscribe/export.py",
+    "sha256": "29deb9253e14a4f635ef16b08457bf0850e2b9f415d328c2f56ff4d9935834c7",
+    "counts": {
+      "harbor": 2,
+      "pair": 2,
+      "solo": 1
+    }
+  }
+}
