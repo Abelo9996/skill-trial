@@ -367,6 +367,19 @@ async function main() {
     await cmd("Input.dispatchKeyEvent", {type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,text:"\r"});
     await cmd("Input.dispatchKeyEvent", {type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
     await until("document.querySelector('#title')?.textContent.includes('handoff')");
+    await cmd("Page.navigate", {url:pathToFileURL(path.join(root,"docs/studies/index.html")).href + "#bibtex-authors"});
+    await until("document.querySelector('#author-heading a')");
+    const authorRuns = require("../docs/studies/bibtex-authors/trial.json").runs;
+    const expectedAuthorGrades = [1, 2].map(repeat => ["skill","none","neutral"].map(arm => {
+      const status = authorRuns.find(row => row.repeat === repeat && row.arm === arm).status;
+      return status[0].toUpperCase() + status.slice(1);
+    }));
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#bibtex-authors tbody tr'), row => Array.from(row.cells).slice(1).map(cell => cell.textContent))"), expectedAuthorGrades);
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('#author-heading a').focus()");
+    await cmd("Input.dispatchKeyEvent", {type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,text:"\r"});
+    await cmd("Input.dispatchKeyEvent", {type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+    await until("document.querySelector('#title')?.textContent.includes('group author')");
     assert.deepEqual(exceptions, []);
     console.log(
       "Verified desktop and mobile layouts, comparison, filtering, drill-down, file import and keyboard focus.",

@@ -1,0 +1,95 @@
+{
+  "protocol": {
+    "observedAt": "2026-12-10T00:48:58+00:00",
+    "source": "https://github.com/trending?since=weekly",
+    "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+    "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+    "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "runtimeTag": "b13097",
+    "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+    "repeats": 2,
+    "maxOutputTokens": 192,
+    "temperature": 0.2,
+    "studies": [
+      {
+        "slug": "bibtex-authors",
+        "title": "Can a regression test preserve a group author?",
+        "repo": "cursor/plugins",
+        "revision": "317409ed175db476b48faf419dd5625b6c140201",
+        "path": "pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+        "sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+        "repoStars": 22763,
+        "starScope": "Collection-wide across all Cursor plugins",
+        "weeklyGain": 1758,
+        "monthlyGain": null,
+        "tasks": [
+          {
+            "id": "author-count",
+            "title": "Count authors after importing a citation",
+            "prompt": "Write black-box regression assertions for a citation exporter. Its old version joins the input author names with \" and \". A BibTeX reader splits unprotected names on standalone \"and\". A group entered as a single author should remain one author after import. Use these synthetic records: harbor has [\"Harbor and Coast Unit\", \"Jo Lee\"]; pair has [\"Ada Roy\", \"Lin Chen\"]; solo has [\"Brandon Sands\"]. Return a JSON array of assertions. Each object has \"record\" (one of the three keys) and \"count\" (the expected number of authors after import). Cover a case that detects the old bug and at least one unaffected case. You may include any number of distinct records."
+          }
+        ]
+      }
+    ]
+  },
+  "exporters": {
+    "before": {
+      "revision": "d38cc2acad63bb2dffc9d31c5c6434101a5a24a8",
+      "source": "https://raw.githubusercontent.com/Abelo9996/ArxivScribe/d38cc2acad63bb2dffc9d31c5c6434101a5a24a8/arxivscribe/export.py",
+      "sha256": "6539d1d9e4c322c631f25a84fd787f675c5659eff7dbfb5acbf9920c2d6b81c5",
+      "counts": {
+        "harbor": 3,
+        "pair": 2,
+        "solo": 1
+      }
+    },
+    "fixed": {
+      "revision": "8a9d878bbfea30b995af4d8b98fe3f1f70cf1a29",
+      "source": "https://raw.githubusercontent.com/Abelo9996/ArxivScribe/8a9d878bbfea30b995af4d8b98fe3f1f70cf1a29/arxivscribe/export.py",
+      "sha256": "29deb9253e14a4f635ef16b08457bf0850e2b9f415d328c2f56ff4d9935834c7",
+      "counts": {
+        "harbor": 2,
+        "pair": 2,
+        "solo": 1
+      }
+    }
+  },
+  "hosted": {
+    "protocolCommit": "da59d03a7856580dfad25cd69915e89dd8df1103",
+    "run": "48443307009",
+    "completedAt": "2026-12-10T00:51:38.064Z",
+    "summary": [
+      {
+        "skill": "bibtex-authors",
+        "attempts": 6,
+        "matchedRepeats": 2,
+        "rates": {
+          "skill": 0.5,
+          "none": 0.5,
+          "neutral": 0.5
+        },
+        "versusNoSkill": {
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0,
+          "p": 1
+        },
+        "versusNeutral": {
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0,
+          "p": 1
+        }
+      }
+    ]
+  },
+  "pilot": {
+    "conclusion": "success",
+    "headSha": "c0982f4d650ae1c5439bb22092a3f5f26657843b",
+    "status": "completed",
+    "url": "https://github.com/Abelo9996/skill-trial/actions/runs/48443307009"
+  }
+}
