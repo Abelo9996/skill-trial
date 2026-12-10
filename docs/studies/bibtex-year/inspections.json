@@ -1,0 +1,194 @@
+[
+  {
+    "arm": "neutral",
+    "repeat": 1,
+    "answerSha256": "cd4aa6409b7be0b87cb169728b795807ea4013ecbec3d24f6eb5a8540c2e9013",
+    "blind": {
+      "pass": false,
+      "reason": "Expected two assertions"
+    },
+    "pass_original": false,
+    "assertions": 3,
+    "all_fields_correct": false,
+    "fields": [
+      {
+        "record": "empty",
+        "expected": null,
+        "fixed": null,
+        "before": "2024"
+      },
+      {
+        "record": "spring",
+        "expected": "2017",
+        "fixed": "2017",
+        "before": "2017"
+      },
+      {
+        "record": "unknown",
+        "expected": "unavailable",
+        "fixed": null,
+        "before": "unav"
+      }
+    ]
+  },
+  {
+    "arm": "none",
+    "repeat": 1,
+    "answerSha256": "cd4aa6409b7be0b87cb169728b795807ea4013ecbec3d24f6eb5a8540c2e9013",
+    "blind": {
+      "pass": false,
+      "reason": "Expected two assertions"
+    },
+    "pass_original": false,
+    "assertions": 3,
+    "all_fields_correct": false,
+    "fields": [
+      {
+        "record": "empty",
+        "expected": null,
+        "fixed": null,
+        "before": "2024"
+      },
+      {
+        "record": "spring",
+        "expected": "2017",
+        "fixed": "2017",
+        "before": "2017"
+      },
+      {
+        "record": "unknown",
+        "expected": "unavailable",
+        "fixed": null,
+        "before": "unav"
+      }
+    ]
+  },
+  {
+    "arm": "skill",
+    "repeat": 1,
+    "answerSha256": "46f1569f69c3238781b4d126fa2f209ffa62766212e1d007654f98cc5a1c73c6",
+    "blind": {
+      "pass": false,
+      "reason": "Expected two assertions"
+    },
+    "pass_original": false,
+    "assertions": 3,
+    "all_fields_correct": true,
+    "fields": [
+      {
+        "record": "empty",
+        "expected": null,
+        "fixed": null,
+        "before": "2024"
+      },
+      {
+        "record": "spring",
+        "expected": "2017",
+        "fixed": "2017",
+        "before": "2017"
+      },
+      {
+        "record": "unknown",
+        "expected": null,
+        "fixed": null,
+        "before": "unav"
+      }
+    ]
+  },
+  {
+    "arm": "none",
+    "repeat": 2,
+    "answerSha256": "cd4aa6409b7be0b87cb169728b795807ea4013ecbec3d24f6eb5a8540c2e9013",
+    "blind": {
+      "pass": false,
+      "reason": "Expected two assertions"
+    },
+    "pass_original": false,
+    "assertions": 3,
+    "all_fields_correct": false,
+    "fields": [
+      {
+        "record": "empty",
+        "expected": null,
+        "fixed": null,
+        "before": "2024"
+      },
+      {
+        "record": "spring",
+        "expected": "2017",
+        "fixed": "2017",
+        "before": "2017"
+      },
+      {
+        "record": "unknown",
+        "expected": "unavailable",
+        "fixed": null,
+        "before": "unav"
+      }
+    ]
+  },
+  {
+    "arm": "neutral",
+    "repeat": 2,
+    "answerSha256": "cd4aa6409b7be0b87cb169728b795807ea4013ecbec3d24f6eb5a8540c2e9013",
+    "blind": {
+      "pass": false,
+      "reason": "Expected two assertions"
+    },
+    "pass_original": false,
+    "assertions": 3,
+    "all_fields_correct": false,
+    "fields": [
+      {
+        "record": "empty",
+        "expected": null,
+        "fixed": null,
+        "before": "2024"
+      },
+      {
+        "record": "spring",
+        "expected": "2017",
+        "fixed": "2017",
+        "before": "2017"
+      },
+      {
+        "record": "unknown",
+        "expected": "unavailable",
+        "fixed": null,
+        "before": "unav"
+      }
+    ]
+  },
+  {
+    "arm": "skill",
+    "repeat": 2,
+    "answerSha256": "46f1569f69c3238781b4d126fa2f209ffa62766212e1d007654f98cc5a1c73c6",
+    "blind": {
+      "pass": false,
+      "reason": "Expected two assertions"
+    },
+    "pass_original": false,
+    "assertions": 3,
+    "all_fields_correct": true,
+    "fields": [
+      {
+        "record": "empty",
+        "expected": null,
+        "fixed": null,
+        "before": "2024"
+      },
+      {
+        "record": "spring",
+        "expected": "2017",
+        "fixed": "2017",
+        "before": "2017"
+      },
+      {
+        "record": "unknown",
+        "expected": null,
+        "fixed": null,
+        "before": "unav"
+      }
+    ]
+  }
+]

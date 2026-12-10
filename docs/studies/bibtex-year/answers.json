@@ -1,0 +1,98 @@
+[
+  {
+    "task": "citation-year",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n[\n  {\n    \"record\": \"empty\",\n    \"year\": null\n  },\n  {\n    \"record\": \"spring\",\n    \"year\": \"2017\"\n  },\n  {\n    \"record\": \"unknown\",\n    \"year\": \"unavailable\"\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 426,
+      "total_tokens": 490,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "citation-year",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n[\n  {\n    \"record\": \"empty\",\n    \"year\": null\n  },\n  {\n    \"record\": \"spring\",\n    \"year\": \"2017\"\n  },\n  {\n    \"record\": \"unknown\",\n    \"year\": \"unavailable\"\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 197,
+      "total_tokens": 261,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "citation-year",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n[\n  {\n    \"record\": \"empty\",\n    \"year\": null\n  },\n  {\n    \"record\": \"spring\",\n    \"year\": \"2017\"\n  },\n  {\n    \"record\": \"unknown\",\n    \"year\": null\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 62,
+      "prompt_tokens": 484,
+      "total_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "citation-year",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n[\n  {\n    \"record\": \"empty\",\n    \"year\": null\n  },\n  {\n    \"record\": \"spring\",\n    \"year\": \"2017\"\n  },\n  {\n    \"record\": \"unknown\",\n    \"year\": \"unavailable\"\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 197,
+      "total_tokens": 261,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "citation-year",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n[\n  {\n    \"record\": \"empty\",\n    \"year\": null\n  },\n  {\n    \"record\": \"spring\",\n    \"year\": \"2017\"\n  },\n  {\n    \"record\": \"unknown\",\n    \"year\": \"unavailable\"\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 426,
+      "total_tokens": 490,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "citation-year",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n[\n  {\n    \"record\": \"empty\",\n    \"year\": null\n  },\n  {\n    \"record\": \"spring\",\n    \"year\": \"2017\"\n  },\n  {\n    \"record\": \"unknown\",\n    \"year\": null\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 62,
+      "prompt_tokens": 484,
+      "total_tokens": 546,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]

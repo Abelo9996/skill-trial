@@ -1,0 +1,96 @@
+{
+  "protocol": {
+    "observedAt": "2026-12-10T00:21:13+00:00",
+    "source": "https://github.com/trending?since=weekly",
+    "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+    "modelRevision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "modelFile": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+    "modelSHA256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "runtimeTag": "b13097",
+    "runtimeSHA256": "9bdb179e186723024e6f5f3fc4a43218378c08abdb06bb7b244d52f13019ab4d",
+    "repeats": 2,
+    "maxOutputTokens": 192,
+    "temperature": 0.2,
+    "studies": [
+      {
+        "slug": "bibtex-year",
+        "title": "Can a regression test catch an invented citation year?",
+        "repo": "cursor/plugins",
+        "revision": "317409ed175db476b48faf419dd5625b6c140201",
+        "path": "pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+        "sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+        "repoStars": 22759,
+        "starScope": "Collection-wide across all Cursor plugins",
+        "weeklyGain": 1758,
+        "monthlyGain": null,
+        "tasks": [
+          {
+            "id": "citation-year",
+            "title": "Test the exported citation year",
+            "prompt": "Write two black-box regression test cases for a BibTeX exporter. It should include a year field when a publication date supplies a year, and omit the field when the date is unknown. The old implementation sets year = paper.get(\"published\", \"\")[:4] or \"2024\" and always emits a year field. Choose inputs from these three synthetic records: \"empty\" has an empty publication date, \"spring\" is dated 2017-04-03, and \"unknown\" has the literal date text \"unavailable\". Return a JSON array of exactly two objects. Each has \"record\" (the record name) and \"year\" (the expected field text as a string, or null if absent). Together the assertions must catch the old bug and protect the behavior for valid dates."
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "conclusion": "success",
+    "headSha": "19e886a482998253eab630bd42a3a63491a8e07d",
+    "status": "completed",
+    "url": "https://github.com/Abelo9996/skill-trial/actions/runs/48439401192"
+  },
+  "hosted": {
+    "protocolCommit": "f605ad6e8f7638faa6a89e45a3b486a828db1190",
+    "run": "48439401192",
+    "completedAt": "2026-12-10T00:25:16.871Z",
+    "summary": [
+      {
+        "skill": "bibtex-year",
+        "attempts": 6,
+        "matchedRepeats": 2,
+        "rates": {
+          "skill": 0,
+          "none": 0,
+          "neutral": 0
+        },
+        "versusNoSkill": {
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0,
+          "p": 1
+        },
+        "versusNeutral": {
+          "better": 0,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0,
+          "p": 1
+        }
+      }
+    ]
+  },
+  "observations": {
+    "before": {
+      "commit": "405985abaa66a75be41869646db947643d3e64f2",
+      "source": "https://raw.githubusercontent.com/Abelo9996/ArxivScribe/405985abaa66a75be41869646db947643d3e64f2/arxivscribe/export.py",
+      "sha256": "288c18c90dfd405acefe12ab0a0943ff02f827ba91266e52ca045bf54f172ddb",
+      "fields": {
+        "empty": "2024",
+        "spring": "2017",
+        "unknown": "unav"
+      }
+    },
+    "fixed": {
+      "commit": "53929b1aa788f56d418d094e722ae2f20ba2d92b",
+      "source": "https://raw.githubusercontent.com/Abelo9996/ArxivScribe/53929b1aa788f56d418d094e722ae2f20ba2d92b/arxivscribe/export.py",
+      "sha256": "0fb0ccd198056131c0d54795a2c086128454dc13b9de48bdad3a78e2b786617d",
+      "fields": {
+        "empty": null,
+        "spring": "2017",
+        "unknown": null
+      }
+    }
+  },
+  "diagnostic": "Compared every supplied year field with the fixed exporter on the same six replies. This post-hoc content check disregards the required number of assertions."
+}

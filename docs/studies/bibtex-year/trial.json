@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "title": "Can a regression test catch an invented citation year?",
+  "kind": "experiment",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "timeoutSeconds": 180,
+  "maxOutputTokens": 192,
+  "skillWords": 228,
+  "skillHash": "75544fefc09ecc1b13c9fafbb54a77956a6c5cb5de0273aeeaeea3c5fffe0767",
+  "tasks": [
+    {
+      "id": "citation-year",
+      "title": "Test the exported citation year"
+    }
+  ],
+  "runs": [
+    {
+      "task": "citation-year",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "citation-year",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "citation-year",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "citation-year",
+      "repeat": 2,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "citation-year",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "citation-year",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    }
+  ]
+}
