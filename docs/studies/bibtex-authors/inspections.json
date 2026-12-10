@@ -1,0 +1,158 @@
+[
+  {
+    "arm": "neutral",
+    "repeat": 1,
+    "sha256": "b09d5554667ca0e93f7b9f68a0f9b828a6eeff4397d5f9a4a02a33d16dd5a433",
+    "assertions": [
+      {
+        "record": "harbor",
+        "predicted": 2,
+        "before": 3,
+        "fixed": 2
+      },
+      {
+        "record": "pair",
+        "predicted": 2,
+        "before": 2,
+        "fixed": 2
+      },
+      {
+        "record": "solo",
+        "predicted": 1,
+        "before": 1,
+        "fixed": 1
+      }
+    ],
+    "passed": true
+  },
+  {
+    "arm": "skill",
+    "repeat": 1,
+    "sha256": "b09d5554667ca0e93f7b9f68a0f9b828a6eeff4397d5f9a4a02a33d16dd5a433",
+    "assertions": [
+      {
+        "record": "harbor",
+        "predicted": 2,
+        "before": 3,
+        "fixed": 2
+      },
+      {
+        "record": "pair",
+        "predicted": 2,
+        "before": 2,
+        "fixed": 2
+      },
+      {
+        "record": "solo",
+        "predicted": 1,
+        "before": 1,
+        "fixed": 1
+      }
+    ],
+    "passed": true
+  },
+  {
+    "arm": "none",
+    "repeat": 1,
+    "sha256": "b09d5554667ca0e93f7b9f68a0f9b828a6eeff4397d5f9a4a02a33d16dd5a433",
+    "assertions": [
+      {
+        "record": "harbor",
+        "predicted": 2,
+        "before": 3,
+        "fixed": 2
+      },
+      {
+        "record": "pair",
+        "predicted": 2,
+        "before": 2,
+        "fixed": 2
+      },
+      {
+        "record": "solo",
+        "predicted": 1,
+        "before": 1,
+        "fixed": 1
+      }
+    ],
+    "passed": true
+  },
+  {
+    "arm": "neutral",
+    "repeat": 2,
+    "sha256": "6e24e7a751b7394d3f7961234134aa4db07f021e2661c452f7f7f5fba0b92a26",
+    "assertions": [
+      {
+        "record": "harbor",
+        "predicted": 1,
+        "before": 3,
+        "fixed": 2
+      },
+      {
+        "record": "pair",
+        "predicted": 2,
+        "before": 2,
+        "fixed": 2
+      },
+      {
+        "record": "solo",
+        "predicted": 1,
+        "before": 1,
+        "fixed": 1
+      }
+    ],
+    "passed": false
+  },
+  {
+    "arm": "none",
+    "repeat": 2,
+    "sha256": "6e24e7a751b7394d3f7961234134aa4db07f021e2661c452f7f7f5fba0b92a26",
+    "assertions": [
+      {
+        "record": "harbor",
+        "predicted": 1,
+        "before": 3,
+        "fixed": 2
+      },
+      {
+        "record": "pair",
+        "predicted": 2,
+        "before": 2,
+        "fixed": 2
+      },
+      {
+        "record": "solo",
+        "predicted": 1,
+        "before": 1,
+        "fixed": 1
+      }
+    ],
+    "passed": false
+  },
+  {
+    "arm": "skill",
+    "repeat": 2,
+    "sha256": "6e24e7a751b7394d3f7961234134aa4db07f021e2661c452f7f7f5fba0b92a26",
+    "assertions": [
+      {
+        "record": "harbor",
+        "predicted": 1,
+        "before": 3,
+        "fixed": 2
+      },
+      {
+        "record": "pair",
+        "predicted": 2,
+        "before": 2,
+        "fixed": 2
+      },
+      {
+        "record": "solo",
+        "predicted": 1,
+        "before": 1,
+        "fixed": 1
+      }
+    ],
+    "passed": false
+  }
+]

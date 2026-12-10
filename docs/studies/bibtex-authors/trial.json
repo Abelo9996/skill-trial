@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "title": "Can a regression test preserve a group author?",
+  "kind": "experiment",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "timeoutSeconds": 180,
+  "maxOutputTokens": 192,
+  "skillWords": 228,
+  "skillHash": "75544fefc09ecc1b13c9fafbb54a77956a6c5cb5de0273aeeaeea3c5fffe0767",
+  "tasks": [
+    {
+      "id": "author-count",
+      "title": "Count authors after importing a citation"
+    }
+  ],
+  "runs": [
+    {
+      "task": "author-count",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "pass"
+    },
+    {
+      "task": "author-count",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "pass"
+    },
+    {
+      "task": "author-count",
+      "repeat": 1,
+      "arm": "none",
+      "status": "pass"
+    },
+    {
+      "task": "author-count",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "author-count",
+      "repeat": 2,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "author-count",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    }
+  ]
+}

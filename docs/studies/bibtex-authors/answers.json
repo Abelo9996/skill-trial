@@ -1,0 +1,98 @@
+[
+  {
+    "task": "author-count",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "```json\n[\n  {\n    \"record\": \"harbor\",\n    \"count\": 2\n  },\n  {\n    \"record\": \"pair\",\n    \"count\": 2\n  },\n  {\n    \"record\": \"solo\",\n    \"count\": 1\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 399,
+      "total_tokens": 462,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "author-count",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "```json\n[\n  {\n    \"record\": \"harbor\",\n    \"count\": 2\n  },\n  {\n    \"record\": \"pair\",\n    \"count\": 2\n  },\n  {\n    \"record\": \"solo\",\n    \"count\": 1\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 457,
+      "total_tokens": 520,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "author-count",
+    "arm": "none",
+    "repeat": 1,
+    "status": "pass",
+    "answer": "```json\n[\n  {\n    \"record\": \"harbor\",\n    \"count\": 2\n  },\n  {\n    \"record\": \"pair\",\n    \"count\": 2\n  },\n  {\n    \"record\": \"solo\",\n    \"count\": 1\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 170,
+      "total_tokens": 233,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "author-count",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n[\n  {\n    \"record\": \"harbor\",\n    \"count\": 1\n  },\n  {\n    \"record\": \"pair\",\n    \"count\": 2\n  },\n  {\n    \"record\": \"solo\",\n    \"count\": 1\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 399,
+      "total_tokens": 462,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "author-count",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n[\n  {\n    \"record\": \"harbor\",\n    \"count\": 1\n  },\n  {\n    \"record\": \"pair\",\n    \"count\": 2\n  },\n  {\n    \"record\": \"solo\",\n    \"count\": 1\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 170,
+      "total_tokens": 233,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "author-count",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n[\n  {\n    \"record\": \"harbor\",\n    \"count\": 1\n  },\n  {\n    \"record\": \"pair\",\n    \"count\": 2\n  },\n  {\n    \"record\": \"solo\",\n    \"count\": 1\n  }\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 457,
+      "total_tokens": 520,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]

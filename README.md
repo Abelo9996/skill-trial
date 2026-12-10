@@ -17,7 +17,7 @@ In the [two-swatch slide trial](https://abelo9996.github.io/skill-trial/studies/
 
 In the [station-board trial](https://abelo9996.github.io/skill-trial/studies/#retry-safe-file), every raw reply failed JSON parsing. Removing the Markdown fence revealed two plans that kept the board readable through every interruption. The skill and no-skill conditions each produced one.
 
-The [historical citation trial](https://abelo9996.github.io/skill-trial/studies/#bibtex-year) asked for a two-case regression test. Every reply supplied three cases. Both skill replies predicted the exported year correctly on all three records. Both controls invented a year for a malformed date. [Replay the two exporter revisions](studies/bibtex-year).
+The [historical citation trial](https://abelo9996.github.io/skill-trial/studies/#bibtex-year) asked for a two-case regression test. Every reply supplied three cases. Both skill replies predicted the exported year correctly on all three records. Both controls invented a year for a malformed date. [Replay the two exporter revisions](studies/bibtex-year). In the [group author replication](https://abelo9996.github.io/skill-trial/studies/#bibtex-authors), all three conditions gave the same answer on each seed and tied at 1/2. Compare the six blind grades with the author counts from Pybtex.
 
 ## Five popular skills, 78 model attempts
 
