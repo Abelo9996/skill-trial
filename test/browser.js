@@ -380,6 +380,17 @@ async function main() {
     await cmd("Input.dispatchKeyEvent", {type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,text:"\r"});
     await cmd("Input.dispatchKeyEvent", {type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
     await until("document.querySelector('#title')?.textContent.includes('group author')");
+    await cmd("Page.navigate", {url:pathToFileURL(path.join(root,"docs/studies/index.html")).href + "#paired-evidence"});
+    await until("document.querySelector('#paired-heading a')");
+    const inspections = require("../docs/studies/paired-evidence/inspections.json");
+    const reported = [1, 2].map(seed => ["skill","none","neutral"].map(arm =>
+      String(inspections.find(row => row.seed === seed && row.arm === arm).submitted.incomplete)));
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#paired-evidence tbody tr'), row => Array.from(row.cells).slice(1).map(cell => cell.textContent))"), reported);
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    await evaluate("document.querySelector('#paired-heading a').focus()");
+    await cmd("Input.dispatchKeyEvent", {type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,text:"\r"});
+    await cmd("Input.dispatchKeyEvent", {type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+    await until("document.querySelector('#title')?.textContent.includes('paired evaluation')");
     assert.deepEqual(exceptions, []);
     console.log(
       "Verified desktop and mobile layouts, comparison, filtering, drill-down, file import and keyboard focus.",

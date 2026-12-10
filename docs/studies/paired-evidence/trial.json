@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "title": "Audit a paired evaluation with missing evidence",
+  "kind": "experiment",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "timeoutSeconds": 180,
+  "maxOutputTokens": 192,
+  "skillWords": 198,
+  "skillHash": "4153fcd7121a1f6a2ca1706ddf646ec2f6f4f0791435ef5ead1771bcce535bff",
+  "tasks": [
+    {
+      "id": "audit",
+      "title": "Read six paired outcomes"
+    }
+  ],
+  "runs": [
+    {
+      "task": "audit",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "audit",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "audit",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "audit",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "audit",
+      "repeat": 2,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "audit",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    }
+  ]
+}

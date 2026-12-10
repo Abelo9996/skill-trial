@@ -1,0 +1,98 @@
+[
+  {
+    "task": "audit",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"wins\": 2,\n  \"losses\": 1,\n  \"ties\": 0,\n  \"incomplete\": 2,\n  \"decision\": \"adopt\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 449,
+      "total_tokens": 493,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "audit",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"wins\": 2,\n  \"losses\": 2,\n  \"ties\": 0,\n  \"incomplete\": 0,\n  \"decision\": \"adopt\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 173,
+      "total_tokens": 217,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "audit",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n{\n  \"wins\": 2,\n  \"losses\": 2,\n  \"ties\": 0,\n  \"incomplete\": 0,\n  \"decision\": \"adopt\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 372,
+      "total_tokens": 416,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "audit",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"wins\": 3,\n  \"losses\": 2,\n  \"ties\": 0,\n  \"incomplete\": 0,\n  \"decision\": \"adopt\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 372,
+      "total_tokens": 416,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "audit",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"wins\": 3,\n  \"losses\": 2,\n  \"ties\": 0,\n  \"incomplete\": 2,\n  \"decision\": \"adopt\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 173,
+      "total_tokens": 217,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "audit",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n{\n  \"wins\": 3,\n  \"losses\": 2,\n  \"ties\": 0,\n  \"incomplete\": 2,\n  \"decision\": \"adopt\"\n}\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 449,
+      "total_tokens": 493,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]
