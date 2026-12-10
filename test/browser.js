@@ -236,16 +236,26 @@ async function main() {
       width: 320, height: 710, deviceScaleFactor: 1, mobile: true,
     });
     await cmd("Page.navigate", { url: pathToFileURL(path.join(root, "docs/studies/index.html")).href });
-    await until("document.querySelectorAll('article h2 a').length === 7");
+    await until("document.querySelectorAll('article h2 a').length === 8");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
     const comparisons = await evaluate(`Array.from(document.querySelectorAll("article > div > table"), table => ({
       conditions: Array.from(table.querySelectorAll("thead th"), cell => cell.textContent),
       grades: Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent)),
       rules: Array.from(table.querySelectorAll('th[scope="row"]'), cell => cell.textContent)
     }))`);
-    assert.equal(comparisons.length, 7);
+    assert.equal(comparisons.length, 8);
     const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
     for (const [index, comparison] of comparisons.entries()) {
+      if (slugs[index] === "retry-safe-file") {
+        const grades = require("../docs/studies/retry-safe-file/inspections.json");
+        const counts = select => ["skill", "none", "neutral"].map(arm => {
+          const attempts = grades.filter(row => row.arm === arm);
+          return attempts.filter(select).length + " / " + attempts.length;
+        });
+        assert.deepEqual(comparison.grades, [counts(row => row.passed), counts(row => row.fence_replay.pass)]);
+        assert.deepEqual(comparison.rules, ["Raw JSON", "Fence removedPost-hoc replay"]);
+        continue;
+      }
       if (slugs[index] === "xlsx-rich-text") {
         const rows = require("../docs/studies/xlsx-rich-text/inspections.json");
         const expected = ["original", "alias"].map(mode =>

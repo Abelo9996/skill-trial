@@ -15,6 +15,8 @@ In the [two-swatch slide trial](https://abelo9996.github.io/skill-trial/studies/
 
 [![A Skill Trial report comparing three conditions on six CSV tasks. The real skill improved three tasks and regressed on one.](docs/preview.png)](https://abelo9996.github.io/skill-trial/)
 
+In the [station-board trial](https://abelo9996.github.io/skill-trial/studies/#retry-safe-file), every raw reply failed JSON parsing. Removing the Markdown fence revealed two plans that kept the board readable through every interruption. The skill and no-skill conditions each produced one.
+
 ## Five popular skills, 78 model attempts
 
 On a pinned Qwen2.5-Coder-1.5B-Instruct model, the Brand Guidelines skill supplied the correct colors and font stacks in all four attempts. The original raw-JSON grader rejected all four because the model wrapped the answer in Markdown. Removing one outer fence in a separate replay recovered four correct files with the skill and zero with either control.

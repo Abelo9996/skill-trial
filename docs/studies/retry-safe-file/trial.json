@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "title": "Can a station board survive an interrupted update?",
+  "kind": "experiment",
+  "model": "Qwen2.5-Coder-1.5B-Instruct Q4_K_M",
+  "repeats": 2,
+  "timeoutSeconds": 180,
+  "maxOutputTokens": 192,
+  "skillWords": 167,
+  "skillHash": "e1e52ec067d55c34dbe7aa1d691e6cf03768bf444d3c8a63ce99a9691bd958b5",
+  "tasks": [
+    {
+      "id": "station-board",
+      "title": "Replace a station board safely"
+    }
+  ],
+  "runs": [
+    {
+      "task": "station-board",
+      "repeat": 1,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "station-board",
+      "repeat": 1,
+      "arm": "none",
+      "status": "fail"
+    },
+    {
+      "task": "station-board",
+      "repeat": 1,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "station-board",
+      "repeat": 2,
+      "arm": "neutral",
+      "status": "fail"
+    },
+    {
+      "task": "station-board",
+      "repeat": 2,
+      "arm": "skill",
+      "status": "fail"
+    },
+    {
+      "task": "station-board",
+      "repeat": 2,
+      "arm": "none",
+      "status": "fail"
+    }
+  ]
+}

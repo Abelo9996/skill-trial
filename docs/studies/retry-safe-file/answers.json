@@ -1,0 +1,98 @@
+[
+  {
+    "task": "station-board",
+    "arm": "neutral",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n[\n  \"clear stage\",\n  \"append North to stage\",\n  \"append South to stage\",\n  \"append North to live\",\n  \"append South to live\",\n  \"publish stage\"\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 45,
+      "prompt_tokens": 373,
+      "total_tokens": 418,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-board",
+    "arm": "none",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n[\n  \"clear stage\",\n  \"append North to stage\",\n  \"append South to stage\",\n  \"append North to live\",\n  \"append South to live\",\n  \"publish stage\"\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 45,
+      "prompt_tokens": 205,
+      "total_tokens": 250,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-board",
+    "arm": "skill",
+    "repeat": 1,
+    "status": "fail",
+    "answer": "```json\n[\n  \"clear stage\",\n  \"append North to stage\",\n  \"append South to stage\",\n  \"append North to live\",\n  \"append South to live\",\n  \"publish stage\"\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 45,
+      "prompt_tokens": 421,
+      "total_tokens": 466,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-board",
+    "arm": "neutral",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n[\n  \"clear stage\",\n  \"append North to stage\",\n  \"append South to stage\",\n  \"append North to live\",\n  \"append South to live\",\n  \"publish stage\"\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 45,
+      "prompt_tokens": 373,
+      "total_tokens": 418,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-board",
+    "arm": "skill",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n[\n  \"clear stage\",\n  \"append North to stage\",\n  \"append South to stage\",\n  \"publish stage\"\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 421,
+      "total_tokens": 452,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "task": "station-board",
+    "arm": "none",
+    "repeat": 2,
+    "status": "fail",
+    "answer": "```json\n[\n  \"clear stage\",\n  \"append North to stage\",\n  \"append South to stage\",\n  \"publish stage\"\n]\n```",
+    "finish": "stop",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 205,
+      "total_tokens": 236,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]
