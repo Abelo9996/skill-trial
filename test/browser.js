@@ -236,16 +236,22 @@ async function main() {
       width: 320, height: 710, deviceScaleFactor: 1, mobile: true,
     });
     await cmd("Page.navigate", { url: pathToFileURL(path.join(root, "docs/studies/index.html")).href });
-    await until("document.querySelectorAll('article h2 a').length === 9");
+    await until("document.querySelectorAll('article h2 a').length === 10");
     assert.ok(await evaluate("document.documentElement.scrollWidth <= window.innerWidth"));
     const comparisons = await evaluate(`Array.from(document.querySelectorAll("article > div > table"), table => ({
       conditions: Array.from(table.querySelectorAll("thead th"), cell => cell.textContent),
       grades: Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent)),
       rules: Array.from(table.querySelectorAll('th[scope="row"]'), cell => cell.textContent)
     }))`);
-    assert.equal(comparisons.length, 9);
+    assert.equal(comparisons.length, 10);
     const slugs = await evaluate('Array.from(document.querySelectorAll("article h2 a"), a => a.getAttribute("href").split("/")[0])');
     for (const [index, comparison] of comparisons.entries()) {
+      if (slugs[index] === "paired-evidence") {
+        assert.deepEqual(comparison.conditions, ["Seed", "Real skill", "No skill", "Neutral text"]);
+        assert.deepEqual(comparison.rules, ["1", "2"]);
+        // The seed cells are checked against the archived raw grades below.
+        continue;
+      }
       if (slugs[index] === "bibtex-year") {
         const rows = require("../docs/studies/bibtex-year/inspections.json");
         const counts = field => ["skill", "none", "neutral"].map(arm => {
