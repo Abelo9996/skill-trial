@@ -1,0 +1,25 @@
+name: Historical citation regression pilot
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'studies/bibtex-year/**'
+      - '.github/workflows/bibtex-year.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test studies/bibtex-year/grade.test.js
+      - run: bash studies/2026-12-popular/hosted.sh "$RUNNER_TEMP/pilot" studies/bibtex-year
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bibtex-year
+          path: ${{ runner.temp }}/pilot/publish/
+          if-no-files-found: error

@@ -1,0 +1,22 @@
+{
+  "before": {
+    "commit": "405985abaa66a75be41869646db947643d3e64f2",
+    "source": "https://raw.githubusercontent.com/Abelo9996/ArxivScribe/405985abaa66a75be41869646db947643d3e64f2/arxivscribe/export.py",
+    "sha256": "288c18c90dfd405acefe12ab0a0943ff02f827ba91266e52ca045bf54f172ddb",
+    "fields": {
+      "empty": "2024",
+      "spring": "2017",
+      "unknown": "unav"
+    }
+  },
+  "fixed": {
+    "commit": "53929b1aa788f56d418d094e722ae2f20ba2d92b",
+    "source": "https://raw.githubusercontent.com/Abelo9996/ArxivScribe/53929b1aa788f56d418d094e722ae2f20ba2d92b/arxivscribe/export.py",
+    "sha256": "0fb0ccd198056131c0d54795a2c086128454dc13b9de48bdad3a78e2b786617d",
+    "fields": {
+      "empty": null,
+      "spring": "2017",
+      "unknown": null
+    }
+  }
+}
