@@ -133,8 +133,8 @@ def unexplained_ink(image, boxes):
 
 def grade(path):
     with Image.open(path) as screenshot:
-        if screenshot.format != "PNG":
-            raise ValueError("expected a PNG screenshot")
+        if screenshot.format != "PNG" or screenshot.is_animated:
+            raise ValueError("expected a single-frame PNG screenshot")
         image = screenshot.convert("L")
     boxes = read_labels(path)
     missing = [label for label in LABELS if len(boxes.get(label, [])) != 1]
