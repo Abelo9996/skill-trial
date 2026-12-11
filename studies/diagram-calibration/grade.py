@@ -132,10 +132,12 @@ def unexplained_ink(image, boxes):
 
 
 def grade(path):
+    with Image.open(path) as screenshot:
+        if screenshot.format != "PNG":
+            raise ValueError("expected a PNG screenshot")
+        image = screenshot.convert("L")
     boxes = read_labels(path)
     missing = [label for label in LABELS if len(boxes.get(label, [])) != 1]
-    with Image.open(path) as screenshot:
-        image = screenshot.convert("L")
     edges = {}
     for start, end in zip(LABELS, LABELS[1:]):
         if start not in missing and end not in missing:
@@ -149,4 +151,9 @@ def grade(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Grade a screenshot of the Draft, Review, Publish process.")
     parser.add_argument("image", help="PNG screenshot to score")
-    print(json.dumps(grade(parser.parse_args().image), indent=2))
+    image = parser.parse_args().image
+    try:
+        result = grade(image)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.error(f"cannot grade {image!r}: {error}")
+    print(json.dumps(result, indent=2))
