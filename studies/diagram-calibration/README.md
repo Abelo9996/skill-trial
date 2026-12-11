@@ -14,6 +14,12 @@ Run the [calibration workflow](../../.github/workflows/diagram-controls.yml) on 
 
     python studies/diagram-calibration/controls.py /tmp/diagram-grades
 
+To check a single existing screenshot with Pillow and Tesseract, pass it directly to the grader:
+
+    python studies/diagram-calibration/grade.py path/to/diagram.png
+
+The JSON reports the direction of each connector, missing or duplicated labels, and unexplained ink.
+
 This calibration covers high-contrast top-to-bottom layouts with solid triangular arrowheads. The results describe the grader on these controls. A contributor can challenge it with an independently drawn chart, different arrowheads or an extra edge. Broader layout support, a shared render-and-revise interface and enough context for the pinned skill and its required references are still needed for a model study.
 
 ## An extra path between the same three labels
