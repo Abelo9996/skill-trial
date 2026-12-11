@@ -1,0 +1,42 @@
+# Skill trial reference
+
+[Back to the README](../README.md)
+
+## Five popular skills, 78 model attempts
+
+On a pinned Qwen2.5-Coder-1.5B-Instruct model, the Brand Guidelines skill supplied the correct colors and font stacks in all four attempts. The original raw-JSON grader rejected all four because the model wrapped the answer in Markdown. Removing one outer fence in a separate replay recovered four correct files with the skill and zero with either control.
+
+The Obsidian JSON Canvas skill produced two usable linked-note files after the same replay. Its other two files had overlapping cards. The Superpowers skill invoked the verification tool on two of four attempts. The no-skill control also invoked it twice. The public reports preserve original grades, tool use, the post-hoc formatting diagnostic and every answer. [Explore the pilots](https://abelo9996.github.io/skill-trial/studies/)
+
+In the Defuddle extraction pilot, all three conditions scored 0/4. Every request stopped at argument validation. One neutral request used a valid CLI option order that the adapter rejected. The raw requests and the separate CLI check are available with the [Defuddle report](https://abelo9996.github.io/skill-trial/studies/defuddle/).
+
+A [fresh title-only replication](https://abelo9996.github.io/skill-trial/studies/defuddle-title/) accepted either option order and gave all three arms the same JSON example. The skill passed 0/2. Both controls passed 2/2. The two skill responses used an unsupported flag and a JSON object in place of an argument array. [Inspect all six requests and tool outputs](../docs/studies/defuddle-title/answers.json).
+
+The [FFmpeg metadata pilot](https://abelo9996.github.io/skill-trial/studies/ffmpeg-metadata/) gave all arms access to the installed probe on a synthetic clip. The real skill passed 0/4, no skill passed 0/4 and neutral text passed 0/4. All 12 responses wrapped the field in Markdown, so none invoked the tool. The skill also added an unsupported property on every attempt. [Inspect the tool requests and outputs](../docs/studies/ffmpeg-metadata/answers.json).
+
+On a different clip, the [fence-aware FFmpeg replication](https://abelo9996.github.io/skill-trial/studies/ffmpeg-fenced/) accepted a single JSON object inside a code fence. The real skill passed 0/4, no skill 4/4 and neutral text 4/4. All four skill replies added an unsupported property. The two tasks used the same pinned model and budget in every condition. [Inspect the requests and probe outputs](../docs/studies/ffmpeg-fenced/answers.json).
+
+
+## Run your own trial
+
+For an experiment with a real model, start a local Ollama server and choose a model you already have installed. The adapter calls the loopback chat endpoint. Generation uses local compute only when you explicitly run the trial. [Ollama chat API](https://docs.ollama.com/api/chat)
+
+```sh
+node bin/skill-trial.js init my-trial YOUR_INSTALLED_MODEL
+```
+
+1. Replace `my-trial/SKILL.md` with the skill you want to test. Optional `neutral` in the plan points to your own task-irrelevant text of the same word count. The default generates neutral prose.
+2. Edit `my-trial/plan.json`. Each task has an ID, title, user prompt and a fixture directory. For a historical fix, export a small **pre-fix** fixture, put the known regression check in the verifier, and keep solution commits and test answers outside the fixture. Use unseen tasks where possible.
+3. The bundled local-model adapter reads the task’s `inputs` (default `["input.txt"]`) and writes its answer to `output` (default `"output.json"`). To repair a single source file, for example, use `"inputs": ["slug.py"], "output": "slug.py"`. Its file contract supports regular text files at the fixture root. Use your own Node adapter for an existing coding-agent harness or multi-file edits.
+4. Update `verify.js` to read the candidate from the working directory and grade it against your independent check. Set repeats, wall-time limit and output token budget in the plan. Three repeats on six tasks make 54 adapter calls. Start with one task and one repeat to check your setup.
+5. Run the experiment and open the printed report path.
+
+```sh
+node bin/skill-trial.js run my-trial/plan.json my-results
+```
+
+Each condition gets a fresh copy of the same fixture. The runner shuffles task order within each repeat and condition order within each task. Agent input includes the prompt, instructions, model, repeat number and budget. The verifier receives only the task ID on stdin and the candidate workspace as its current directory. Verifier exit 0 means pass, 1 means fail, and any other exit or timeout means error. Adapter failures also count as errors. Open the repeat table to see whether the adapter or the verifier returned an error. Older files and imported results can show an error without a recorded stage. The runner saves each observation to `trial.json`. After an interrupted trial you can render the partial file. Start fresh trial outputs in a new directory.
+
+The harness runs trusted local adapters and verifiers as ordinary processes. They can access the host. For a blinded trial, keep model sessions independent, avoid globally loaded skills, and keep the verifier and answer key outside the agent’s accessible environment. Word matching controls instruction length approximately. Token counts can still differ. The bundled adapter sets the same output token budget, model and repeat seed for all three conditions.
+
+For a pre-fix source file and an independently checked grader, try the [historical BibTeX export trial](../examples/historical-bibtex/). Its setup verifies the source revision before you run a model.
