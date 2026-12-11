@@ -10,7 +10,7 @@ The workflow renders authored HTML/SVG controls in offline Chromium at 320 and 9
 | Reversed | Review to Publish points up | Review to Publish points up |
 | Clipped | Publish is unreadable | Both arrows point down |
 
-Run the [calibration workflow](../../.github/workflows/diagram-controls.yml) on a fork. Download the 24 screenshots and grades.json from its artifact. With Chrome, Tesseract, Pillow and Playwright installed, run the fixture locally with the following command.
+Run the [calibration workflow](../../.github/workflows/diagram-controls.yml) on a fork. Download the screenshots and grades.json from its artifact. The duplicate-label control must fail at both widths even when the original connectors are unchanged. With Chrome, Tesseract, Pillow and Playwright installed, run the fixture locally with the following command.
 
     python studies/diagram-calibration/controls.py /tmp/diagram-grades
 
