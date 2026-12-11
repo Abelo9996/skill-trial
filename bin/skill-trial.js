@@ -52,9 +52,15 @@ function main(args) {
   }
   if (cmd === "report" && rest.length === 2) {
     const [source, dest] = rest;
-    if (path.resolve(source) === path.resolve(dest))
-      throw new Error("Choose a separate report path.");
-    fs.writeFileSync(dest, report(read(source)));
+    const data = read(source);
+    try {
+      fs.writeFileSync(dest, report(data), { flag: "wx" });
+    } catch (err) {
+      if (err.code === "EEXIST") {
+        throw new Error("Report destination already exists. Choose a new report path.");
+      }
+      throw err;
+    }
     console.log(path.resolve(dest));
     return;
   }
