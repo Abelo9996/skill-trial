@@ -50,6 +50,10 @@ def calibrate(out):
             "angled-displaced": angled.replace(group, group + ' transform="translate(17 0)"'),
             "angled-tip-only": prefix + group + connector.replace(shaft, 'M-11 32h22L0 49z'),
         }
+        duplicate_review = document(False, False).replace(
+            '</svg>', '<text x="235" y="98">Review</text></svg>'
+        )
+        fixtures.append(("duplicate-review", duplicate_review))
         style = '<!doctype html><style>body{margin:0}svg{display:block;margin:auto}</style>'
         fixtures.extend((name, style + drawing) for name, drawing in variants.items())
         for case, markup in fixtures:
@@ -91,6 +95,10 @@ def calibrate(out):
         if not clipped:
             assert grade_row["arrows"]["Review to Publish"] == ("up" if case == "reversed" else "down"), row
         assert grade_row["passed"] == (case != "reversed" and not clipped), row
+
+    for row in (r for r in results if r["case"] == "duplicate-review"):
+        assert row["grade"]["missing_or_duplicate_labels"] == ["Review"], row
+        assert not row["grade"]["passed"], row
 
     for row in (r for r in results if r["case"].startswith("angled")):
         verdict = row["grade"]
