@@ -34,6 +34,18 @@ test("public demo can be reproduced from fresh fixtures", (t) => {
     fs.readFileSync(path.resolve(__dirname, "../docs/index.html"), "utf8"),
   );
 });
+test("demo preserves an existing report even when trial.json is absent", (t) => {
+  const out = temp(t);
+  const reportFile = path.join(out, "report.html");
+  fs.writeFileSync(reportFile, "previous report");
+  assert.throws(
+    () => execFileSync(process.execPath, [cli, "demo", out], { stdio: "pipe" }),
+    /Choose a fresh output directory/,
+  );
+  assert.equal(fs.readFileSync(reportFile, "utf8"), "previous report");
+  assert.equal(fs.existsSync(path.join(out, "trial.json")), false);
+});
+
 test("pairs errors and omissions across all arms and validates duplicates", () => {
   const d = structuredClone(sample);
   d.runs[0].status = "error";

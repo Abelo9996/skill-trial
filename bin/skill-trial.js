@@ -58,6 +58,11 @@ function main(args) {
     console.log(path.resolve(dest));
     return;
   }
+  const outputIndex = { demo: 0, run: 1, "import-rerun": 4 };
+  const output = rest[outputIndex[cmd]];
+  if (output && fs.existsSync(path.join(output, "report.html"))) {
+    throw new Error("report.html already exists. Choose a fresh output directory.");
+  }
   let data, dir;
   if (cmd === "demo" && rest.length === 1) {
     [dir] = rest;
@@ -80,7 +85,7 @@ function main(args) {
     );
   } else throw new Error(help);
   const out = path.join(dir, "report.html");
-  fs.writeFileSync(out, report(data));
+  fs.writeFileSync(out, report(data), { flag: "wx" });
   console.log(path.resolve(out));
   if (data.runs.length && data.runs.every((r) => r.status === "error")) {
     console.error(
