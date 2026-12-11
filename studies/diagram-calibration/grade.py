@@ -3,6 +3,8 @@ import csv
 import io
 import subprocess
 import argparse
+from pathlib import Path
+import shutil
 import json
 from math import hypot
 from statistics import median
@@ -13,8 +15,10 @@ LABELS = ("Draft", "Review", "Publish")
 
 
 def read_labels(path):
+    if not shutil.which("tesseract"):
+        raise ValueError("Tesseract OCR is required. Install it and make it available on PATH.")
     output = subprocess.check_output(
-        ["tesseract", str(path), "stdout", "--psm", "11", "tsv"], text=True
+        ["tesseract", str(Path(path).resolve()), "stdout", "--psm", "11", "tsv"], text=True
     )
     boxes = {}
     for word in csv.DictReader(io.StringIO(output), delimiter="\t"):
