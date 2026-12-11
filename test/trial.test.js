@@ -196,3 +196,16 @@ test("resumed imports preserve per-task targets and reject mismatched arms", (t)
   fs.writeFileSync(path.join(dirs[1], "meta.json"), JSON.stringify(meta));
   assert.throws(() => fromRerun("Mismatched plans", dirs), /must share/);
 });
+
+
+test("report identifies an unreadable trial before writing output", (t) => {
+  const d = temp(t);
+  const trial = path.join(d, "interrupted.json");
+  const dest = path.join(d, "report.html");
+  fs.writeFileSync(trial, '{"runs": [');
+  assert.throws(
+    () => execFileSync(process.execPath, [cli, "report", trial, dest], { stdio: "pipe" }),
+    /Invalid JSON in .*interrupted\.json/,
+  );
+  assert.equal(fs.existsSync(dest), false);
+});
