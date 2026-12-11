@@ -1,6 +1,10 @@
 # Skill Trial
 
-Does an agent skill help on **your** repo? Run the same tasks with the real skill, without a skill, and with neutral instructions of the same word count. Open the result in a browser and inspect the individual passes, failures and missing evidence behind the headline.
+Agent skill benchmark for coding teams. Run the same task with the skill, no skill and neutral instructions, then inspect all 3 outcomes.
+
+[![A recorded skill trial showing the result and its controls](docs/walkthrough-cover.png)](https://abelo9996.github.io/skill-trial/studies/)
+
+[Watch the trial walkthrough](https://abelo9996.github.io/skill-trial/watch.html)
 
 **[See the measured popular skills →](https://abelo9996.github.io/skill-trial/studies/)** · [Open the scripted example](https://abelo9996.github.io/skill-trial/) · [Run your own trial](#run-your-own-trial)
 
