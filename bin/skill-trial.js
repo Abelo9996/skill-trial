@@ -66,8 +66,10 @@ function main(args) {
   }
   const outputIndex = { demo: 0, run: 1, "import-rerun": 4 };
   const output = rest[outputIndex[cmd]];
-  if (output && fs.existsSync(path.join(output, "report.html"))) {
-    throw new Error("report.html already exists. Choose a fresh output directory.");
+  for (const filename of ["report.html", "trial.json"]) {
+    if (output && fs.existsSync(path.join(output, filename))) {
+      throw new Error(filename + " already exists. Choose a fresh output directory.");
+    }
   }
   let data, dir;
   if (cmd === "demo" && rest.length === 1) {
