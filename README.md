@@ -2,7 +2,12 @@
 
 Agent skill benchmark for coding teams. Run the same task with the skill, no skill and neutral instructions, then inspect all 3 outcomes.
 
-[![A recorded skill trial showing the result and its controls](docs/walkthrough-cover.png)](https://abelo9996.github.io/skill-trial/studies/)
+<a href="https://abelo9996.github.io/skill-trial/studies/">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/walkthrough-cover.png">
+  <img src="docs/walkthrough.gif" alt="Open the saved Brand Guidelines trial to compare requested colors with the actual slides" width="880">
+</picture>
+</a>
 
 [Watch the trial walkthrough](https://abelo9996.github.io/skill-trial/watch.html)
 
