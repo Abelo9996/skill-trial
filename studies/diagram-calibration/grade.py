@@ -2,7 +2,7 @@
 import csv
 import io
 import subprocess
-import sys
+import argparse
 import json
 from math import hypot
 from statistics import median
@@ -147,4 +147,6 @@ def grade(path):
 
 
 if __name__ == "__main__":
-    print(json.dumps(grade(sys.argv[1]), indent=2))
+    parser = argparse.ArgumentParser(description="Grade a screenshot of the Draft, Review, Publish process.")
+    parser.add_argument("image", help="PNG screenshot to score")
+    print(json.dumps(grade(parser.parse_args().image), indent=2))
